@@ -2,6 +2,94 @@
   "schemaVersion": 0,
   "plugins": [
     {
+      "id": "io.github.lithe-idea.claude-code",
+      "name": "Claude Code",
+      "author": "Lithe Community",
+      "repository": "https://github.com/Lithe-IDEA/lithe-ai-plugins",
+      "homepage": "https://github.com/Lithe-IDEA/lithe-ai-plugins/tree/main/plugins/claude-code#readme",
+      "description": "Claude Code in Lithe's Agent tool window, through the claude CLI you installed: chat with streamed replies, answer permission prompts, follow the plan, file changes and usage, and open Claude Code in the terminal. Its session files feed Lithe's usage statistics, history and search, and Lithe's agent library reads and edits the MCP servers and hooks in Claude Code's configuration. A missing claude can be installed with npm from the plugin details. Claude Code is Anthropic's product; this plugin is not affiliated with Anthropic.",
+      "localizedDescriptions": {
+        "zh-Hans": "在 Lithe 的 Agent 工具窗口里使用你自己安装的 Claude Code（claude CLI）：对话、在 Lithe 里批准工具调用、查看计划、改动和用量，也可以在终端里打开 Claude Code。会话记录交给 Lithe 统计用量、列出历史和全文搜索；Agent 资源库可以读写 Claude Code 配置里的 MCP 服务器和 Hooks。找不到 claude 时可以在插件详情里用 npm 安装。Claude Code 是 Anthropic 的产品，本插件与 Anthropic 无关。"
+      },
+      "tags": ["agent", "ai", "claude"],
+      "license": "MIT",
+      "icon": "https://raw.githubusercontent.com/Lithe-IDEA/lithe-ai-plugins/56e69c3aa959fcca53bb898e62ad12e1ac1a53c3/plugins/claude-code/io.github.lithe-idea.claude-code/icons/claude-code.svg",
+      "versions": [
+        {
+          "version": "0.0.1",
+          "pluginAPIVersion": 0,
+          "requires": {
+            "agents": 0,
+            "backend": 0,
+            "commandInstallers": 0,
+            "toolDefinitions": 0
+          },
+          "releaseDate": "2026-11-29",
+          "downloads": [
+            {
+              "platforms": ["darwin-arm64", "darwin-x64"],
+              "downloadURL": "https://github.com/Lithe-IDEA/lithe-ai-plugins/releases/download/claude-code-v0.0.1/claude-code-0.0.1-darwin.zip",
+              "sha256": "abe63fe867ce8f46eb8516716c9d6e906b22ae3d740b9a19403be2ee7b379561"
+            },
+            {
+              "platforms": ["windows-arm64"],
+              "downloadURL": "https://github.com/Lithe-IDEA/lithe-ai-plugins/releases/download/claude-code-v0.0.1/claude-code-0.0.1-windows-arm64.zip",
+              "sha256": "862587141bd62e697ff34cc1ef35050ef751509f919e4b8712ce1c0bc802fcde"
+            },
+            {
+              "platforms": ["windows-x64"],
+              "downloadURL": "https://github.com/Lithe-IDEA/lithe-ai-plugins/releases/download/claude-code-v0.0.1/claude-code-0.0.1-windows-x64.zip",
+              "sha256": "e30a87603fc3015c8e02b25b0899858305280d8da54dfdf1df3ea71c76a40ec6"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "io.github.lithe-idea.codex",
+      "name": "Codex",
+      "author": "Lithe Community",
+      "repository": "https://github.com/Lithe-IDEA/lithe-ai-plugins",
+      "homepage": "https://github.com/Lithe-IDEA/lithe-ai-plugins/tree/main/plugins/codex#readme",
+      "description": "Codex in Lithe's Agent tool window, through the codex CLI you installed: chat with streamed replies and reasoning summaries, approve commands and file changes, follow the plan, usage and rate limits, and open Codex in the terminal. Its session files feed Lithe's usage statistics, history and search, and Lithe's agent library reads and edits the MCP servers and hooks in Codex's configuration. A missing codex can be installed with npm from the plugin details. Codex is OpenAI's product; this plugin is not affiliated with OpenAI.",
+      "localizedDescriptions": {
+        "zh-Hans": "在 Lithe 的 Agent 工具窗口里使用你自己安装的 Codex（codex CLI）：对话、在 Lithe 里批准命令和改动、查看计划、用量和速率限制，也可以在终端里打开 Codex。会话记录交给 Lithe 统计用量、列出历史和全文搜索；Agent 资源库可以读写 Codex 配置里的 MCP 服务器和 Hooks。找不到 codex 时可以在插件详情里用 npm 安装。Codex 是 OpenAI 的产品，本插件与 OpenAI 无关。"
+      },
+      "tags": ["agent", "ai", "codex"],
+      "license": "MIT",
+      "icon": "https://raw.githubusercontent.com/Lithe-IDEA/lithe-ai-plugins/56e69c3aa959fcca53bb898e62ad12e1ac1a53c3/plugins/codex/io.github.lithe-idea.codex/icons/codex.svg",
+      "versions": [
+        {
+          "version": "0.0.1",
+          "pluginAPIVersion": 0,
+          "requires": {
+            "agents": 0,
+            "backend": 0,
+            "commandInstallers": 0,
+            "toolDefinitions": 0
+          },
+          "releaseDate": "2026-11-29",
+          "downloads": [
+            {
+              "platforms": ["darwin-arm64", "darwin-x64"],
+              "downloadURL": "https://github.com/Lithe-IDEA/lithe-ai-plugins/releases/download/codex-v0.0.1/codex-0.0.1-darwin.zip",
+              "sha256": "449327f62ddcdbf766b4c5fe4d76e7e2c869027aecfade4df3c4f7a5e72e84ea"
+            },
+            {
+              "platforms": ["windows-arm64"],
+              "downloadURL": "https://github.com/Lithe-IDEA/lithe-ai-plugins/releases/download/codex-v0.0.1/codex-0.0.1-windows-arm64.zip",
+              "sha256": "9883004b4eacc9a08dea78cc69cc65d9109296cbd43079faab9c492913cae63b"
+            },
+            {
+              "platforms": ["windows-x64"],
+              "downloadURL": "https://github.com/Lithe-IDEA/lithe-ai-plugins/releases/download/codex-v0.0.1/codex-0.0.1-windows-x64.zip",
+              "sha256": "4804a0f98d0b6b56a00d74c51eed6180c063a45455700944091f78734f169d84"
+            }
+          ]
+        }
+      ]
+    },
+    {
       "id": "io.github.lithe-idea.go-support",
       "name": "Go Support",
       "author": "Lithe Community",
