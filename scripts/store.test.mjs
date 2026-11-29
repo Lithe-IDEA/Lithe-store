@@ -7,11 +7,12 @@ import { join } from "node:path";
 import { test } from "node:test";
 import { END, START, categoryOf, renderOverview, renderReadme, systemsOf, truncate } from "./render-readme.mjs";
 import {
-  addVersion, discoverPlugins, isOrganizationEntry, platformsForAsset, trackIndex, trackingBranch, unlistedPluginRepositories,
-  versionFromRelease,
+  addVersion, discoverPlugins, isOrganizationEntry, platformsForAsset, trackEntry, trackIndex, trackingBranch,
+  unlistedPluginRepositories, versionFromRelease,
 } from "./track-releases.mjs";
 import {
-  checkManifest, formatIndex, inspectArchive, readPackageManifests, validateEntry, validateIndex, verifyArchives,
+  checkManifest, formatIndex, inspectArchive, readPackageManifests, releaseTagConvention, splitReleaseTag, validateEntry,
+  validateIndex, verifyArchives,
 } from "./validate-index.mjs";
 import { validateRecommendations } from "./validate-recommendations.mjs";
 
@@ -20,6 +21,17 @@ import { validateRecommendations } from "./validate-recommendations.mjs";
 const fixtureIndex = JSON.parse(readFileSync(new URL("./fixtures/index.json", import.meta.url)));
 const invalidCases = JSON.parse(readFileSync(new URL("./fixtures/invalid-index-entries.json", import.meta.url))).cases;
 const validEntry = () => structuredClone(fixtureIndex.plugins[0]);
+
+// Another plugin of the fixture's repository, released under its own tag prefix.
+function siblingEntry(id, prefix) {
+  const entry = { ...validEntry(), id };
+  for (const version of entry.versions) {
+    for (const download of version.downloads) {
+      download.downloadURL = download.downloadURL.replace(`/download/v${version.version}/`, `/download/${prefix}${version.version}/`);
+    }
+  }
+  return entry;
+}
 
 function applyEdits(entry, edits) {
   for (const { op, path, value } of edits) {
@@ -264,7 +276,7 @@ function zigOrganization() {
     [release.assets[0].browser_download_url, zigManifest(release.tag_name.slice(1))]));
   const fixture = organizationFixture({
     [REPOSITORIES_PATH]: [repository, organizationRepository("lithe-plugin-docs")],
-    "repos/Lithe-IDEA/lithe-plugin-zig/releases?per_page=20": releases,
+    "repos/Lithe-IDEA/lithe-plugin-zig/releases?per_page=100": releases,
   }, manifestsByURL);
   return { releases, fixture };
 }
@@ -285,7 +297,7 @@ test("organization discovery considers only active, unlisted lithe-plugin- repos
 
 test("organization discovery lists a new plugin with its stable releases", { timeout: 5_000 }, async () => {
   const { releases, fixture } = zigOrganization();
-  const index = { schemaVersion: 0, plugins: [validEntry(), { ...validEntry(), id: "org.example.zig-tools" }] };
+  const index = { schemaVersion: 0, plugins: [validEntry(), siblingEntry("org.example.zig-tools", "tools-v")] };
   const result = await discoverPlugins(index, fixture);
 
   assert.deepEqual(result.skipped, []);
@@ -334,12 +346,12 @@ test("organization discovery skips repositories that cannot be listed yet", { ti
   const officialRelease = organizationRelease(official, "1.0.0");
   const fixture = organizationFixture({
     [REPOSITORIES_PATH]: [preview, unlicensed, undescribed, copy, anonymous, official],
-    "repos/Lithe-IDEA/lithe-plugin-preview/releases?per_page=20": [organizationRelease(preview, "0.1.0", { prerelease: true })],
-    "repos/Lithe-IDEA/lithe-plugin-unlicensed/releases?per_page=20": [organizationRelease(unlicensed, "1.0.0")],
-    "repos/Lithe-IDEA/lithe-plugin-undescribed/releases?per_page=20": [organizationRelease(undescribed, "1.0.0")],
-    "repos/Lithe-IDEA/lithe-plugin-copy/releases?per_page=20": [copyRelease],
-    "repos/Lithe-IDEA/lithe-plugin-anonymous/releases?per_page=20": [anonymousRelease],
-    "repos/Lithe-IDEA/lithe-plugin-official/releases?per_page=20": [officialRelease],
+    "repos/Lithe-IDEA/lithe-plugin-preview/releases?per_page=100": [organizationRelease(preview, "0.1.0", { prerelease: true })],
+    "repos/Lithe-IDEA/lithe-plugin-unlicensed/releases?per_page=100": [organizationRelease(unlicensed, "1.0.0")],
+    "repos/Lithe-IDEA/lithe-plugin-undescribed/releases?per_page=100": [organizationRelease(undescribed, "1.0.0")],
+    "repos/Lithe-IDEA/lithe-plugin-copy/releases?per_page=100": [copyRelease],
+    "repos/Lithe-IDEA/lithe-plugin-anonymous/releases?per_page=100": [anonymousRelease],
+    "repos/Lithe-IDEA/lithe-plugin-official/releases?per_page=100": [officialRelease],
   }, {
     [copyRelease.assets[0].browser_download_url]: { ...zigManifest("1.0.0"), id: "io.example.zig-support" },
     [anonymousRelease.assets[0].browser_download_url]: { ...zigManifest("1.0.0"), id: "io.github.lithe-idea.anonymous", vendor: { signatureRequirement: "none" } },
@@ -386,8 +398,8 @@ function scopedTracking() {
   const index = { schemaVersion: 0, plugins: [validEntry(), organizationEntry] };
   const fixture = organizationFixture({
     [REPOSITORIES_PATH]: [zigRepository],
-    "repos/Lithe-IDEA/lithe-plugin-zig/releases?per_page=20": [organizationPluginRelease],
-    "repos/example/lithe-zig/releases?per_page=20": [externalRelease],
+    "repos/Lithe-IDEA/lithe-plugin-zig/releases?per_page=100": [organizationPluginRelease],
+    "repos/example/lithe-zig/releases?per_page=100": [externalRelease],
   }, {
     [organizationPluginRelease.assets[0].browser_download_url]: zigManifest("1.1.0"),
     [externalRelease.assets[0].browser_download_url]: { ...zigManifest("9.0.0"), id: "io.example.zig-support" },
@@ -421,7 +433,7 @@ test("scoped tracking separates organization plugins from external plugins", { t
   const organizationRun = await trackIndex(organization.index, { ...organization.archiveIO, scope: "organization" });
   assert.deepEqual(organizationRun.skipped, []);
   assert.deepEqual(organizationRun.added, [`${ZIG_ID}@1.1.0 (v1.1.0)`]);
-  assert.deepEqual(organization.requests, ["repos/Lithe-IDEA/lithe-plugin-zig/releases?per_page=20", REPOSITORIES_PATH]);
+  assert.deepEqual(organization.requests, ["repos/Lithe-IDEA/lithe-plugin-zig/releases?per_page=100", REPOSITORIES_PATH]);
 
   const external = scopedTracking();
   const externalRun = await trackIndex(external.index, { ...external.archiveIO, scope: "external" });
@@ -429,11 +441,99 @@ test("scoped tracking separates organization plugins from external plugins", { t
   assert.deepEqual(externalRun.added, ["io.example.zig-support@9.0.0 (v9.0.0)"]);
   assert.deepEqual(externalRun.newPlugins, []);
   // The external pass never scans the organization, so it cannot list a plugin for the first time.
-  assert.deepEqual(external.requests, ["repos/example/lithe-zig/releases?per_page=20"]);
+  assert.deepEqual(external.requests, ["repos/example/lithe-zig/releases?per_page=100"]);
 
   const unscoped = scopedTracking();
   const unscopedRun = await trackIndex(unscoped.index, unscoped.archiveIO);
   assert.deepEqual(unscopedRun.added, ["io.example.zig-support@9.0.0 (v9.0.0)", `${ZIG_ID}@1.1.0 (v1.1.0)`]);
+});
+
+// Two plugins published from one repository, each under its own tag prefix.
+const SHARED_REPOSITORY = "https://github.com/Lithe-IDEA/lithe-ai-plugins";
+const CODEX_ID = "io.github.lithe-idea.codex";
+const CLAUDE_CODE_ID = "io.github.lithe-idea.claude-code";
+
+function sharedRelease(prefix, name, version) {
+  const asset = `${name}-${version}-darwin.zip`;
+  return {
+    tag_name: `${prefix}${version}`,
+    draft: false,
+    prerelease: false,
+    published_at: "2026-11-02T00:00:00Z",
+    assets: [{ name: asset, browser_download_url: `${SHARED_REPOSITORY}/releases/download/${prefix}${version}/${asset}` }],
+  };
+}
+
+function sharedEntry(id, prefix, name) {
+  return {
+    id,
+    name,
+    author: "Lithe Community",
+    repository: SHARED_REPOSITORY,
+    description: `${name} for Lithe`,
+    license: "MIT",
+    versions: [{
+      version: "0.1.0",
+      pluginAPIVersion: 0,
+      requires: { languageServers: 0, languages: 0 },
+      releaseDate: "2026-11-01",
+      downloads: [{
+        platforms: ["darwin-arm64", "darwin-x64"],
+        downloadURL: sharedRelease(prefix, name, "0.1.0").assets[0].browser_download_url,
+        sha256: "0".repeat(64),
+      }],
+    }],
+  };
+}
+
+test("plugins sharing a repository each track only the releases with their own tag prefix", { timeout: 5_000 }, async () => {
+  const releases = [
+    sharedRelease("codex-v", "codex", "0.3.0"),
+    sharedRelease("codex-v", "codex", "0.2.0"),
+    sharedRelease("claude-code-v", "claude-code", "0.2.0"),
+    { ...sharedRelease("", "latest", "1.0.0"), tag_name: "latest" },
+    sharedRelease("other-v", "other", "1.0.0"),
+    sharedRelease("claude-code-v", "claude-code", "0.1.0"),
+    sharedRelease("codex-v", "codex", "0.1.0"),
+  ];
+  const url = (release) => release.assets[0].browser_download_url;
+  const index = {
+    schemaVersion: 0,
+    plugins: [sharedEntry(CLAUDE_CODE_ID, "claude-code-v", "claude-code"), sharedEntry(CODEX_ID, "codex-v", "codex")],
+  };
+  const fixture = organizationFixture({
+    [REPOSITORIES_PATH]: [],
+    "repos/Lithe-IDEA/lithe-ai-plugins/releases?per_page=100": releases,
+  }, {
+    // A plugin.json version that differs from the tag is refused, not listed under either.
+    [url(releases[0])]: { ...zigManifest("0.3.1"), id: CODEX_ID },
+    [url(releases[1])]: { ...zigManifest("0.2.0"), id: CODEX_ID },
+    [url(releases[2])]: { ...zigManifest("0.2.0"), id: CLAUDE_CODE_ID },
+  });
+  const result = await trackIndex(index, { ...fixture, scope: "organization" });
+
+  assert.deepEqual(result.added, [`${CLAUDE_CODE_ID}@0.2.0 (claude-code-v0.2.0)`, `${CODEX_ID}@0.2.0 (codex-v0.2.0)`]);
+  // The sibling's releases are neither downloaded nor reported.
+  assert.deepEqual(fixture.downloads, [url(releases[2]), url(releases[0]), url(releases[1])]);
+  assert.equal(result.skipped.length, 5);
+  const log = result.skipped.join("\n");
+  assert.match(log, new RegExp(`${CODEX_ID} codex-v0\\.3\\.0: .*release tag \`codex-v0\\.3\\.0\` must be <prefix>0\\.3\\.1`));
+  for (const id of [CLAUDE_CODE_ID, CODEX_ID]) {
+    assert.match(log, new RegExp(`${id} latest: the tag must be <prefix>MAJOR\\.MINOR\\.PATCH`));
+    assert.match(log, new RegExp(`${id} other-v1\\.0\\.0: the tag prefix \`other-v\``));
+  }
+  assert.deepEqual(index.plugins.map((entry) => entry.versions.map((version) => version.version)), [["0.2.0", "0.1.0"], ["0.2.0", "0.1.0"]]);
+  assert.deepEqual(validateIndex(index), []);
+});
+
+test("an entry without versions keeps the tag prefix of the first release it adds", { timeout: 5_000 }, async () => {
+  const entry = { ...sharedEntry(CODEX_ID, "codex-v", "codex"), versions: [] };
+  const releases = [sharedRelease("codex-v", "codex", "0.2.0"), sharedRelease("v", "codex", "0.1.0")];
+  const fixture = organizationFixture({}, { [releases[0].assets[0].browser_download_url]: { ...zigManifest("0.2.0"), id: CODEX_ID } });
+  const result = await trackEntry(entry, releases, fixture);
+  assert.deepEqual(result.added, [`${CODEX_ID}@0.2.0 (codex-v0.2.0)`]);
+  assert.deepEqual(result.skipped, [`${CODEX_ID} v0.1.0: the tag prefix \`v\` is not \`codex-v\` of the listed versions`]);
+  assert.deepEqual(releaseTagConvention(entry), { prefix: "codex-v" });
 });
 
 test("archive verification rechecks changed manifest expectations for the same URL and hash", { timeout: 5_000 }, async () => {
@@ -502,10 +602,46 @@ test("formatting keeps plain arrays inline and round-trips", () => {
 });
 
 test("duplicate ids and unsorted plugins fail the store policy", () => {
-  const second = { ...validEntry(), id: "io.example.another" };
+  const second = siblingEntry("io.example.another", "another-v");
   assert.match(validateIndex({ schemaVersion: 0, plugins: [validEntry(), validEntry()] }).join("\n"), /plugin\.index\.duplicate/);
   assert.match(validateIndex({ schemaVersion: 0, plugins: [validEntry(), second] }).join("\n"), /sorted by id/);
   assert.deepEqual(validateIndex({ schemaVersion: 0, plugins: [second, validEntry()] }), []);
+});
+
+test("release tags split into one prefix and the version they end with, as Lithe's Core splits them", () => {
+  assert.deepEqual(splitReleaseTag("v1.2.0"), { prefix: "v", version: "1.2.0" });
+  assert.deepEqual(splitReleaseTag("codex-v0.10.2"), { prefix: "codex-v", version: "0.10.2" });
+  assert.deepEqual(splitReleaseTag("1.2.0"), { prefix: "", version: "1.2.0" });
+  // The major number takes every digit, so a prefix never ends in a digit.
+  assert.deepEqual(splitReleaseTag("a12.3.4"), { prefix: "a", version: "12.3.4" });
+  for (const tag of ["x1.2.3.4", "1.2.3.4", "v1.2.0-beta.1", "v9", "v1.2", "latest", "", undefined]) {
+    assert.equal(splitReleaseTag(tag), null, String(tag));
+  }
+});
+
+test("every listing uses one release tag prefix of its own, ending in the listed version", () => {
+  const index = (...plugins) => ({ schemaVersion: 0, plugins });
+  assert.deepEqual(releaseTagConvention(validEntry()), { prefix: "v" });
+
+  const mismatched = validEntry();
+  mismatched.versions[0].downloads[0].downloadURL = mismatched.versions[0].downloads[0].downloadURL.replace("/v1.9.0/", "/v1.9.1/");
+  assert.match(validateIndex(index(mismatched)).join(), /store policy: 1\.9\.0: release tag `v1\.9\.1` must be <prefix>1\.9\.0/);
+
+  const mixed = validEntry();
+  mixed.versions[0].downloads[0].downloadURL = mixed.versions[0].downloads[0].downloadURL.replace("/v1.9.0/", "/zig-v1.9.0/");
+  assert.match(validateIndex(index(mixed)).join(), /store policy: 2\.0\.0: release tag `v2\.0\.0` does not use the prefix `zig-v`/);
+
+  // Lithe derives no prefix from a percent-encoded tag, so the store refuses it.
+  const encoded = validEntry();
+  encoded.versions[0].downloads[0].downloadURL = encoded.versions[0].downloads[0].downloadURL.replace("/v1.9.0/", "/v%31.9.0/");
+  assert.match(validateIndex(index(encoded)).join(), /store policy: 1\.9\.0: release tag `v%31\.9\.0`/);
+
+  // Repository names compare in any letter case, like download URLs.
+  const sameClaim = siblingEntry("io.example.another", "v");
+  sameClaim.repository = "https://github.com/Example/Lithe-Zig";
+  assert.match(validateIndex(index(sameClaim, validEntry())).join(),
+    /plugins\[1\] \(io\.example\.zig-support\): store policy: io\.example\.another already uses release tag prefix `v`/);
+  assert.deepEqual(validateIndex(index(siblingEntry("io.example.another", ""), validEntry())), []);
 });
 
 test("a wrong schema version or extra root field is refused", () => {

@@ -4,7 +4,8 @@
 
 CI（`Validate index`）已经自动保证：
 
-- 索引符合 Lithe 插件契约 v0 与本仓库策略（按 `id` 排序、无重复 ID、无 `dev.lithe.*`）；
+- 索引符合 Lithe 插件契约 v0 与本仓库策略（按 `id` 排序、无重复 ID、无 `dev.lithe.*`；每个条目的 Release 标签都是同一个前缀加上版本号，
+  同一个仓库的条目前缀互不相同，见[一个仓库发布多个插件](publishing.md#一个仓库发布多个插件)）；
 - 每个新增或变更的下载包可下载、SHA-256 一致；
 - 包内恰好一个匹配的 `plugin.json`，`schemaVersion` 与 `pluginAPIVersion` 为 `0`，
   `version`、`pluginAPIVersion`、`requires` 与索引一致，

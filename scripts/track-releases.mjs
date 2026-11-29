@@ -14,6 +14,10 @@
 //
 // Release convention (see docs/publishing.md):
 //   - a published, non-prerelease GitHub Release in the plugin's `repository`;
+//   - tagged `<prefix>MAJOR.MINOR.PATCH` with the plugin.json version, one prefix
+//     per plugin. Plugins sharing a repository use different prefixes (for
+//     example `codex-v0.1.0` and `claude-code-v0.1.0`) and each entry tracks only
+//     the releases with its own;
 //   - one `.zip` asset per platform named `<anything>-<os>-<arch>.zip`
 //     (for example `zig-support-2.0.0-darwin-arm64.zip`), or `<anything>-<os>.zip`
 //     for one archive that serves every architecture of that OS;
@@ -27,7 +31,10 @@
 import { createHash } from "node:crypto";
 import { readFileSync, writeFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
-import { checkManifest, formatIndex, readArchiveBytes, requirementsKey, validateIndex } from "./validate-index.mjs";
+import {
+  checkManifest, formatIndex, readArchiveBytes, releaseTagConvention, repositoryKey, requirementsKey, splitReleaseTag,
+  validateIndex,
+} from "./validate-index.mjs";
 
 export const DISCOVERY_OWNER = "Lithe-IDEA";
 export const DISCOVERY_PREFIX = "lithe-plugin-";
@@ -38,6 +45,9 @@ const TRACKING_BRANCHES = {
   external: "bot/track-releases",
 };
 export const SCOPES = Object.keys(TRACKING_BRANCHES);
+// GitHub's largest page. Plugins sharing a repository read the same releases,
+// so a busy sibling must not push a plugin's own new releases off the page.
+const RELEASE_PAGE = "per_page=100";
 
 export function trackingBranch(scope, plugin) {
   const base = TRACKING_BRANCHES[scope];
@@ -161,16 +171,31 @@ export async function versionFromRelease(entry, release, {
 
 /**
  * Adds every stable release that the entry does not list yet, newest first.
+ * Only releases tagged with the entry's prefix are downloaded. Releases tagged
+ * with a `siblingPrefixes` prefix belong to another plugin of the repository
+ * and are passed over silently; an entry without versions takes the prefix of
+ * the first release it adds.
  * Returns the added versions and, with their reasons, the releases it refused.
  */
-export async function trackEntry(entry, releases, archiveIO = {}) {
+export async function trackEntry(entry, releases, { siblingPrefixes = new Set(), ...archiveIO } = {}) {
   const added = [];
   const skipped = [];
   const listed = new Set(entry.versions.map((version) => version.version));
   const listedURLs = new Set(entry.versions.flatMap((version) => version.downloads.map((d) => d.downloadURL)));
+  let prefix = releaseTagConvention(entry).prefix ?? null;
   for (const release of releases) {
     if (release.draft || release.prerelease) continue;
     if ((release.assets ?? []).some((asset) => listedURLs.has(asset.browser_download_url))) continue;
+    const tag = splitReleaseTag(release.tag_name);
+    if (tag && siblingPrefixes.has(tag.prefix)) continue;
+    if (!tag) {
+      skipped.push(`${entry.id} ${release.tag_name}: the tag must be <prefix>MAJOR.MINOR.PATCH`);
+      continue;
+    }
+    if (prefix !== null && tag.prefix !== prefix) {
+      skipped.push(`${entry.id} ${release.tag_name}: the tag prefix \`${tag.prefix}\` is not \`${prefix}\` of the listed versions`);
+      continue;
+    }
     const result = await versionFromRelease(entry, release, archiveIO);
     if (result.problems) {
       skipped.push(`${entry.id} ${release.tag_name}: ${result.problems.join("; ")}`);
@@ -182,9 +207,19 @@ export async function trackEntry(entry, releases, archiveIO = {}) {
     }
     addVersion(entry, result.version);
     listed.add(result.version.version);
+    prefix = tag.prefix;
     added.push(`${entry.id}@${result.version.version} (${release.tag_name})`);
   }
   return { added, skipped };
+}
+
+/** Release-tag prefixes of the other listed plugins in the entry's repository. */
+export function siblingPrefixes(index, entry) {
+  const repository = repositoryKey(entry);
+  return new Set(index.plugins
+    .filter((other) => other !== entry && repositoryKey(other) === repository)
+    .map((other) => releaseTagConvention(other).prefix)
+    .filter((prefix) => prefix != null));
 }
 
 /** Selects the organization repositories that should be listed but are not yet. */
@@ -285,7 +320,7 @@ export async function discoverPlugins(index, {
   for (const repository of unlistedPluginRepositories(repositories, index)) {
     let releases;
     try {
-      releases = await request(`repos/${repository.full_name}/releases?per_page=20`);
+      releases = await request(`repos/${repository.full_name}/releases?${RELEASE_PAGE}`);
     } catch (error) {
       skipped.push(`${repository.full_name}: ${error.message}`);
       continue;
@@ -327,12 +362,14 @@ export async function trackIndex(index, {
     if (!inScope(entry, scope) || (onlyPlugin && entry.id !== onlyPlugin)) continue;
     let releases;
     try {
-      releases = await request(`repos/${repositoryPath(entry.repository)}/releases?per_page=20`);
+      releases = await request(`repos/${repositoryPath(entry.repository)}/releases?${RELEASE_PAGE}`);
     } catch (error) {
       skipped.push(`${entry.id}: ${error.message}`);
       continue;
     }
-    const result = await trackEntry(entry, releases, { downloadArchive, readManifests });
+    const result = await trackEntry(entry, releases, {
+      downloadArchive, readManifests, siblingPrefixes: siblingPrefixes(index, entry),
+    });
     added.push(...result.added);
     skipped.push(...result.skipped);
   }
