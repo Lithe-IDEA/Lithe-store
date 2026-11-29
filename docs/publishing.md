@@ -69,6 +69,24 @@ Release 资产名必须以平台结尾，自动追踪才能识别：
 索引只接受 `https://github.com/<你的仓库>/releases/download/<tag>/<资产>.zip`，
 不能指向其他仓库、源码压缩包或其他网站。
 
+Release 标签必须是 `<前缀>MAJOR.MINOR.PATCH`，结尾的版本号与包内 `plugin.json` 的 `version` 相同：
+
+- 前缀可以为空（标签就是 `2.0.0`），常用的是 `v`（`v2.0.0`）。
+- 前缀不能以数字或 `.` 结尾，这样每个标签只有一种拆法。
+- 同一个插件的所有版本使用同一个前缀。
+
+Lithe 按这个前缀筛选插件的更新日志，自动追踪按它认领新版本。标签不符合约定的 Release 不会被收录。
+
+### 一个仓库发布多个插件
+
+一个仓库可以发布多个插件，每个插件使用自己的标签前缀，例如同一个仓库里的
+`codex-v0.0.1` 和 `claude-code-v0.0.1`。同一个仓库的条目（仓库地址不区分大小写）不能使用相同的前缀，
+否则校验失败。
+
+- 第二个及以后的插件按下面的“其他仓库”步骤提 PR 首次收录：自动首次收录只看还没有条目的仓库。
+- 收录后，自动追踪只认领带自己前缀的 Release，其他插件的 Release 直接忽略，不会下载，也不会报错。
+- Lithe 的更新日志和“已安装”标记只显示这个插件自己的 Release。
+
 > Release 发布后**不要替换或删除资产**。索引固定了 SHA-256，替换后用户会安装失败，
 > 每周的校验也会把它标记为损坏。需要修复就发一个新的补丁版本。
 
@@ -164,7 +182,7 @@ pre-release 的仓库不会被收录。
 收录后，新版本**不需要你再提 PR**：
 
 1. 在你的仓库递增 `plugin.json` 的 `version`，打包，发布新的正式 Release（资产命名同上）。
-2. `Track plugin releases` 工作流每 6 小时扫描一次已收录插件最近 20 个 Release
+2. `Track plugin releases` 工作流每 6 小时扫描一次已收录插件最近 100 个 Release
    （Lithe-IDEA 组织尚未收录的 `lithe-plugin-*` 仓库也一起扫描，见 [首次收录](#3-首次收录)），
    把新版本写进索引（版本号、`pluginAPIVersion`、`requires` 取自包内 `plugin.json`，
    能力表按键排序写入；发布日期取 Release 发布时间，SHA-256 由 CI 计算），
@@ -185,7 +203,8 @@ pre-release 的仓库不会被收录。
 还没收录的 Lithe-IDEA 组织插件会在这时被自动首次收录。调试适配器插件的写法见
 [编写调试适配器插件](https://github.com/Lithe-IDEA/Lithe-core-rust/blob/main/shared/plugins/guides/debug-adapter-plugin.md)。
 
-自动追踪会在日志中说明归档无法收录的原因：没有符合命名的 zip、包内 `plugin.json`
+自动追踪会在日志中说明归档无法收录的原因：标签不是 `<前缀>MAJOR.MINOR.PATCH`、
+标签前缀与已收录版本不同、没有符合命名的 zip、包内 `plugin.json`
 不匹配或缺失/畸形的能力表、多个资产声明了不同的版本号、插件 API 版本或能力表、
 版本号已被别的资产占用。单个发布存在分歧时拒绝整个版本，不只保留其中一个平台包。
 

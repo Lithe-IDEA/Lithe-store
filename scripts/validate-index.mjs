@@ -30,7 +30,8 @@ const ENTRY_FIELDS = new Set([
 const VERSION_FIELDS = new Set(["version", "pluginAPIVersion", "requires", "releaseDate", "downloads"]);
 const DOWNLOAD_FIELDS = new Set(["platforms", "downloadURL", "sha256"]);
 const REPOSITORY = /^https:\/\/github\.com\/([A-Za-z0-9._-]+)\/([A-Za-z0-9._-]+)\/?$/;
-const DOWNLOAD_URL = /^https:\/\/github\.com\/([^/]+)\/([^/]+)\/releases\/download\/[^/]+\/[^/]+\.zip$/;
+const DOWNLOAD_URL = /^https:\/\/github\.com\/([^/]+)\/([^/]+)\/releases\/download\/([^/]+)\/[^/]+\.zip$/;
+const RELEASE_TAG = /^(.*?)([0-9]+\.[0-9]+\.[0-9]+)$/;
 const ICON_URL = /^https:\/\/raw\.githubusercontent\.com\/([^/]+)\/([^/]+)\/.+/;
 const LANGUAGE_TAG = /^[a-z]{2,3}(-[A-Za-z0-9]{2,8})*$/;
 
@@ -195,6 +196,50 @@ export function validateEntry(entry) {
 }
 
 /**
+ * Splits a release tag into a prefix and the MAJOR.MINOR.PATCH version that
+ * ends it, as Lithe's Rust Core (`lithe_github::split_release_tag`) does. The
+ * major number takes every digit before it and a prefix may not end in ".",
+ * so a tag has at most one split. Returns null for any other tag.
+ */
+export function splitReleaseTag(tag) {
+  const match = typeof tag === "string" ? RELEASE_TAG.exec(tag) : null;
+  if (!match || /[0-9.]$/.test(match[1])) return null;
+  return { prefix: match[1], version: match[2] };
+}
+
+/**
+ * Reads the release-tag convention of an entry the way Lithe's Rust Core
+ * derives `releaseTagPrefix`: every download's tag splits into one shared
+ * prefix and the version that lists it. Lithe shows a plugin only the releases
+ * with its prefix, so plugins sharing a repository keep separate changelogs.
+ * Returns `{ prefix }` (null for an entry without versions) or `{ problem }`.
+ */
+export function releaseTagConvention(entry) {
+  let prefix = null;
+  for (const version of entry.versions) {
+    for (const download of version.downloads) {
+      const tag = DOWNLOAD_URL.exec(download.downloadURL)?.[3] ?? "";
+      // Lithe derives no prefix from a percent-encoded tag.
+      const split = tag.includes("%") ? null : splitReleaseTag(tag);
+      if (split?.version !== version.version) {
+        return { problem: `${version.version}: release tag \`${tag}\` must be <prefix>${version.version}` };
+      }
+      if (prefix !== null && split.prefix !== prefix) {
+        return { problem: `${version.version}: release tag \`${tag}\` does not use the prefix \`${prefix}\` of the other versions` };
+      }
+      prefix = split.prefix;
+    }
+  }
+  return { prefix };
+}
+
+/** The lowercase `owner/repo` of an entry, which groups the plugins sharing a repository. */
+export function repositoryKey(entry) {
+  const [, owner, repo] = REPOSITORY.exec(entry.repository);
+  return `${owner}/${repo}`.toLowerCase();
+}
+
+/**
  * Canonical index text: two-space indentation, arrays of plain values kept on
  * one line. The tracker writes this form and CI requires it, so bot and
  * hand-written pull requests produce the same minimal diffs.
@@ -231,6 +276,7 @@ export function validateIndex(index) {
   if (!Array.isArray(index.plugins)) return [...problems, "`plugins` must be an array"];
 
   const seen = new Set();
+  const prefixOwners = new Map();
   index.plugins.forEach((entry, position) => {
     const label = `plugins[${position}]${typeof entry?.id === "string" ? ` (${entry.id})` : ""}`;
     try {
@@ -242,6 +288,20 @@ export function validateIndex(index) {
     }
     if (seen.has(entry.id)) problems.push(`${label}: plugin.index.duplicate: id is already listed`);
     seen.add(entry.id);
+
+    // Store policy, stricter than Lithe: every listing has a release-tag
+    // prefix of its own, so its changelog never shows another plugin's releases.
+    const { prefix, problem } = releaseTagConvention(entry);
+    if (problem) {
+      problems.push(`${label}: store policy: ${problem}`);
+      return;
+    }
+    const claim = JSON.stringify([repositoryKey(entry), prefix]);
+    if (prefixOwners.has(claim)) {
+      problems.push(`${label}: store policy: ${prefixOwners.get(claim)} already uses release tag prefix \`${prefix}\` in ${entry.repository}`);
+    } else {
+      prefixOwners.set(claim, entry.id);
+    }
   });
 
   // Store policy, stricter than Lithe: keep diffs reviewable and deterministic.
