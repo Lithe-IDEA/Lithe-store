@@ -40,7 +40,7 @@
 </td>
 <td width="50%" valign="top">
 <h3><img src="https://raw.githubusercontent.com/Lithe-IDEA/lithe-ai-plugins/1c5866ecb9ed3e9d4413f9085dcecf69ec5caab2/plugins/codex/assets/codex-store.svg" width="28" height="28" alt=""> <a href="https://github.com/Lithe-IDEA/lithe-ai-plugins">Codex</a></h3>
-<p><sub>Lithe Community · v0.0.2 · API 0（需 agents、backend、commandInstallers、toolDefinitions）</sub></p>
+<p><sub>Lithe Community · v0.0.3 · API 0（需 agents、backend、commandInstallers、toolDefinitions）</sub></p>
 <p>在 Lithe 的 Agent 工具窗口里使用你自己安装的 Codex（codex CLI）：对话、在 Lithe 里批准命令和改动、查看计划、用量和速率限制，也可以在终端里打开 Codex。会话记录交给 Lithe 统…</p>
 <p>🏷️ 其他 · 💻 macOS / Windows · <img src="https://img.shields.io/github/stars/Lithe-IDEA/lithe-ai-plugins?style=flat&label=stars&logo=github" alt="GitHub stars"></p>
 <p><code>agent</code> <code>ai</code> <code>codex</code></p>
