@@ -55,7 +55,7 @@
 <p><code>language</code> <code>go</code> <code>build</code> <code>debug</code> <code>testing</code></p>
 </td>
 <td width="50%" valign="top">
-<h3><img src="https://raw.githubusercontent.com/Lithe-IDEA/lithe-plugin-gradle/6a7f341f92add84c264c5976c234d7dbee6cb6d2/io.github.lithe-idea.gradle-build/icons/gradle.svg" width="28" height="28" alt=""> <a href="https://github.com/Lithe-IDEA/lithe-plugin-gradle">Gradle</a></h3>
+<h3><img src="https://raw.githubusercontent.com/Lithe-IDEA/lithe-plugin-gradle/5b0703d55ac1f3b89d59bf7421f77b2df23c7681/io.github.lithe-idea.gradle-build/icons/gradle.svg" width="28" height="28" alt=""> <a href="https://github.com/Lithe-IDEA/lithe-plugin-gradle">Gradle</a></h3>
 <p><sub>Lithe Community · v2.0.1 · API 0（需 backend、buildProviders、buildSystems、pluginFunctions、projectGenerators、settings、sourceSettings）</sub></p>
 <p>适用于 Lithe Desktop 的 Gradle 集成：项目与任务树、JavaExec 应用、构建、测试、编译诊断和依赖树，支持模块字节码与本地 JAR 设置。需要 Gradle 7.6+ 与兼容的 Java；新编译…</p>
 <p>🏷️ 构建工具 · 💻 macOS / Windows / Linux · <img src="https://img.shields.io/github/stars/Lithe-IDEA/lithe-plugin-gradle?style=flat&label=stars&logo=github" alt="GitHub stars"></p>

@@ -380,7 +380,7 @@
       },
       "tags": ["build", "gradle", "java", "testing"],
       "license": "Apache-2.0",
-      "icon": "https://raw.githubusercontent.com/Lithe-IDEA/lithe-plugin-gradle/6a7f341f92add84c264c5976c234d7dbee6cb6d2/io.github.lithe-idea.gradle-build/icons/gradle.svg",
+      "icon": "https://raw.githubusercontent.com/Lithe-IDEA/lithe-plugin-gradle/5b0703d55ac1f3b89d59bf7421f77b2df23c7681/io.github.lithe-idea.gradle-build/icons/gradle.svg",
       "versions": [
         {
           "version": "2.0.1",
