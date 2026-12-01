@@ -745,6 +745,52 @@
       "icon": "https://raw.githubusercontent.com/Lithe-IDEA/lithe-plugin-java/5c13e96b7aa2488640ad2a6a9e64c933359069db/io.github.lithe-idea.java-support/icons/java.svg",
       "versions": [
         {
+          "version": "4.4.0",
+          "pluginAPIVersion": 0,
+          "requires": {
+            "backend": 0,
+            "debugAdapters": 0,
+            "languageServers": 0,
+            "languages": 0,
+            "managedRuntimes": 1,
+            "pluginFunctions": 0,
+            "projectGenerators": 0,
+            "settings": 0,
+            "sourceSettings": 1,
+            "toolDefinitions": 1,
+            "toolchainProviders": 0,
+            "ui": 0
+          },
+          "releaseDate": "2026-12-01",
+          "downloads": [
+            {
+              "platforms": ["darwin-arm64"],
+              "downloadURL": "https://github.com/Lithe-IDEA/lithe-plugin-java/releases/download/v4.4.0/Lithe-Java-Support-4.4.0-darwin-arm64.zip",
+              "sha256": "aac58216f54f6dff5996c201b70bd7e06686fb9521b4b147b5a28439ee67b521"
+            },
+            {
+              "platforms": ["darwin-x64"],
+              "downloadURL": "https://github.com/Lithe-IDEA/lithe-plugin-java/releases/download/v4.4.0/Lithe-Java-Support-4.4.0-darwin-x64.zip",
+              "sha256": "01b12dfe958eb7b4a07ea3e0989c2ecc03acee18c20b843d40ec0a8a56c6dbf2"
+            },
+            {
+              "platforms": ["linux-arm64"],
+              "downloadURL": "https://github.com/Lithe-IDEA/lithe-plugin-java/releases/download/v4.4.0/Lithe-Java-Support-4.4.0-linux-arm64.zip",
+              "sha256": "fd0e5a1a17f9d4521c812b4a8025808b6bfc1b32202b3e55cea563d2df5ce487"
+            },
+            {
+              "platforms": ["linux-x64"],
+              "downloadURL": "https://github.com/Lithe-IDEA/lithe-plugin-java/releases/download/v4.4.0/Lithe-Java-Support-4.4.0-linux-x64.zip",
+              "sha256": "833aea9c55e6a4ae61514968ab79ffd3a63267f9bbd8acf9745ad270655400a4"
+            },
+            {
+              "platforms": ["windows-x64"],
+              "downloadURL": "https://github.com/Lithe-IDEA/lithe-plugin-java/releases/download/v4.4.0/Lithe-Java-Support-4.4.0-windows-x64.zip",
+              "sha256": "b3c924ad84aa47045f0d15e57fe606cb7502fdeef7c0543836d6dc7384cbd3f3"
+            }
+          ]
+        },
+        {
           "version": "4.3.1",
           "pluginAPIVersion": 0,
           "requires": {
