@@ -1551,7 +1551,7 @@
       "homepage": "https://github.com/Lithe-IDEA/lithe-plugin-makefile#readme",
       "description": "Makefile build system plugin for Lithe",
       "license": "Apache-2.0",
-      "icon": "https://raw.githubusercontent.com/Lithe-IDEA/lithe-plugin-makefile/304dcbc3d1741ba7b393d6ec6bd6ba7ec33efaf8/assets/makefile.svg",
+      "icon": "https://raw.githubusercontent.com/Lithe-IDEA/lithe-plugin-makefile/6ecad890c1d026e3af8a3a9bb87276e604c720f0/assets/makefile.svg",
       "versions": [
         {
           "version": "0.0.1",
