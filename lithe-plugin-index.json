@@ -1983,6 +1983,50 @@
       ]
     },
     {
+      "id": "io.github.lithe-idea.pi",
+      "name": "Pi",
+      "author": "Lithe Community",
+      "repository": "https://github.com/Lithe-IDEA/lithe-ai-plugins",
+      "homepage": "https://github.com/Lithe-IDEA/lithe-ai-plugins/tree/main/plugins/pi#readme",
+      "description": "Pi in Lithe's Agent tool window, through the pi CLI you installed: chat with streamed replies and thinking, steer a running turn, answer Pi's permission and text prompts, pick models and thinking levels, and read and edit providers in Pi's models.json and settings.json. Pi's session files feed Lithe's usage statistics, history and search. Pi is a third-party product; this plugin is not affiliated with its authors.",
+      "localizedDescriptions": {
+        "zh-Hans": "在 Lithe 的 Agent 工具窗口里使用你自己安装的 Pi（pi CLI）：对话、在运行中补充输入、回答 Pi 扩展的权限确认和文本问题、选择模型与思考等级，并读写 Pi 的 models.json 与 settings.json 里的供应商配置。Pi 的会话记录交给 Lithe 统计用量、列出历史和全文搜索。Pi 是第三方产品，本插件与其作者无关。"
+      },
+      "tags": ["agent", "ai", "pi"],
+      "license": "MIT",
+      "icon": "https://raw.githubusercontent.com/Lithe-IDEA/lithe-ai-plugins/0d079d7b4d9f090c916feecd3b5508a9d7145256/plugins/pi/io.github.lithe-idea.pi/icons/pi.svg",
+      "versions": [
+        {
+          "version": "0.0.1",
+          "pluginAPIVersion": 0,
+          "requires": {
+            "agents": 0,
+            "backend": 0,
+            "commandInstallers": 0,
+            "toolDefinitions": 1
+          },
+          "releaseDate": "2026-12-03",
+          "downloads": [
+            {
+              "platforms": ["darwin-arm64", "darwin-x64"],
+              "downloadURL": "https://github.com/Lithe-IDEA/lithe-ai-plugins/releases/download/pi-v0.0.1/pi-0.0.1-darwin.zip",
+              "sha256": "de28dc47689068f5723155499403209d6eadf9715572f1f0021138e10143e908"
+            },
+            {
+              "platforms": ["windows-arm64"],
+              "downloadURL": "https://github.com/Lithe-IDEA/lithe-ai-plugins/releases/download/pi-v0.0.1/pi-0.0.1-windows-arm64.zip",
+              "sha256": "45f0fc195f423f47a04850dcb2acbe83349c47cda4f29f10d854b643d1f813d2"
+            },
+            {
+              "platforms": ["windows-x64"],
+              "downloadURL": "https://github.com/Lithe-IDEA/lithe-ai-plugins/releases/download/pi-v0.0.1/pi-0.0.1-windows-x64.zip",
+              "sha256": "6ceebd71cbdba11d43f0d520981600c2ee76070c0e090183884b84f32d5de49e"
+            }
+          ]
+        }
+      ]
+    },
+    {
       "id": "io.github.lithe-idea.python-support",
       "name": "Python Support",
       "author": "Lithe Community",
