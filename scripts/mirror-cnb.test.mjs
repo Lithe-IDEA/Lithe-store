@@ -6,6 +6,7 @@ import os from "node:os";
 import path from "node:path";
 import test from "node:test";
 import { run, selectVersionsToMirror } from "./mirror-cnb.mjs";
+import { validateRuntimeMirrors } from "./validate-runtime-mirrors.mjs";
 
 const sha256 = (text) => createHash("sha256").update(text).digest("hex");
 
@@ -304,4 +305,125 @@ test("mirror-cnb refuses to upload on SHA-256 mismatch", { timeout: 30000 }, asy
     await rm(work, { recursive: true, force: true });
     await mock.close();
   }
+});
+
+test("mirror-cnb syncs managed runtime mirrors, skips unchanged assets, prunes removed entries, and rejects SHA-256 mismatch", { timeout: 30000 }, async () => {
+  const files = new Map([
+    ["/jdtls/jdtls-1.61.0.tar.gz", "jdtls-archive-bytes"],
+    ["/jdtls/old-runtime.tar.gz", "old-runtime-bytes"],
+  ]);
+  const mock = await startMockServers(files);
+  const work = await mkdtemp(path.join(os.tmpdir(), "lithe-store-runtimes-"));
+  const prevCwd = process.cwd();
+  const prevEnv = { ...process.env };
+  try {
+    process.chdir(work);
+    process.env.CNB_TOKEN = "cnb-secret";
+    process.env.CNB_API_BASE = mock.cnbBase;
+    process.env.CNB_WEB_BASE = mock.cnbBase;
+
+    await writeFile(path.join(work, "lithe-plugin-index.json"), JSON.stringify({ schemaVersion: 0, plugins: [] }));
+    await writeFile(path.join(work, "lithe-plugin-deltas.json"), JSON.stringify({ schemaVersion: 0, patches: [] }));
+    await writeFile(path.join(work, "lithe-runtime-mirrors.json"), JSON.stringify({
+      schemaVersion: 0,
+      runtimes: [{
+        id: "eclipse-jdtls-1.61.0",
+        assetName: "jdtls-1.61.0.tar.gz",
+        sourceURL: `${mock.ghBase}/jdtls/jdtls-1.61.0.tar.gz`,
+        sha256: sha256("jdtls-archive-bytes"),
+        license: "EPL-2.0",
+        licenseURL: "https://www.eclipse.org/org/documents/epl-2.0/EPL-2.0.txt",
+      }],
+    }));
+
+    await run(["--skip-git-push"]);
+
+    const runtimesRel = mock.releases.get("managed-runtimes");
+    assert.ok(runtimesRel);
+    assert.match(runtimesRel.body || "", /EPL-2\.0/);
+    assert.deepEqual(
+      runtimesRel.assets.map((a) => a.name).sort(),
+      [".mirror-checksums.json", "jdtls-1.61.0.tar.gz"],
+    );
+
+    // Rerun with identical manifest: zero re-downloads or uploads.
+    const eventCount = mock.events.length;
+    await run(["--skip-git-push"]);
+    const rerunEvents = mock.events.slice(eventCount);
+    assert.equal(rerunEvents.some((e) => e.startsWith("GH GET")), false);
+    assert.equal(rerunEvents.some((e) => e.startsWith("CNB PUT")), false);
+
+    // Removing an older asset from the manifest prunes it from the release.
+    runtimesRel.assets.push({ id: "stale-asset", name: "stale-runtime.tar.gz" });
+    await run(["--skip-git-push"]);
+    assert.deepEqual(
+      runtimesRel.assets.map((a) => a.name).sort(),
+      [".mirror-checksums.json", "jdtls-1.61.0.tar.gz"],
+    );
+
+    // Mismatched SHA-256 refuses to upload.
+    await writeFile(path.join(work, "lithe-runtime-mirrors.json"), JSON.stringify({
+      schemaVersion: 0,
+      runtimes: [{
+        id: "eclipse-jdtls-1.61.0",
+        assetName: "jdtls-bad.tar.gz",
+        sourceURL: `${mock.ghBase}/jdtls/jdtls-1.61.0.tar.gz`,
+        sha256: "0".repeat(64),
+        license: "EPL-2.0",
+        licenseURL: "https://www.eclipse.org/org/documents/epl-2.0/EPL-2.0.txt",
+      }],
+    }));
+    const badStart = mock.events.length;
+    await assert.rejects(() => run(["--skip-git-push"]), /SHA-256 mismatch/);
+    assert.equal(mock.events.slice(badStart).some((e) => e.startsWith("CNB PUT")), false);
+  } finally {
+    process.chdir(prevCwd);
+    process.env = prevEnv;
+    await rm(work, { recursive: true, force: true });
+    await mock.close();
+  }
+});
+
+test("validateRuntimeMirrors accepts valid manifest and rejects invalid fields, order, or unsafe URLs", () => {
+  const valid = {
+    schemaVersion: 0,
+    runtimes: [{
+      id: "eclipse-jdtls-1.61.0",
+      assetName: "jdt-language-server-1.61.0-202609031315.tar.gz",
+      sourceURL: "https://download.eclipse.org/jdtls/milestones/1.61.0/jdt-language-server-1.61.0-202609031315.tar.gz",
+      sha256: "338e7e73d61836651ba2453919a0d34fa763eb4e7c03342092309bffb8934c64",
+      license: "EPL-2.0",
+      licenseURL: "https://www.eclipse.org/org/documents/epl-2.0/EPL-2.0.txt",
+    }],
+  };
+  assert.deepEqual(validateRuntimeMirrors(valid), []);
+
+  const bad = {
+    schemaVersion: 1,
+    runtimes: [
+      {
+        id: "z-runtime",
+        assetName: "../bad.tar.gz",
+        sourceURL: "http://insecure.example/a.tar.gz",
+        sha256: "not-hex",
+        license: "",
+        licenseURL: "https://user:pass@example.com/license",
+      },
+      {
+        id: "a-runtime",
+        assetName: "ok.tar.gz",
+        sourceURL: "https://example.com/ok.tar.gz",
+        sha256: "a".repeat(64),
+        license: "MIT",
+        licenseURL: "https://example.com/license",
+      },
+    ],
+  };
+  const problems = validateRuntimeMirrors(bad);
+  assert.ok(problems.some((p) => p.includes("schemaVersion")));
+  assert.ok(problems.some((p) => p.includes("assetName")));
+  assert.ok(problems.some((p) => p.includes("sourceURL")));
+  assert.ok(problems.some((p) => p.includes("sha256")));
+  assert.ok(problems.some((p) => p.includes("licenseURL")));
+  assert.ok(problems.some((p) => p.includes("sorted")));
 });

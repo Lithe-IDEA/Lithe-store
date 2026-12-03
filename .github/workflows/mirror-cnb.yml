@@ -10,8 +10,10 @@ on:
       - lithe-plugin-index.json
       - lithe-plugin-deltas.json
       - lithe-plugin-recommendations.json
+      - lithe-runtime-mirrors.json
       - assets/**
       - scripts/mirror-cnb.mjs
+      - scripts/validate-runtime-mirrors.mjs
   workflow_dispatch:
     inputs:
       plugin:
