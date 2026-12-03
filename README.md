@@ -126,9 +126,9 @@
 <tr>
 <td width="50%" valign="top">
 <h3><img src="https://raw.githubusercontent.com/Lithe-IDEA/lithe-plugin-svn/f0b036471f3b5f97602c3f971adb2d762de6e6ed/assets/subversion.svg" width="28" height="28" alt=""> <a href="https://github.com/Lithe-IDEA/lithe-plugin-svn">Subversion</a></h3>
-<p><sub>Lithe Community · v0.1.4 · API 0（需 vcsProviders）</sub></p>
+<p><sub>Lithe Community · v0.2.0 · API 0（需 vcsProviders）</sub></p>
 <p>Preview Subversion VCS provider plugin for Lithe IDE on macOS</p>
-<p>🏷️ 其他 · 💻 macOS · <img src="https://img.shields.io/github/stars/Lithe-IDEA/lithe-plugin-svn?style=flat&label=stars&logo=github" alt="GitHub stars"></p>
+<p>🏷️ 其他 · 💻 macOS / Windows · <img src="https://img.shields.io/github/stars/Lithe-IDEA/lithe-plugin-svn?style=flat&label=stars&logo=github" alt="GitHub stars"></p>
 </td>
 <td width="50%" valign="top">
 <h3><img src="https://raw.githubusercontent.com/Lithe-IDEA/lithe-plugin-tomcat/14e357cc885db96426aa5758a54ff443158cdc0b/assets/tomcat.svg" width="28" height="28" alt=""> <a href="https://github.com/Lithe-IDEA/lithe-plugin-tomcat">Tomcat</a></h3>
