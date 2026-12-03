@@ -35,13 +35,16 @@ jobs:
         run: sudo apt-get install -y zstd
 
       - name: Unit tests
-        run: node --test scripts/store.test.mjs scripts/plugin-deltas.test.mjs
+        run: node --test scripts/store.test.mjs scripts/plugin-deltas.test.mjs scripts/mirror-cnb.test.mjs
 
       - name: Validate index
         run: node scripts/validate-index.mjs lithe-plugin-index.json
 
       - name: Validate recommendations
         run: node scripts/validate-recommendations.mjs lithe-plugin-recommendations.json lithe-plugin-index.json
+
+      - name: Validate runtime mirrors
+        run: node scripts/validate-runtime-mirrors.mjs lithe-runtime-mirrors.json
 
       - name: Pick the base index
         id: base

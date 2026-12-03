@@ -24,8 +24,12 @@ const DEFAULT_KEEP_VERSIONS = 3;
 const MAX_CAPABILITY_EXTRA_VERSIONS = 2;
 const MAX_ARCHIVE_BYTES = 512 * 1024 * 1024;
 const MAX_ICON_BYTES = 2 * 1024 * 1024;
+const DEFAULT_DOWNLOAD_TIMEOUT_MS = 60_000;
+const ARCHIVE_DOWNLOAD_TIMEOUT_MS = 180_000;
 const CHECKSUMS_ASSET = ".mirror-checksums.json";
 const ICONS_TAG = "plugin-icons";
+const RUNTIMES_TAG = "managed-runtimes";
+const RUNTIMES_FILE = "lithe-runtime-mirrors.json";
 const PLUGIN_TAG_PREFIX = "plugin-";
 const MAX_ATTEMPTS = 3;
 const RETRY_DELAY_MS = 1500;
@@ -282,9 +286,9 @@ class CNBClient {
   }
 }
 
-async function downloadAndVerify(url, destPath, expectedSha256, maxBytes) {
+async function downloadAndVerify(url, destPath, expectedSha256, maxBytes, timeoutMs = DEFAULT_DOWNLOAD_TIMEOUT_MS) {
   return await withRetry(`Download ${path.basename(destPath)}`, async () => {
-    const res = await fetch(url, { signal: AbortSignal.timeout(60_000) });
+    const res = await fetch(url, { signal: AbortSignal.timeout(timeoutMs) });
     if (!res.ok) {
       const err = new Error(`GET ${url} returned HTTP ${res.status}`);
       err.retryable = res.status >= 500 || res.status === 429;
@@ -358,7 +362,13 @@ async function syncReleaseAssets(client, repo, { tag, title, body, targetCommiti
       continue;
     }
     const localFile = path.join(scratchDir, assetName);
-    const actualDigest = await downloadAndVerify(spec.url, localFile, spec.sha256, spec.maxBytes);
+    const actualDigest = await downloadAndVerify(
+      spec.url,
+      localFile,
+      spec.sha256,
+      spec.maxBytes,
+      spec.timeoutMs ?? DEFAULT_DOWNLOAD_TIMEOUT_MS,
+    );
     await client.uploadAsset(repo, release.id, localFile, assetName);
     await rm(localFile, { force: true });
     nextChecksums[assetName] = actualDigest;
@@ -380,6 +390,41 @@ async function syncReleaseAssets(client, repo, { tag, title, body, targetCommiti
     await client.uploadAsset(repo, release.id, manifestPath, CHECKSUMS_ASSET);
     await rm(manifestPath, { force: true });
   }
+}
+
+async function loadRuntimeMirrors(filePath = RUNTIMES_FILE) {
+  let raw;
+  try {
+    raw = await readFile(filePath, "utf8");
+  } catch (err) {
+    if (err?.code === "ENOENT") return null;
+    throw err;
+  }
+  const parsed = JSON.parse(raw);
+  if (!parsed || typeof parsed !== "object" || parsed.schemaVersion !== 0 || !Array.isArray(parsed.runtimes)) {
+    throw new Error(`Invalid ${filePath}: expected schemaVersion 0 and runtimes array`);
+  }
+  for (const entry of parsed.runtimes) {
+    if (!entry?.id || !entry?.assetName || !entry?.sourceURL || !entry?.sha256) {
+      throw new Error(`Invalid runtime mirror entry in ${filePath}`);
+    }
+    if (entry.assetName === CHECKSUMS_ASSET || entry.assetName.includes("/") || entry.assetName.includes("\\") || entry.assetName === "." || entry.assetName === "..") {
+      throw new Error(`Unsafe runtime mirror assetName in ${filePath}: ${entry.assetName}`);
+    }
+  }
+  return parsed;
+}
+
+function buildRuntimeReleaseBody(runtimes) {
+  const lines = [
+    "CNB mirror of verified external managed runtime archives referenced by Lithe-store plugins.",
+    "Each archive is redistributed verbatim with upstream SHA-256 verification:",
+    "",
+  ];
+  for (const item of runtimes) {
+    lines.push(`- \`${item.id}\` (\`${item.assetName}\`): ${item.sourceURL} — License: [${item.license}](${item.licenseURL}), SHA-256: \`${item.sha256}\``);
+  }
+  return lines.join("\n");
 }
 
 export async function run(argv = process.argv.slice(2)) {
@@ -434,14 +479,24 @@ export async function run(argv = process.argv.slice(2)) {
           if (prev && prev.sha256 !== dl.sha256) {
             throw new Error(`Conflicting SHA-256 for asset ${assetName} in ${plugin.id}`);
           }
-          desired.set(assetName, { url: dl.downloadURL, sha256: dl.sha256, maxBytes: MAX_ARCHIVE_BYTES });
+          desired.set(assetName, {
+            url: dl.downloadURL,
+            sha256: dl.sha256,
+            maxBytes: MAX_ARCHIVE_BYTES,
+            timeoutMs: ARCHIVE_DOWNLOAD_TIMEOUT_MS,
+          });
         }
       }
       for (const patch of deltasByPlugin.get(plugin.id) || []) {
         if (!selectedVersionNames.has(patch.toVersion)) continue;
         const assetName = path.basename(new URL(patch.downloadURL).pathname);
         if (!assetName) continue;
-        desired.set(assetName, { url: patch.downloadURL, sha256: patch.sha256, maxBytes: MAX_ARCHIVE_BYTES });
+        desired.set(assetName, {
+          url: patch.downloadURL,
+          sha256: patch.sha256,
+          maxBytes: MAX_ARCHIVE_BYTES,
+          timeoutMs: ARCHIVE_DOWNLOAD_TIMEOUT_MS,
+        });
       }
 
       const tag = `${PLUGIN_TAG_PREFIX}${plugin.id}`;
@@ -471,8 +526,30 @@ export async function run(argv = process.argv.slice(2)) {
         scratchDir,
       });
 
+      const runtimeManifest = await loadRuntimeMirrors();
+      if (runtimeManifest && runtimeManifest.runtimes.length > 0) {
+        const runtimeAssets = new Map();
+        for (const entry of runtimeManifest.runtimes) {
+          runtimeAssets.set(entry.assetName, {
+            url: entry.sourceURL,
+            sha256: entry.sha256,
+            maxBytes: MAX_ARCHIVE_BYTES,
+            timeoutMs: ARCHIVE_DOWNLOAD_TIMEOUT_MS,
+          });
+        }
+        await syncReleaseAssets(client, opts.repo, {
+          tag: RUNTIMES_TAG,
+          title: "CNB mirror for managed plugin runtimes",
+          body: buildRuntimeReleaseBody(runtimeManifest.runtimes),
+          targetCommitish: headSha,
+          desiredAssets: runtimeAssets,
+          scratchDir,
+        });
+      }
+
       const activeTags = new Set((index.plugins || []).map((p) => `${PLUGIN_TAG_PREFIX}${p.id}`));
       activeTags.add(ICONS_TAG);
+      activeTags.add(RUNTIMES_TAG);
       for (const rel of await client.listAllReleases(opts.repo)) {
         const tag = rel.tag_name || "";
         if (tag.startsWith(PLUGIN_TAG_PREFIX) && !activeTags.has(tag)) {
