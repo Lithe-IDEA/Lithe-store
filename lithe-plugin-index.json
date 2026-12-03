@@ -2292,6 +2292,31 @@
       "icon": "https://raw.githubusercontent.com/Lithe-IDEA/lithe-plugin-svn/f0b036471f3b5f97602c3f971adb2d762de6e6ed/assets/subversion.svg",
       "versions": [
         {
+          "version": "0.2.0",
+          "pluginAPIVersion": 0,
+          "requires": {
+            "vcsProviders": 0
+          },
+          "releaseDate": "2026-12-03",
+          "downloads": [
+            {
+              "platforms": ["darwin-arm64", "darwin-x64"],
+              "downloadURL": "https://github.com/Lithe-IDEA/lithe-plugin-svn/releases/download/v0.2.0/svn-support-0.2.0-darwin.zip",
+              "sha256": "dd03bf084ccfbc4bd89267a44c7147d9a46ed8c5f624b0edcd05d8e5e72e0387"
+            },
+            {
+              "platforms": ["windows-arm64"],
+              "downloadURL": "https://github.com/Lithe-IDEA/lithe-plugin-svn/releases/download/v0.2.0/svn-support-0.2.0-windows-arm64.zip",
+              "sha256": "f324243113a269698e9ffe6383fb9630a5d0bbd4b6b6e7fb728daf5336814484"
+            },
+            {
+              "platforms": ["windows-x64"],
+              "downloadURL": "https://github.com/Lithe-IDEA/lithe-plugin-svn/releases/download/v0.2.0/svn-support-0.2.0-windows-x64.zip",
+              "sha256": "5680497960021f2c33b90849473b57c6f6a0178f9593ba416222c6a766cd820d"
+            }
+          ]
+        },
+        {
           "version": "0.1.4",
           "pluginAPIVersion": 0,
           "requires": {
