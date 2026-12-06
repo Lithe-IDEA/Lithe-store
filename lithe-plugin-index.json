@@ -16,6 +16,34 @@
       "icon": "https://raw.githubusercontent.com/Lithe-IDEA/lithe-ai-plugins/56e69c3aa959fcca53bb898e62ad12e1ac1a53c3/plugins/claude-code/io.github.lithe-idea.claude-code/icons/claude-code.svg",
       "versions": [
         {
+          "version": "0.0.4",
+          "pluginAPIVersion": 0,
+          "requires": {
+            "agents": 0,
+            "backend": 0,
+            "commandInstallers": 0,
+            "toolDefinitions": 1
+          },
+          "releaseDate": "2026-12-06",
+          "downloads": [
+            {
+              "platforms": ["darwin-arm64", "darwin-x64"],
+              "downloadURL": "https://github.com/Lithe-IDEA/lithe-ai-plugins/releases/download/claude-code-v0.0.4/claude-code-0.0.4-darwin.zip",
+              "sha256": "a3770c2344144a4b7ce0c1a57d444cc0dc921fa41ab8d161674f83172b016a4c"
+            },
+            {
+              "platforms": ["windows-arm64"],
+              "downloadURL": "https://github.com/Lithe-IDEA/lithe-ai-plugins/releases/download/claude-code-v0.0.4/claude-code-0.0.4-windows-arm64.zip",
+              "sha256": "1174a3c49e3922a850ca0a8084c384cc2c52f271da76165972d9bc9dd587ab50"
+            },
+            {
+              "platforms": ["windows-x64"],
+              "downloadURL": "https://github.com/Lithe-IDEA/lithe-ai-plugins/releases/download/claude-code-v0.0.4/claude-code-0.0.4-windows-x64.zip",
+              "sha256": "8e7eb2c477b88635dad71a9f2c414c32015f2554a93ea2af551fc97369eb7fc6"
+            }
+          ]
+        },
+        {
           "version": "0.0.3",
           "pluginAPIVersion": 0,
           "requires": {
@@ -115,6 +143,34 @@
       "license": "MIT",
       "icon": "https://raw.githubusercontent.com/Lithe-IDEA/lithe-ai-plugins/1c5866ecb9ed3e9d4413f9085dcecf69ec5caab2/plugins/codex/assets/codex-store.svg",
       "versions": [
+        {
+          "version": "0.0.4",
+          "pluginAPIVersion": 0,
+          "requires": {
+            "agents": 0,
+            "backend": 0,
+            "commandInstallers": 0,
+            "toolDefinitions": 1
+          },
+          "releaseDate": "2026-12-06",
+          "downloads": [
+            {
+              "platforms": ["darwin-arm64", "darwin-x64"],
+              "downloadURL": "https://github.com/Lithe-IDEA/lithe-ai-plugins/releases/download/codex-v0.0.4/codex-0.0.4-darwin.zip",
+              "sha256": "bbe89a38e62a8d30c6299974b6523ac3a1056d3363627e7132ac34814d960a3d"
+            },
+            {
+              "platforms": ["windows-arm64"],
+              "downloadURL": "https://github.com/Lithe-IDEA/lithe-ai-plugins/releases/download/codex-v0.0.4/codex-0.0.4-windows-arm64.zip",
+              "sha256": "48246d62348d77798ee7b1ed47ab28a0ce8f858451243bd7c3628224f3f052ae"
+            },
+            {
+              "platforms": ["windows-x64"],
+              "downloadURL": "https://github.com/Lithe-IDEA/lithe-ai-plugins/releases/download/codex-v0.0.4/codex-0.0.4-windows-x64.zip",
+              "sha256": "709be4e2a908beea67cc7fd085b5a04f62d902859a27b1f7e171240638dcf4ad"
+            }
+          ]
+        },
         {
           "version": "0.0.3",
           "pluginAPIVersion": 0,
@@ -1996,6 +2052,34 @@
       "license": "MIT",
       "icon": "https://raw.githubusercontent.com/Lithe-IDEA/lithe-ai-plugins/0d079d7b4d9f090c916feecd3b5508a9d7145256/plugins/pi/io.github.lithe-idea.pi/icons/pi.svg",
       "versions": [
+        {
+          "version": "0.0.2",
+          "pluginAPIVersion": 0,
+          "requires": {
+            "agents": 0,
+            "backend": 0,
+            "commandInstallers": 0,
+            "toolDefinitions": 1
+          },
+          "releaseDate": "2026-12-06",
+          "downloads": [
+            {
+              "platforms": ["darwin-arm64", "darwin-x64"],
+              "downloadURL": "https://github.com/Lithe-IDEA/lithe-ai-plugins/releases/download/pi-v0.0.2/pi-0.0.2-darwin.zip",
+              "sha256": "34b5a6f30d21304d45dad559529ebbae6670fc5e3220ce35855c03700fea7a4b"
+            },
+            {
+              "platforms": ["windows-arm64"],
+              "downloadURL": "https://github.com/Lithe-IDEA/lithe-ai-plugins/releases/download/pi-v0.0.2/pi-0.0.2-windows-arm64.zip",
+              "sha256": "e543536643c7f135c492cf44ccc3453fe62234015824406596183cd05379f46c"
+            },
+            {
+              "platforms": ["windows-x64"],
+              "downloadURL": "https://github.com/Lithe-IDEA/lithe-ai-plugins/releases/download/pi-v0.0.2/pi-0.0.2-windows-x64.zip",
+              "sha256": "5c043b442df81d55ee649bc6566ce3da3bb1ac7f8fa96b17ed67f593c63a7a4e"
+            }
+          ]
+        },
         {
           "version": "0.0.1",
           "pluginAPIVersion": 0,
