@@ -33,14 +33,14 @@
 <tr>
 <td width="50%" valign="top">
 <h3><img src="https://raw.githubusercontent.com/Lithe-IDEA/lithe-ai-plugins/56e69c3aa959fcca53bb898e62ad12e1ac1a53c3/plugins/claude-code/io.github.lithe-idea.claude-code/icons/claude-code.svg" width="28" height="28" alt=""> <a href="https://github.com/Lithe-IDEA/lithe-ai-plugins">Claude Code</a></h3>
-<p><sub>Lithe Community · v0.0.3 · API 0（需 agents、backend、commandInstallers、toolDefinitions）</sub></p>
+<p><sub>Lithe Community · v0.0.4 · API 0（需 agents、backend、commandInstallers、toolDefinitions）</sub></p>
 <p>在 Lithe 的 Agent 工具窗口里使用你自己安装的 Claude Code（claude CLI）：对话、在 Lithe 里批准工具调用、查看计划、改动和用量，也可以在终端里打开 Claude Code。会话记录…</p>
 <p>🏷️ 其他 · 💻 macOS / Windows · <img src="https://img.shields.io/github/stars/Lithe-IDEA/lithe-ai-plugins?style=flat&label=stars&logo=github" alt="GitHub stars"></p>
 <p><code>agent</code> <code>ai</code> <code>claude</code></p>
 </td>
 <td width="50%" valign="top">
 <h3><img src="https://raw.githubusercontent.com/Lithe-IDEA/lithe-ai-plugins/1c5866ecb9ed3e9d4413f9085dcecf69ec5caab2/plugins/codex/assets/codex-store.svg" width="28" height="28" alt=""> <a href="https://github.com/Lithe-IDEA/lithe-ai-plugins">Codex</a></h3>
-<p><sub>Lithe Community · v0.0.3 · API 0（需 agents、backend、commandInstallers、toolDefinitions）</sub></p>
+<p><sub>Lithe Community · v0.0.4 · API 0（需 agents、backend、commandInstallers、toolDefinitions）</sub></p>
 <p>在 Lithe 的 Agent 工具窗口里使用你自己安装的 Codex（codex CLI）：对话、在 Lithe 里批准命令和改动、查看计划、用量和速率限制，也可以在终端里打开 Codex。会话记录交给 Lithe 统…</p>
 <p>🏷️ 其他 · 💻 macOS / Windows · <img src="https://img.shields.io/github/stars/Lithe-IDEA/lithe-ai-plugins?style=flat&label=stars&logo=github" alt="GitHub stars"></p>
 <p><code>agent</code> <code>ai</code> <code>codex</code></p>
@@ -112,7 +112,7 @@
 <tr>
 <td width="50%" valign="top">
 <h3><img src="https://raw.githubusercontent.com/Lithe-IDEA/lithe-ai-plugins/0d079d7b4d9f090c916feecd3b5508a9d7145256/plugins/pi/io.github.lithe-idea.pi/icons/pi.svg" width="28" height="28" alt=""> <a href="https://github.com/Lithe-IDEA/lithe-ai-plugins">Pi</a></h3>
-<p><sub>Lithe Community · v0.0.1 · API 0（需 agents、backend、commandInstallers、toolDefinitions）</sub></p>
+<p><sub>Lithe Community · v0.0.2 · API 0（需 agents、backend、commandInstallers、toolDefinitions）</sub></p>
 <p>在 Lithe 的 Agent 工具窗口里使用你自己安装的 Pi（pi CLI）：对话、在运行中补充输入、回答 Pi 扩展的权限确认和文本问题、选择模型与思考等级，并读写 Pi 的 models.json 与 setti…</p>
 <p>🏷️ 其他 · 💻 macOS / Windows · <img src="https://img.shields.io/github/stars/Lithe-IDEA/lithe-ai-plugins?style=flat&label=stars&logo=github" alt="GitHub stars"></p>
 <p><code>agent</code> <code>ai</code> <code>pi</code></p>
