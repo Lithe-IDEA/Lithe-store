@@ -2,6 +2,14 @@
   "schemaVersion": 0,
   "recommendations": [
     {
+      "pluginID": "io.github.lithe-idea.claude-code",
+      "markers": ["CLAUDE.md"]
+    },
+    {
+      "pluginID": "io.github.lithe-idea.codex",
+      "markers": ["AGENTS.md"]
+    },
+    {
       "pluginID": "io.github.lithe-idea.go-support",
       "markers": ["go.mod", "go.work"],
       "extensions": ["go"]
@@ -17,8 +25,31 @@
       "coveredBy": ["io.github.lithe-idea.java-navigation"]
     },
     {
+      "pluginID": "io.github.lithe-idea.lldb-debug",
+      "extensions": ["c", "cc", "cpp", "cxx", "h", "hh", "hpp", "hxx", "m", "mm", "swift"]
+    },
+    {
+      "pluginID": "io.github.lithe-idea.makefile-build",
+      "markers": ["GNUmakefile", "Makefile", "makefile"]
+    },
+    {
       "pluginID": "io.github.lithe-idea.maven-build",
       "markers": ["pom.xml"]
+    },
+    {
+      "pluginID": "io.github.lithe-idea.python-support",
+      "markers": ["Pipfile", "environment.yaml", "environment.yml", "pyproject.toml", "pyrefly.toml", "requirements.txt", "setup.cfg", "setup.py", "uv.lock"],
+      "extensions": ["py", "pyi", "pyw"]
+    },
+    {
+      "pluginID": "io.github.lithe-idea.rust-support",
+      "markers": ["Cargo.toml"],
+      "extensions": ["rs"]
+    },
+    {
+      "pluginID": "io.github.lithe-idea.tomcat",
+      "markers": ["web.xml"],
+      "extensions": ["jsp"]
     }
   ]
 }
