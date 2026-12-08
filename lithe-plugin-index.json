@@ -416,9 +416,9 @@
       "author": "Lithe Community",
       "repository": "https://github.com/Lithe-IDEA/lithe-plugin-go",
       "homepage": "https://github.com/Lithe-IDEA/lithe-plugin-go#readme",
-      "description": "Go support for the Viva preview: code intelligence through your own gopls, Go Modules build, vet, test and run entries for main packages, Delve debugging, and a Go module in New Project. Missing gopls or dlv can be installed from the plugin details.",
+      "description": "Go support for Lithe Desktop: code intelligence through your own gopls, Go Modules build, vet, test and run entries for main packages, Delve debugging, and a Go module in New Project. Missing gopls or dlv can be installed from the plugin details.",
       "localizedDescriptions": {
-        "zh-Hans": "适用于 Viva 预览版的 Go 支持：用你自己的 gopls 提供代码智能，Go Modules 的构建、检查、测试和 main 包运行入口，Delve 调试，以及「新建项目」里的 Go 模块。缺少 gopls 或 dlv 时可以在插件详情里安装。"
+        "zh-Hans": "适用于 Lithe Desktop 的 Go 支持：用你自己的 gopls 提供代码智能，Go Modules 的构建、检查、测试和 main 包运行入口，Delve 调试，以及「新建项目」里的 Go 模块。缺少 gopls 或 dlv 时可以在插件详情里安装。"
       },
       "tags": ["language", "go", "build", "debug", "testing"],
       "license": "Apache-2.0",
@@ -1854,9 +1854,9 @@
       "author": "Lithe Community",
       "repository": "https://github.com/Lithe-IDEA/lithe-plugin-lldb",
       "homepage": "https://github.com/Lithe-IDEA/lithe-plugin-lldb#readme",
-      "description": "LLDB debugger for the Viva preview: debug C, C++, Objective-C, Swift and Rust through your own lldb-dap, with breakpoints, stepping, variables and an lldb console with completion. macOS only; uses lldb-dap from the Xcode Command Line Tools, and a missing lldb-dap can be installed with Homebrew from the plugin details.",
+      "description": "LLDB debugger for Lithe Desktop: debug C, C++, Objective-C, Swift and Rust through your own lldb-dap, with breakpoints, stepping, variables and an lldb console with completion. macOS only; uses lldb-dap from the Xcode Command Line Tools, and a missing lldb-dap can be installed with Homebrew from the plugin details.",
       "localizedDescriptions": {
-        "zh-Hans": "适用于 Viva 预览版的 LLDB 调试器：通过你电脑上的 lldb-dap 调试 C、C++、Objective-C、Swift 和 Rust，支持断点、单步、变量，以及带补全的 lldb 控制台。仅支持 macOS，使用 Xcode 命令行工具自带的 lldb-dap；缺少时可以在插件详情里用 Homebrew 安装。"
+        "zh-Hans": "适用于 Lithe Desktop 的 LLDB 调试器：通过你电脑上的 lldb-dap 调试 C、C++、Objective-C、Swift 和 Rust，支持断点、单步、变量，以及带补全的 lldb 控制台。仅支持 macOS，使用 Xcode 命令行工具自带的 lldb-dap；缺少时可以在插件详情里用 Homebrew 安装。"
       },
       "tags": ["tool", "debug", "lldb", "cpp", "rust", "swift"],
       "license": "Apache-2.0",
@@ -1906,7 +1906,11 @@
       "author": "Lithe Community",
       "repository": "https://github.com/Lithe-IDEA/lithe-plugin-makefile",
       "homepage": "https://github.com/Lithe-IDEA/lithe-plugin-makefile#readme",
-      "description": "Makefile build system plugin for Lithe",
+      "description": "Makefile build system for Lithe Desktop: finds GNUmakefile, Makefile and makefile in the workspace and nested folders, lists their targets as run configurations and Before Launch steps, registers make as a build tool, and matches Make, Go and GCC diagnostics in the output. Uses the make on your computer.",
+      "localizedDescriptions": {
+        "zh-Hans": "适用于 Lithe Desktop 的 Makefile 构建系统：识别工作区及子目录里的 GNUmakefile、Makefile 和 makefile，把其中的目标列为运行配置和启动前步骤，把 make 登记为构建工具，并识别输出里 Make、Go、GCC 格式的诊断。使用你电脑上的 make。"
+      },
+      "tags": ["build", "make", "makefile"],
       "license": "Apache-2.0",
       "icon": "https://raw.githubusercontent.com/Lithe-IDEA/lithe-plugin-makefile/6ecad890c1d026e3af8a3a9bb87276e604c720f0/assets/makefile.svg",
       "versions": [
@@ -2297,7 +2301,11 @@
       "author": "Lithe Community",
       "repository": "https://github.com/Lithe-IDEA/lithe-plugin-python",
       "homepage": "https://github.com/Lithe-IDEA/lithe-plugin-python#readme",
-      "description": "Lithe 的 Python 支持插件（Lithe Store 社区插件，Pyrefly、工具链/.venv、pytest 与 debugpy）",
+      "description": "Python support for Lithe Desktop: Pyrefly code intelligence and type checking, run entries, a pytest test tree and the installed-package tree in the build window, uv, conda, Ruff and mypy tasks, debugpy debugging, and a Python project in New Project. Pyrefly and debugpy ship in the plugin; the interpreter, pytest, uv, conda and Ruff are your own.",
+      "localizedDescriptions": {
+        "zh-Hans": "适用于 Lithe Desktop 的 Python 支持：Pyrefly 代码智能和类型检查，构建窗口里的运行入口、pytest 测试树和已安装包的依赖树，uv、conda、Ruff、mypy 任务，debugpy 调试，以及「新建项目」里的 Python 项目。Pyrefly 和 debugpy 随插件分发，解释器、pytest、uv、conda 和 Ruff 用你电脑上的。"
+      },
+      "tags": ["language", "python", "build", "debug", "testing"],
       "license": "Apache-2.0",
       "icon": "https://raw.githubusercontent.com/Lithe-IDEA/lithe-plugin-python/ff4514a1ad00c4583adc705127d6359ad6c34a5a/io.github.lithe-idea.python-support/icons/python.svg",
       "versions": [
@@ -2515,7 +2523,11 @@
       "author": "Lithe Community",
       "repository": "https://github.com/Lithe-IDEA/lithe-plugin-rust",
       "homepage": "https://github.com/Lithe-IDEA/lithe-plugin-rust#readme",
-      "description": "Lithe 的 Rust 支持插件（Lithe Store 社区插件，rust-analyzer、Cargo 构建与 CodeLLDB 调试）",
+      "description": "Rust support for Lithe Desktop: rust-analyzer code intelligence, Cargo packages and targets in the build window (Build, Check, Clippy, Doc, Clean, run and the dependency tree), CodeLLDB debugging, and a Cargo package in New Project. cargo, rustup and rust-analyzer are your own; Lithe downloads CodeLLDB the first time you debug.",
+      "localizedDescriptions": {
+        "zh-Hans": "适用于 Lithe Desktop 的 Rust 支持：rust-analyzer 代码智能，构建窗口里的 Cargo 软件包和目标（Build、Check、Clippy、Doc、Clean、运行和依赖树），CodeLLDB 调试，以及「新建项目」里的 Cargo 软件包。cargo、rustup 和 rust-analyzer 用你电脑上的，CodeLLDB 在第一次调试前由 Lithe 下载。"
+      },
+      "tags": ["language", "rust", "cargo", "build", "debug"],
       "license": "Apache-2.0",
       "icon": "https://raw.githubusercontent.com/Lithe-IDEA/lithe-plugin-rust/e1d13090b96ea6d642d4383926ab03bc044d2777/io.github.lithe-idea.rust-support/icons/rust.svg",
       "versions": [
@@ -2596,7 +2608,11 @@
       "author": "Lithe Community",
       "repository": "https://github.com/Lithe-IDEA/lithe-plugin-svn",
       "homepage": "https://github.com/Lithe-IDEA/lithe-plugin-svn#readme",
-      "description": "Preview Subversion VCS provider plugin for Lithe IDE on macOS",
+      "description": "Subversion for Lithe Desktop on macOS and Windows: status, diff against the base, history, annotate, commit, rollback, update, conflict resolution and moves for the Subversion working copies in an open project. Uses your own svn client (1.8 or newer) with its configuration and credential cache.",
+      "localizedDescriptions": {
+        "zh-Hans": "在 macOS 和 Windows 的 Lithe Desktop 里使用 Subversion：对打开项目中的 Subversion 工作副本查看状态、与基准版本比较、查看历史和逐行注解，以及提交、回滚、更新、解决冲突和移动文件。使用你自己的 svn 客户端（1.8 或更新版本）及其配置和凭据缓存。"
+      },
+      "tags": ["vcs", "svn", "subversion"],
       "license": "Apache-2.0",
       "icon": "https://raw.githubusercontent.com/Lithe-IDEA/lithe-plugin-svn/f0b036471f3b5f97602c3f971adb2d762de6e6ed/assets/subversion.svg",
       "versions": [
@@ -2648,7 +2664,11 @@
       "author": "Lithe Community",
       "repository": "https://github.com/Lithe-IDEA/lithe-plugin-tomcat",
       "homepage": "https://github.com/Lithe-IDEA/lithe-plugin-tomcat#readme",
-      "description": "Lithe 的 Tomcat 支持插件 / Tomcat support plugin for Lithe",
+      "description": "Apache Tomcat for Lithe Desktop: finds the Web modules of a workspace (Maven and Gradle war modules, Eclipse Dynamic Web Projects and plain Web folders), builds them and runs them on the Tomcat you installed, and debugs them through an installed Java debugger. Each module runs in its own CATALINA_BASE in Lithe's workspace state.",
+      "localizedDescriptions": {
+        "zh-Hans": "适用于 Lithe Desktop 的 Apache Tomcat 支持：识别工作区里的 Web 模块（Maven 和 Gradle 的 war 模块、Eclipse Dynamic Web Project 和普通 Web 目录），构建后在你自己安装的 Tomcat 上运行，并可以用已安装的 Java 调试器调试。每个模块在 Lithe 的工作区状态目录里有自己的 CATALINA_BASE。"
+      },
+      "tags": ["tool", "server", "tomcat", "java", "web", "debug"],
       "license": "Apache-2.0",
       "icon": "https://raw.githubusercontent.com/Lithe-IDEA/lithe-plugin-tomcat/14e357cc885db96426aa5758a54ff443158cdc0b/assets/tomcat.svg",
       "versions": [
