@@ -33,7 +33,7 @@
 <tr>
 <td width="50%" valign="top">
 <h3><img src="https://raw.githubusercontent.com/Lithe-IDEA/lithe-ai-plugins/cecfc40ab16e1ffa44ef2140cffb1af00df53597/plugins/antigravity/io.github.lithe-idea.antigravity/icons/antigravity.png" width="28" height="28" alt=""> <a href="https://github.com/Lithe-IDEA/lithe-ai-plugins">Antigravity</a></h3>
-<p><sub>Lithe Community · v0.0.1 · API 0（需 agents、backend、toolDefinitions）</sub></p>
+<p><sub>Lithe Community · v0.0.2 · API 0（需 agents、backend、toolDefinitions）</sub></p>
 <p>在 Lithe 的 Agent 工具窗口里使用你自己安装的 Antigravity（agy CLI）：流式对话、审批工具调用、查看计划、切换模型与模式，也可以在终端运行或继续会话。本机会话记录交给 Lithe 统计用量、…</p>
 <p>🏷️ 其他 · 💻 macOS / Windows · <img src="https://img.shields.io/github/stars/Lithe-IDEA/lithe-ai-plugins?style=flat&label=stars&logo=github" alt="GitHub stars"></p>
 <p><code>agent</code> <code>ai</code> <code>antigravity</code></p>
