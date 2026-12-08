@@ -2,6 +2,49 @@
   "schemaVersion": 0,
   "plugins": [
     {
+      "id": "io.github.lithe-idea.antigravity",
+      "name": "Antigravity",
+      "author": "Lithe Community",
+      "repository": "https://github.com/Lithe-IDEA/lithe-ai-plugins",
+      "homepage": "https://github.com/Lithe-IDEA/lithe-ai-plugins/tree/main/plugins/antigravity#readme",
+      "description": "Antigravity in Lithe's Agent tool window, through the agy CLI you installed: chat with streamed replies, approve tool calls, follow plans, switch models and modes, and open or resume Antigravity in the terminal. Its local transcripts feed Lithe's usage statistics, history and search, with read-only SQLite metadata enrichment. Lithe's agent library reads and edits its MCP servers, hooks and custom Gemini-compatible providers. Requires an installed agy. Antigravity is Google's product; this plugin is not affiliated with Google.",
+      "localizedDescriptions": {
+        "zh-Hans": "在 Lithe 的 Agent 工具窗口里使用你自己安装的 Antigravity（agy CLI）：流式对话、审批工具调用、查看计划、切换模型与模式，也可以在终端运行或继续会话。本机会话记录交给 Lithe 统计用量、列出历史和全文搜索，并以只读 SQLite 查询补全元数据；Agent 资源库可以读写 MCP 服务器、Hooks 和自定义 Gemini 兼容供应商配置。需要预先安装 agy。Antigravity 是 Google 的产品，本插件与 Google 无关。"
+      },
+      "tags": ["agent", "ai", "antigravity"],
+      "license": "MIT",
+      "icon": "https://raw.githubusercontent.com/Lithe-IDEA/lithe-ai-plugins/cecfc40ab16e1ffa44ef2140cffb1af00df53597/plugins/antigravity/io.github.lithe-idea.antigravity/icons/antigravity.png",
+      "versions": [
+        {
+          "version": "0.0.1",
+          "pluginAPIVersion": 0,
+          "requires": {
+            "agents": 0,
+            "backend": 0,
+            "toolDefinitions": 1
+          },
+          "releaseDate": "2026-12-06",
+          "downloads": [
+            {
+              "platforms": ["darwin-arm64", "darwin-x64"],
+              "downloadURL": "https://github.com/Lithe-IDEA/lithe-ai-plugins/releases/download/antigravity-v0.0.1/antigravity-0.0.1-darwin.zip",
+              "sha256": "7ff97e4060f6bf622d39dc1e54fecca731ca8ca6fb116b2e8ffc699c012c64d1"
+            },
+            {
+              "platforms": ["windows-arm64"],
+              "downloadURL": "https://github.com/Lithe-IDEA/lithe-ai-plugins/releases/download/antigravity-v0.0.1/antigravity-0.0.1-windows-arm64.zip",
+              "sha256": "71f81637443a8be4d33bae0a45d97ae421fba305073ca0cffc2df0bb9b4ba309"
+            },
+            {
+              "platforms": ["windows-x64"],
+              "downloadURL": "https://github.com/Lithe-IDEA/lithe-ai-plugins/releases/download/antigravity-v0.0.1/antigravity-0.0.1-windows-x64.zip",
+              "sha256": "930e60e24d078ba8d4c8b9a9966b4855cfd02c5e747e57a901f98b424550b319"
+            }
+          ]
+        }
+      ]
+    },
+    {
       "id": "io.github.lithe-idea.claude-code",
       "name": "Claude Code",
       "author": "Lithe Community",
