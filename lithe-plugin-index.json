@@ -16,6 +16,33 @@
       "icon": "https://raw.githubusercontent.com/Lithe-IDEA/lithe-ai-plugins/cecfc40ab16e1ffa44ef2140cffb1af00df53597/plugins/antigravity/io.github.lithe-idea.antigravity/icons/antigravity.png",
       "versions": [
         {
+          "version": "0.0.2",
+          "pluginAPIVersion": 0,
+          "requires": {
+            "agents": 0,
+            "backend": 0,
+            "toolDefinitions": 1
+          },
+          "releaseDate": "2026-12-08",
+          "downloads": [
+            {
+              "platforms": ["darwin-arm64", "darwin-x64"],
+              "downloadURL": "https://github.com/Lithe-IDEA/lithe-ai-plugins/releases/download/antigravity-v0.0.2/antigravity-0.0.2-darwin.zip",
+              "sha256": "813dcdd9c429c1db1d1d4bc05ae806ac27d9034b28290a3a52fefa8b315807aa"
+            },
+            {
+              "platforms": ["windows-arm64"],
+              "downloadURL": "https://github.com/Lithe-IDEA/lithe-ai-plugins/releases/download/antigravity-v0.0.2/antigravity-0.0.2-windows-arm64.zip",
+              "sha256": "fce30fefb1ad2fb8ea4c31a8dde645854efafcd70cd404d89c4f49050374ebe1"
+            },
+            {
+              "platforms": ["windows-x64"],
+              "downloadURL": "https://github.com/Lithe-IDEA/lithe-ai-plugins/releases/download/antigravity-v0.0.2/antigravity-0.0.2-windows-x64.zip",
+              "sha256": "0967ec01d22c0dd04503a15a5ddfc7f98ee32a0cf87d4ee9739798735d667bea"
+            }
+          ]
+        },
+        {
           "version": "0.0.1",
           "pluginAPIVersion": 0,
           "requires": {
