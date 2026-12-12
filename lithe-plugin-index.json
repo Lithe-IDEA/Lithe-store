@@ -411,6 +411,70 @@
       ]
     },
     {
+      "id": "io.github.lithe-idea.cpp-support",
+      "name": "C/C++",
+      "author": "Lithe",
+      "repository": "https://github.com/Lithe-IDEA/lithe-plugin-cpp",
+      "homepage": "https://github.com/Lithe-IDEA/lithe-plugin-cpp#readme",
+      "description": "C and C++ with system clangd, CMake targets, project templates and CTest.",
+      "localizedDescriptions": {
+        "zh-Hans": "使用系统 clangd 编辑 C 和 C++，构建 CMake 目标、创建项目并运行 CTest。"
+      },
+      "license": "Apache-2.0",
+      "icon": "https://raw.githubusercontent.com/Lithe-IDEA/lithe-plugin-cpp/f4b660a92bd23167e0585f89998024240bdb24cd/icons/cplusplus.svg",
+      "versions": [
+        {
+          "version": "0.0.1",
+          "pluginAPIVersion": 0,
+          "requires": {
+            "languages": 0,
+            "languageServers": 0,
+            "backend": 0,
+            "settings": 0,
+            "toolDefinitions": 0,
+            "buildSystems": 0,
+            "buildProviders": 0,
+            "runConfigurationTypes": 0,
+            "projectGenerators": 0,
+            "debugAdapters": 0
+          },
+          "releaseDate": "2026-12-12",
+          "downloads": [
+            {
+              "platforms": ["darwin-arm64"],
+              "downloadURL": "https://github.com/Lithe-IDEA/lithe-plugin-cpp/releases/download/v0.0.1/cpp-support-0.0.1-darwin-arm64.zip",
+              "sha256": "9343a790580a0e70036dedc8b047c9a319d2e5b14152221344f34039103a9ba9"
+            },
+            {
+              "platforms": ["darwin-x64"],
+              "downloadURL": "https://github.com/Lithe-IDEA/lithe-plugin-cpp/releases/download/v0.0.1/cpp-support-0.0.1-darwin-x64.zip",
+              "sha256": "c1ab2f768d26350457ea0bcb2e0caf8f0e34162fd0ada985108561e6ad332778"
+            },
+            {
+              "platforms": ["linux-arm64"],
+              "downloadURL": "https://github.com/Lithe-IDEA/lithe-plugin-cpp/releases/download/v0.0.1/cpp-support-0.0.1-linux-arm64.zip",
+              "sha256": "f641af94e60be93249bbe474562266d32765c99054f6840f2823cd2083ff3796"
+            },
+            {
+              "platforms": ["linux-x64"],
+              "downloadURL": "https://github.com/Lithe-IDEA/lithe-plugin-cpp/releases/download/v0.0.1/cpp-support-0.0.1-linux-x64.zip",
+              "sha256": "9f39cbbfd5d61521a0b4d3af500db566ca74aecd877d11515035ce255f6aee4e"
+            },
+            {
+              "platforms": ["windows-arm64"],
+              "downloadURL": "https://github.com/Lithe-IDEA/lithe-plugin-cpp/releases/download/v0.0.1/cpp-support-0.0.1-windows-arm64.zip",
+              "sha256": "8514930464eed9c20e8a57212e20287d55da28d0ef9e9fe0a9888406944ea989"
+            },
+            {
+              "platforms": ["windows-x64"],
+              "downloadURL": "https://github.com/Lithe-IDEA/lithe-plugin-cpp/releases/download/v0.0.1/cpp-support-0.0.1-windows-x64.zip",
+              "sha256": "0826adbc9b90116b3e36b5f5bfe63abf2801051742e8ab678e8ddebe711af1af"
+            }
+          ]
+        }
+      ]
+    },
+    {
       "id": "io.github.lithe-idea.go-support",
       "name": "Go Support",
       "author": "Lithe Community",
@@ -3078,22 +3142,26 @@
       "author": "Lithe",
       "repository": "https://github.com/Lithe-IDEA/lithe-plugin-typescript",
       "homepage": "https://github.com/Lithe-IDEA/lithe-plugin-typescript#readme",
-      "description": "JavaScrirt 跟 TypeScript 的插件：基于TypeScript Native, JSX/TSX and npm scripts",
+      "description": "TypeScript and JavaScript with TypeScript Native, package scripts, project templates and test discovery.",
+      "localizedDescriptions": {
+        "zh-Hans": "使用 TypeScript Native 编辑 TypeScript 和 JavaScript，运行包脚本、创建项目并发现测试。"
+      },
       "license": "Apache-2.0",
+      "icon": "https://raw.githubusercontent.com/Lithe-IDEA/lithe-plugin-typescript/15c5f9751844b4b8a58c6c38bc1a26e7861347d0/icons/typescript.svg",
       "versions": [
         {
           "version": "0.0.2",
           "pluginAPIVersion": 0,
           "requires": {
-            "backend": 0,
-            "buildProviders": 0,
-            "buildSystems": 0,
-            "debugAdapters": 0,
-            "languageServers": 0,
             "languages": 0,
-            "projectGenerators": 0,
+            "languageServers": 0,
+            "backend": 0,
+            "settings": 0,
+            "buildSystems": 0,
+            "buildProviders": 0,
             "runConfigurationTypes": 0,
-            "settings": 0
+            "projectGenerators": 0,
+            "debugAdapters": 0
           },
           "releaseDate": "2026-12-12",
           "downloads": [
