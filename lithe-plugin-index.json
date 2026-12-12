@@ -2806,6 +2806,41 @@
       "icon": "https://raw.githubusercontent.com/Lithe-IDEA/lithe-plugin-rust/e1d13090b96ea6d642d4383926ab03bc044d2777/io.github.lithe-idea.rust-support/icons/rust.svg",
       "versions": [
         {
+          "version": "0.1.3",
+          "pluginAPIVersion": 0,
+          "requires": {
+            "backend": 0,
+            "buildProviders": 1,
+            "buildSystems": 0,
+            "commandInstallers": 1,
+            "debugAdapters": 0,
+            "languageServers": 0,
+            "languages": 0,
+            "projectGenerators": 0,
+            "settings": 0,
+            "toolDefinitions": 1,
+            "ui": 0
+          },
+          "releaseDate": "2026-12-12",
+          "downloads": [
+            {
+              "platforms": ["darwin-arm64", "darwin-x64"],
+              "downloadURL": "https://github.com/Lithe-IDEA/lithe-plugin-rust/releases/download/v0.1.3/rust-support-0.1.3-darwin.zip",
+              "sha256": "5510c597c4c3a2ff7bdb28f5a5f15a9a39d1146da07c57cf8943cf97647ae2f5"
+            },
+            {
+              "platforms": ["windows-arm64"],
+              "downloadURL": "https://github.com/Lithe-IDEA/lithe-plugin-rust/releases/download/v0.1.3/rust-support-0.1.3-windows-arm64.zip",
+              "sha256": "4a008975156a32dd44da085b3cd39710e740ca1a94f155ae61a4e3799cbcc164"
+            },
+            {
+              "platforms": ["windows-x64"],
+              "downloadURL": "https://github.com/Lithe-IDEA/lithe-plugin-rust/releases/download/v0.1.3/rust-support-0.1.3-windows-x64.zip",
+              "sha256": "f0002e2aeb05ea2bd4946204c6b36d577bbb26c0b7e15bece51e8b031ed7d3a6"
+            }
+          ]
+        },
+        {
           "version": "0.1.2",
           "pluginAPIVersion": 0,
           "requires": {

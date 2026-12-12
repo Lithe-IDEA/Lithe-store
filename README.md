@@ -136,7 +136,7 @@
 </td>
 <td width="50%" valign="top">
 <h3><img src="https://raw.githubusercontent.com/Lithe-IDEA/lithe-plugin-rust/e1d13090b96ea6d642d4383926ab03bc044d2777/io.github.lithe-idea.rust-support/icons/rust.svg" width="28" height="28" alt=""> <a href="https://github.com/Lithe-IDEA/lithe-plugin-rust">Rust Support</a></h3>
-<p><sub>Lithe Community · v0.1.2 · API 0（需 backend、buildProviders、buildSystems、commandInstallers、debugAdapters、languageServers、languages、projectGenerators、settings、toolDefinitions、ui）</sub></p>
+<p><sub>Lithe Community · v0.1.3 · API 0（需 backend、buildProviders、buildSystems、commandInstallers、debugAdapters、languageServers、languages、projectGenerators、settings、toolDefinitions、ui）</sub></p>
 <p>适用于 Lithe Desktop 的 Rust 支持：rust-analyzer 代码智能，构建窗口里的 Cargo 软件包和目标（Build、Check、Clippy、Doc、Clean、运行和依赖树），CodeLL…</p>
 <p>🏷️ 语言支持 · 💻 macOS / Windows · <img src="https://img.shields.io/github/stars/Lithe-IDEA/lithe-plugin-rust?style=flat&label=stars&logo=github" alt="GitHub stars"></p>
 <p><code>language</code> <code>rust</code> <code>cargo</code> <code>build</code> <code>debug</code></p>
