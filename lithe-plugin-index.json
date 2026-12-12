@@ -3071,6 +3071,65 @@
           ]
         }
       ]
+    },
+    {
+      "id": "io.github.lithe-idea.typescript-support",
+      "name": "TypeScript & JavaScript",
+      "author": "Lithe",
+      "repository": "https://github.com/Lithe-IDEA/lithe-plugin-typescript",
+      "homepage": "https://github.com/Lithe-IDEA/lithe-plugin-typescript#readme",
+      "description": "JavaScrirt 跟 TypeScript 的插件：基于TypeScript Native, JSX/TSX and npm scripts",
+      "license": "Apache-2.0",
+      "versions": [
+        {
+          "version": "0.0.2",
+          "pluginAPIVersion": 0,
+          "requires": {
+            "backend": 0,
+            "buildProviders": 0,
+            "buildSystems": 0,
+            "debugAdapters": 0,
+            "languageServers": 0,
+            "languages": 0,
+            "projectGenerators": 0,
+            "runConfigurationTypes": 0,
+            "settings": 0
+          },
+          "releaseDate": "2026-12-12",
+          "downloads": [
+            {
+              "platforms": ["darwin-arm64"],
+              "downloadURL": "https://github.com/Lithe-IDEA/lithe-plugin-typescript/releases/download/v0.0.2/io.github.lithe-idea.typescript-support-0.0.2-darwin-arm64.zip",
+              "sha256": "09fc52489dd8249154b7a736007c0cdc4653970d4e6d07831343fd4cf4a0b843"
+            },
+            {
+              "platforms": ["darwin-x64"],
+              "downloadURL": "https://github.com/Lithe-IDEA/lithe-plugin-typescript/releases/download/v0.0.2/io.github.lithe-idea.typescript-support-0.0.2-darwin-x64.zip",
+              "sha256": "31cc95f6b5319b52085b745fc9ec81ec7a090a4c9b480b8975412518bb0e59f8"
+            },
+            {
+              "platforms": ["linux-arm64"],
+              "downloadURL": "https://github.com/Lithe-IDEA/lithe-plugin-typescript/releases/download/v0.0.2/io.github.lithe-idea.typescript-support-0.0.2-linux-arm64.zip",
+              "sha256": "df915daedf4c307ac6c74dda76085f13eacaf3b2b4bc98eda64c962ddd588e53"
+            },
+            {
+              "platforms": ["linux-x64"],
+              "downloadURL": "https://github.com/Lithe-IDEA/lithe-plugin-typescript/releases/download/v0.0.2/io.github.lithe-idea.typescript-support-0.0.2-linux-x64.zip",
+              "sha256": "5be0fc985486eba79841e166e05ff69c51ee2e6749b1ac8c6aab9e39059f10e6"
+            },
+            {
+              "platforms": ["windows-arm64"],
+              "downloadURL": "https://github.com/Lithe-IDEA/lithe-plugin-typescript/releases/download/v0.0.2/io.github.lithe-idea.typescript-support-0.0.2-windows-arm64.zip",
+              "sha256": "346d8aa2613614b50f600d9ed367834d75fa6cb0fcd35dbd218a44924b6f2229"
+            },
+            {
+              "platforms": ["windows-x64"],
+              "downloadURL": "https://github.com/Lithe-IDEA/lithe-plugin-typescript/releases/download/v0.0.2/io.github.lithe-idea.typescript-support-0.0.2-windows-x64.zip",
+              "sha256": "45c3c841fb3b1a6a68148af82077c4e858cf4211c416bec023e6d607a6f41683"
+            }
+          ]
+        }
+      ]
     }
   ]
 }
