@@ -740,6 +740,37 @@
       "icon": "https://raw.githubusercontent.com/Lithe-IDEA/lithe-plugin-gradle/5b0703d55ac1f3b89d59bf7421f77b2df23c7681/io.github.lithe-idea.gradle-build/icons/gradle.svg",
       "versions": [
         {
+          "version": "2.0.2",
+          "pluginAPIVersion": 0,
+          "requires": {
+            "backend": 0,
+            "buildProviders": 1,
+            "buildSystems": 2,
+            "pluginFunctions": 0,
+            "projectGenerators": 0,
+            "settings": 0,
+            "sourceSettings": 0
+          },
+          "releaseDate": "2026-12-12",
+          "downloads": [
+            {
+              "platforms": ["darwin-arm64", "darwin-x64"],
+              "downloadURL": "https://github.com/Lithe-IDEA/lithe-plugin-gradle/releases/download/v2.0.2/gradle-build-2.0.2-darwin.zip",
+              "sha256": "9294693b66d477d07013a3f17473ba5b62268d8fcca721a289fc6a40e95b8e29"
+            },
+            {
+              "platforms": ["linux-x64", "linux-arm64"],
+              "downloadURL": "https://github.com/Lithe-IDEA/lithe-plugin-gradle/releases/download/v2.0.2/gradle-build-2.0.2-linux.zip",
+              "sha256": "9294693b66d477d07013a3f17473ba5b62268d8fcca721a289fc6a40e95b8e29"
+            },
+            {
+              "platforms": ["windows-x64", "windows-arm64"],
+              "downloadURL": "https://github.com/Lithe-IDEA/lithe-plugin-gradle/releases/download/v2.0.2/gradle-build-2.0.2-windows.zip",
+              "sha256": "9294693b66d477d07013a3f17473ba5b62268d8fcca721a289fc6a40e95b8e29"
+            }
+          ]
+        },
+        {
           "version": "2.0.1",
           "pluginAPIVersion": 0,
           "requires": {
@@ -867,6 +898,48 @@
       "license": "Apache-2.0",
       "icon": "https://raw.githubusercontent.com/Lithe-IDEA/lithe-plugin-java-navigation/ed9809ce21616aac25c938a915614f0ce06995fa/assets/java-support-lite.svg",
       "versions": [
+        {
+          "version": "0.2.2",
+          "pluginAPIVersion": 0,
+          "requires": {
+            "backend": 0,
+            "languageServers": 0,
+            "languages": 0
+          },
+          "releaseDate": "2026-12-12",
+          "downloads": [
+            {
+              "platforms": ["darwin-arm64"],
+              "downloadURL": "https://github.com/Lithe-IDEA/lithe-plugin-java-navigation/releases/download/v0.2.2/java-navigation-0.2.2-darwin-arm64.zip",
+              "sha256": "966db7c444a08d5addcb07b004d9d9ae2614c5e667323b30a4223380451e15e7"
+            },
+            {
+              "platforms": ["darwin-x64"],
+              "downloadURL": "https://github.com/Lithe-IDEA/lithe-plugin-java-navigation/releases/download/v0.2.2/java-navigation-0.2.2-darwin-x64.zip",
+              "sha256": "3f5ef42e99e8705c228a7324d9513a9be5f754b0677259fb589fed38fd512e72"
+            },
+            {
+              "platforms": ["linux-arm64"],
+              "downloadURL": "https://github.com/Lithe-IDEA/lithe-plugin-java-navigation/releases/download/v0.2.2/java-navigation-0.2.2-linux-arm64.zip",
+              "sha256": "f02d6e77a87e7d62f389049197ed6c4e0626dba5283783257f5c6adf08b3111f"
+            },
+            {
+              "platforms": ["linux-x64"],
+              "downloadURL": "https://github.com/Lithe-IDEA/lithe-plugin-java-navigation/releases/download/v0.2.2/java-navigation-0.2.2-linux-x64.zip",
+              "sha256": "d397da925f6b15535dc2949ad1e1278f22983b507c8f6c01593670b18a5ef321"
+            },
+            {
+              "platforms": ["windows-arm64"],
+              "downloadURL": "https://github.com/Lithe-IDEA/lithe-plugin-java-navigation/releases/download/v0.2.2/java-navigation-0.2.2-windows-arm64.zip",
+              "sha256": "dcc4c6b1e8f39e7ce9b903c36170db5886594d0fa7e63d18230cc06ffb3abb45"
+            },
+            {
+              "platforms": ["windows-x64"],
+              "downloadURL": "https://github.com/Lithe-IDEA/lithe-plugin-java-navigation/releases/download/v0.2.2/java-navigation-0.2.2-windows-x64.zip",
+              "sha256": "30600f0a841c70bb13e97179eb5192a599e6ebd84e987f504aaf3e56d94e22fd"
+            }
+          ]
+        },
         {
           "version": "0.2.1",
           "pluginAPIVersion": 0,
@@ -1101,6 +1174,52 @@
       "license": "Apache-2.0",
       "icon": "https://raw.githubusercontent.com/Lithe-IDEA/lithe-plugin-java/b0ac02766c607e7732fa0f3656ce8ca6d74a1e5a/assets/java-support.svg",
       "versions": [
+        {
+          "version": "4.4.1",
+          "pluginAPIVersion": 0,
+          "requires": {
+            "backend": 0,
+            "debugAdapters": 0,
+            "languageServers": 0,
+            "languages": 0,
+            "managedRuntimes": 1,
+            "pluginFunctions": 0,
+            "projectGenerators": 0,
+            "settings": 0,
+            "sourceSettings": 1,
+            "toolDefinitions": 1,
+            "toolchainProviders": 0,
+            "ui": 0
+          },
+          "releaseDate": "2026-12-12",
+          "downloads": [
+            {
+              "platforms": ["darwin-arm64"],
+              "downloadURL": "https://github.com/Lithe-IDEA/lithe-plugin-java/releases/download/v4.4.1/Lithe-Java-Support-4.4.1-darwin-arm64.zip",
+              "sha256": "d8125337bbecb60f0e5450ec0f84c9267226be1d6a9a22f66e924da5e93791cf"
+            },
+            {
+              "platforms": ["darwin-x64"],
+              "downloadURL": "https://github.com/Lithe-IDEA/lithe-plugin-java/releases/download/v4.4.1/Lithe-Java-Support-4.4.1-darwin-x64.zip",
+              "sha256": "4f376dd41fdf707cd34848e84589564d4e1cdfd9fc51e1c5d92ce0b6fe62dc1a"
+            },
+            {
+              "platforms": ["linux-arm64"],
+              "downloadURL": "https://github.com/Lithe-IDEA/lithe-plugin-java/releases/download/v4.4.1/Lithe-Java-Support-4.4.1-linux-arm64.zip",
+              "sha256": "28a543f2d3e4a253e35040224c1d0da93e7819112ebe4d324c607abab708a011"
+            },
+            {
+              "platforms": ["linux-x64"],
+              "downloadURL": "https://github.com/Lithe-IDEA/lithe-plugin-java/releases/download/v4.4.1/Lithe-Java-Support-4.4.1-linux-x64.zip",
+              "sha256": "244cc82fe6c5a3f2eb6632cf39d91ea4b4e82203a886f7c64de7ea27274394d0"
+            },
+            {
+              "platforms": ["windows-x64"],
+              "downloadURL": "https://github.com/Lithe-IDEA/lithe-plugin-java/releases/download/v4.4.1/Lithe-Java-Support-4.4.1-windows-x64.zip",
+              "sha256": "ed65ae08d5aecd5624ed756e4a233d8cf81bc0b3ddb82e71f11455c55d8a4f55"
+            }
+          ]
+        },
         {
           "version": "4.4.0",
           "pluginAPIVersion": 0,
@@ -1915,6 +2034,48 @@
       "icon": "https://raw.githubusercontent.com/Lithe-IDEA/lithe-plugin-makefile/6ecad890c1d026e3af8a3a9bb87276e604c720f0/assets/makefile.svg",
       "versions": [
         {
+          "version": "0.0.2",
+          "pluginAPIVersion": 0,
+          "requires": {
+            "backend": 0,
+            "beforeLaunchTasks": 0,
+            "buildProviders": 0,
+            "buildSystems": 0,
+            "runConfigurationTypes": 0,
+            "settings": 0,
+            "toolDefinitions": 1,
+            "ui": 0
+          },
+          "releaseDate": "2026-12-12",
+          "downloads": [
+            {
+              "platforms": ["darwin-arm64", "darwin-x64"],
+              "downloadURL": "https://github.com/Lithe-IDEA/lithe-plugin-makefile/releases/download/v0.0.2/makefile-build-0.0.2-darwin.zip",
+              "sha256": "736cd9863b3ea92ad9534cc2dc3dd2ef2a98f423be8ce7899611a0d675274032"
+            },
+            {
+              "platforms": ["linux-arm64"],
+              "downloadURL": "https://github.com/Lithe-IDEA/lithe-plugin-makefile/releases/download/v0.0.2/makefile-build-0.0.2-linux-arm64.zip",
+              "sha256": "ad62152c584e1facfcc701f51bb514a41a4df4c149e699de36f6f6078ca43718"
+            },
+            {
+              "platforms": ["linux-x64"],
+              "downloadURL": "https://github.com/Lithe-IDEA/lithe-plugin-makefile/releases/download/v0.0.2/makefile-build-0.0.2-linux-x64.zip",
+              "sha256": "f4e587b6d416175644bcf0c430883dc67035ba16ddc0993601a00f814a3073e3"
+            },
+            {
+              "platforms": ["windows-arm64"],
+              "downloadURL": "https://github.com/Lithe-IDEA/lithe-plugin-makefile/releases/download/v0.0.2/makefile-build-0.0.2-windows-arm64.zip",
+              "sha256": "2bca21994a981eff324d445def0012e8b26194b17c330eb1a73216fcd9587976"
+            },
+            {
+              "platforms": ["windows-x64"],
+              "downloadURL": "https://github.com/Lithe-IDEA/lithe-plugin-makefile/releases/download/v0.0.2/makefile-build-0.0.2-windows-x64.zip",
+              "sha256": "d05f4f87a433807a7bb8303d7db57c05f5b68e9c30aa7eb23dd5c34587ba7a05"
+            }
+          ]
+        },
+        {
           "version": "0.0.1",
           "pluginAPIVersion": 0,
           "requires": {
@@ -1972,6 +2133,39 @@
       "license": "Apache-2.0",
       "icon": "https://raw.githubusercontent.com/Lithe-IDEA/lithe-plugin-maven/2acc9ef62a5942d04c3f7156ad81a6b3f00980b8/io.github.lithe-idea.maven-build/icons/maven.svg",
       "versions": [
+        {
+          "version": "1.0.5",
+          "pluginAPIVersion": 0,
+          "requires": {
+            "backend": 0,
+            "beforeLaunchTasks": 0,
+            "buildProviders": 1,
+            "buildSystems": 2,
+            "projectGenerators": 0,
+            "runConfigurationTypes": 0,
+            "settings": 0,
+            "sourceSettings": 0,
+            "toolDefinitions": 1
+          },
+          "releaseDate": "2026-12-12",
+          "downloads": [
+            {
+              "platforms": ["darwin-arm64", "darwin-x64"],
+              "downloadURL": "https://github.com/Lithe-IDEA/lithe-plugin-maven/releases/download/v1.0.5/maven-build-1.0.5-darwin.zip",
+              "sha256": "fe45017df57d7fdfbf7714ce6a534a4402cb47633ffd60516bcf3de109f7d008"
+            },
+            {
+              "platforms": ["linux-x64", "linux-arm64"],
+              "downloadURL": "https://github.com/Lithe-IDEA/lithe-plugin-maven/releases/download/v1.0.5/maven-build-1.0.5-linux.zip",
+              "sha256": "fe45017df57d7fdfbf7714ce6a534a4402cb47633ffd60516bcf3de109f7d008"
+            },
+            {
+              "platforms": ["windows-x64", "windows-arm64"],
+              "downloadURL": "https://github.com/Lithe-IDEA/lithe-plugin-maven/releases/download/v1.0.5/maven-build-1.0.5-windows.zip",
+              "sha256": "fe45017df57d7fdfbf7714ce6a534a4402cb47633ffd60516bcf3de109f7d008"
+            }
+          ]
+        },
         {
           "version": "1.0.4",
           "pluginAPIVersion": 0,
@@ -2210,6 +2404,34 @@
       "icon": "https://raw.githubusercontent.com/Lithe-IDEA/lithe-ai-plugins/0d079d7b4d9f090c916feecd3b5508a9d7145256/plugins/pi/io.github.lithe-idea.pi/icons/pi.svg",
       "versions": [
         {
+          "version": "0.1.1",
+          "pluginAPIVersion": 0,
+          "requires": {
+            "agents": 0,
+            "backend": 0,
+            "commandInstallers": 0,
+            "toolDefinitions": 1
+          },
+          "releaseDate": "2026-12-12",
+          "downloads": [
+            {
+              "platforms": ["darwin-arm64", "darwin-x64"],
+              "downloadURL": "https://github.com/Lithe-IDEA/lithe-ai-plugins/releases/download/pi-v0.1.1/pi-0.1.1-darwin.zip",
+              "sha256": "d967cc6b7f3427f628098a120894c25466925ce6b3615379de0dc46a18a6c166"
+            },
+            {
+              "platforms": ["windows-arm64"],
+              "downloadURL": "https://github.com/Lithe-IDEA/lithe-ai-plugins/releases/download/pi-v0.1.1/pi-0.1.1-windows-arm64.zip",
+              "sha256": "fc7f10f775f9e792031f4c5b61b3ea0965938e20d162c35c211dd48f94d3ca38"
+            },
+            {
+              "platforms": ["windows-x64"],
+              "downloadURL": "https://github.com/Lithe-IDEA/lithe-ai-plugins/releases/download/pi-v0.1.1/pi-0.1.1-windows-x64.zip",
+              "sha256": "a3bc27c3885ce603e38e84614fdeeea455d552b02cbcebeb682caef3d90ea477"
+            }
+          ]
+        },
+        {
           "version": "0.1.0",
           "pluginAPIVersion": 0,
           "requires": {
@@ -2309,6 +2531,58 @@
       "license": "Apache-2.0",
       "icon": "https://raw.githubusercontent.com/Lithe-IDEA/lithe-plugin-python/ff4514a1ad00c4583adc705127d6359ad6c34a5a/io.github.lithe-idea.python-support/icons/python.svg",
       "versions": [
+        {
+          "version": "1.2.2",
+          "pluginAPIVersion": 0,
+          "requires": {
+            "backend": 0,
+            "buildProviders": 1,
+            "buildSystems": 1,
+            "debugAdapters": 0,
+            "languageServers": 0,
+            "languages": 0,
+            "outputLinkMatchers": 0,
+            "projectGenerators": 0,
+            "runConfigurationTypes": 0,
+            "settings": 0,
+            "toolDefinitions": 0,
+            "toolchainProviders": 0,
+            "ui": 0
+          },
+          "releaseDate": "2026-12-12",
+          "downloads": [
+            {
+              "platforms": ["darwin-arm64"],
+              "downloadURL": "https://github.com/Lithe-IDEA/lithe-plugin-python/releases/download/v1.2.2/python-support-1.2.2-darwin-arm64.zip",
+              "sha256": "1bfdf6e66b01e40927d1e4dd704ebd2be3e9f60d89ecf9c0776e601c384115c0"
+            },
+            {
+              "platforms": ["darwin-x64"],
+              "downloadURL": "https://github.com/Lithe-IDEA/lithe-plugin-python/releases/download/v1.2.2/python-support-1.2.2-darwin-x64.zip",
+              "sha256": "12e90660f60de60a0aac7821a7e0e48199bb16e82f1b8a8a161fb45a846c902d"
+            },
+            {
+              "platforms": ["linux-arm64"],
+              "downloadURL": "https://github.com/Lithe-IDEA/lithe-plugin-python/releases/download/v1.2.2/python-support-1.2.2-linux-arm64.zip",
+              "sha256": "442eba480dfda0fb942ee7c3f566a83c8edeacaf85677e6a24d3c0c284e4c5e5"
+            },
+            {
+              "platforms": ["linux-x64"],
+              "downloadURL": "https://github.com/Lithe-IDEA/lithe-plugin-python/releases/download/v1.2.2/python-support-1.2.2-linux-x64.zip",
+              "sha256": "81e4f4ee54744bbbe2b7b3416bfdc74c52247a4c764eff45329cd56d1ed7e401"
+            },
+            {
+              "platforms": ["windows-arm64"],
+              "downloadURL": "https://github.com/Lithe-IDEA/lithe-plugin-python/releases/download/v1.2.2/python-support-1.2.2-windows-arm64.zip",
+              "sha256": "96c6a5142d4830850dd95244daf7b7b9708db6098217aaacc57ad17c5010697a"
+            },
+            {
+              "platforms": ["windows-x64"],
+              "downloadURL": "https://github.com/Lithe-IDEA/lithe-plugin-python/releases/download/v1.2.2/python-support-1.2.2-windows-x64.zip",
+              "sha256": "8b36365bf957a4c9f1233d79f2d62262448da013e4df6793a87d06a84dc105d9"
+            }
+          ]
+        },
         {
           "version": "1.2.1",
           "pluginAPIVersion": 0,
@@ -2532,6 +2806,41 @@
       "icon": "https://raw.githubusercontent.com/Lithe-IDEA/lithe-plugin-rust/e1d13090b96ea6d642d4383926ab03bc044d2777/io.github.lithe-idea.rust-support/icons/rust.svg",
       "versions": [
         {
+          "version": "0.1.2",
+          "pluginAPIVersion": 0,
+          "requires": {
+            "backend": 0,
+            "buildProviders": 1,
+            "buildSystems": 0,
+            "commandInstallers": 1,
+            "debugAdapters": 0,
+            "languageServers": 0,
+            "languages": 0,
+            "projectGenerators": 0,
+            "settings": 0,
+            "toolDefinitions": 1,
+            "ui": 0
+          },
+          "releaseDate": "2026-12-12",
+          "downloads": [
+            {
+              "platforms": ["darwin-arm64", "darwin-x64"],
+              "downloadURL": "https://github.com/Lithe-IDEA/lithe-plugin-rust/releases/download/v0.1.2/rust-support-0.1.2-darwin.zip",
+              "sha256": "b8b4a33c01f0686611f827f1e3130c7a98f965da1c6e86fbee1be2b51ffad492"
+            },
+            {
+              "platforms": ["windows-arm64"],
+              "downloadURL": "https://github.com/Lithe-IDEA/lithe-plugin-rust/releases/download/v0.1.2/rust-support-0.1.2-windows-arm64.zip",
+              "sha256": "73f1be2dff3fbc884a1948d7e9ec3cf27858a5f14de869f553b70e56181e66ba"
+            },
+            {
+              "platforms": ["windows-x64"],
+              "downloadURL": "https://github.com/Lithe-IDEA/lithe-plugin-rust/releases/download/v0.1.2/rust-support-0.1.2-windows-x64.zip",
+              "sha256": "6eeecf89eb499b91200a096960e041bfeb3ea5f5fb1a8d3ab3aec04abf246fc4"
+            }
+          ]
+        },
+        {
           "version": "0.1.1",
           "pluginAPIVersion": 0,
           "requires": {
@@ -2672,6 +2981,33 @@
       "license": "Apache-2.0",
       "icon": "https://raw.githubusercontent.com/Lithe-IDEA/lithe-plugin-tomcat/14e357cc885db96426aa5758a54ff443158cdc0b/assets/tomcat.svg",
       "versions": [
+        {
+          "version": "0.0.2",
+          "pluginAPIVersion": 0,
+          "requires": {
+            "buildProviders": 0,
+            "buildSystems": 0,
+            "settings": 0
+          },
+          "releaseDate": "2026-12-12",
+          "downloads": [
+            {
+              "platforms": ["darwin-arm64", "darwin-x64"],
+              "downloadURL": "https://github.com/Lithe-IDEA/lithe-plugin-tomcat/releases/download/v0.0.2/tomcat-0.0.2-darwin.zip",
+              "sha256": "5d7f5c120891453b97cf7dc873acb4e15c89109e67c73dd883625467c79a0173"
+            },
+            {
+              "platforms": ["linux-x64", "linux-arm64"],
+              "downloadURL": "https://github.com/Lithe-IDEA/lithe-plugin-tomcat/releases/download/v0.0.2/tomcat-0.0.2-linux.zip",
+              "sha256": "5d7f5c120891453b97cf7dc873acb4e15c89109e67c73dd883625467c79a0173"
+            },
+            {
+              "platforms": ["windows-x64", "windows-arm64"],
+              "downloadURL": "https://github.com/Lithe-IDEA/lithe-plugin-tomcat/releases/download/v0.0.2/tomcat-0.0.2-windows.zip",
+              "sha256": "5d7f5c120891453b97cf7dc873acb4e15c89109e67c73dd883625467c79a0173"
+            }
+          ]
+        },
         {
           "version": "0.0.1",
           "pluginAPIVersion": 0,

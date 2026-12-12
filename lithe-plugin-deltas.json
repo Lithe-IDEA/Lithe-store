@@ -16,6 +16,19 @@
     },
     {
       "pluginID": "io.github.lithe-idea.python-support",
+      "platform": "darwin-arm64",
+      "fromVersion": "1.2.1",
+      "fromSHA256": "12bf0d7128d4d8cd8c496e0368a3a455bfc2a9ee856a4f5b9424b6f220c3222e",
+      "toVersion": "1.2.2",
+      "toSHA256": "1bfdf6e66b01e40927d1e4dd704ebd2be3e9f60d89ecf9c0776e601c384115c0",
+      "toSize": 21180537,
+      "format": "zstd-prefix",
+      "downloadURL": "https://github.com/Lithe-IDEA/lithe-plugin-python/releases/download/v1.2.2/python-support-1.2.2-darwin-arm64.from-1.2.1.zip.zst",
+      "sha256": "da16ca49975b7e2adb6edd9820c46213522602af3790dccda455fa1dbc641f76",
+      "size": 833942
+    },
+    {
+      "pluginID": "io.github.lithe-idea.python-support",
       "platform": "darwin-x64",
       "fromVersion": "1.2.0",
       "fromSHA256": "8184b9e99e74018ac2254abbb95b66962d8d5dd3e4cc497c840f9a07ea22e550",
@@ -26,6 +39,19 @@
       "downloadURL": "https://github.com/Lithe-IDEA/lithe-plugin-python/releases/download/v1.2.1/python-support-1.2.1-darwin-x64.from-1.2.0.zip.zst",
       "sha256": "deeaed6b57baa3d8f715e41134212e0e442674b40428eae27876a99c01941013",
       "size": 24437
+    },
+    {
+      "pluginID": "io.github.lithe-idea.python-support",
+      "platform": "darwin-x64",
+      "fromVersion": "1.2.1",
+      "fromSHA256": "8359cd31ad4f508abc16ed2c322a1dcbcc8e6a2622b4fec64f95adecb0aecc52",
+      "toVersion": "1.2.2",
+      "toSHA256": "12e90660f60de60a0aac7821a7e0e48199bb16e82f1b8a8a161fb45a846c902d",
+      "toSize": 21869422,
+      "format": "zstd-prefix",
+      "downloadURL": "https://github.com/Lithe-IDEA/lithe-plugin-python/releases/download/v1.2.2/python-support-1.2.2-darwin-x64.from-1.2.1.zip.zst",
+      "sha256": "35c60a1ff086218623ebd9f076df6bf1f5079cf0cc956902de7349d2f9235e24",
+      "size": 869004
     },
     {
       "pluginID": "io.github.lithe-idea.python-support",
@@ -42,6 +68,19 @@
     },
     {
       "pluginID": "io.github.lithe-idea.python-support",
+      "platform": "linux-arm64",
+      "fromVersion": "1.2.1",
+      "fromSHA256": "e61abb2e69898ab6580bcdf2b50a1deb529fc11d5b06b8a9ba5c90ef3da415f7",
+      "toVersion": "1.2.2",
+      "toSHA256": "442eba480dfda0fb942ee7c3f566a83c8edeacaf85677e6a24d3c0c284e4c5e5",
+      "toSize": 21770359,
+      "format": "zstd-prefix",
+      "downloadURL": "https://github.com/Lithe-IDEA/lithe-plugin-python/releases/download/v1.2.2/python-support-1.2.2-linux-arm64.from-1.2.1.zip.zst",
+      "sha256": "061f90dee8f428369ecd8a666c1bc75219aa96313ea453105597001350f12a6d",
+      "size": 928336
+    },
+    {
+      "pluginID": "io.github.lithe-idea.python-support",
       "platform": "linux-x64",
       "fromVersion": "1.2.0",
       "fromSHA256": "2111ef73a0e88b1d35bda4e600b6c682a256c7b894f9fa670526f1075757f3ed",
@@ -52,6 +91,19 @@
       "downloadURL": "https://github.com/Lithe-IDEA/lithe-plugin-python/releases/download/v1.2.1/python-support-1.2.1-linux-x64.from-1.2.0.zip.zst",
       "sha256": "7312e91d59ac4728795b00819b49f0cfad97a093a7256ab539b66dadee2395d4",
       "size": 25062
+    },
+    {
+      "pluginID": "io.github.lithe-idea.python-support",
+      "platform": "linux-x64",
+      "fromVersion": "1.2.1",
+      "fromSHA256": "41a814db593da2c93c86f43d7d5974ca1084859eb992048d4f6c48c39dd99ad5",
+      "toVersion": "1.2.2",
+      "toSHA256": "81e4f4ee54744bbbe2b7b3416bfdc74c52247a4c764eff45329cd56d1ed7e401",
+      "toSize": 22419990,
+      "format": "zstd-prefix",
+      "downloadURL": "https://github.com/Lithe-IDEA/lithe-plugin-python/releases/download/v1.2.2/python-support-1.2.2-linux-x64.from-1.2.1.zip.zst",
+      "sha256": "b94630b45ed8e270b7557c34ce3fa54fcc567ab0569c4278739ff9d7e614b85e",
+      "size": 987321
     },
     {
       "pluginID": "io.github.lithe-idea.python-support",
@@ -68,6 +120,19 @@
     },
     {
       "pluginID": "io.github.lithe-idea.python-support",
+      "platform": "windows-arm64",
+      "fromVersion": "1.2.1",
+      "fromSHA256": "b8f4664093c9bbd1e95d5e9bc26ee74eacb78d4aa36f5869e2084dd153d8ac15",
+      "toVersion": "1.2.2",
+      "toSHA256": "96c6a5142d4830850dd95244daf7b7b9708db6098217aaacc57ad17c5010697a",
+      "toSize": 21179909,
+      "format": "zstd-prefix",
+      "downloadURL": "https://github.com/Lithe-IDEA/lithe-plugin-python/releases/download/v1.2.2/python-support-1.2.2-windows-arm64.from-1.2.1.zip.zst",
+      "sha256": "0cd0907cfd729c09a6964f8ee6a50658b9ca61a26b82223b7bc0d1422449cc95",
+      "size": 852626
+    },
+    {
+      "pluginID": "io.github.lithe-idea.python-support",
       "platform": "windows-x64",
       "fromVersion": "1.2.0",
       "fromSHA256": "88fb51fa6b60b743f0eae369ef305e37d91c8fd7fa88cba1639b7cb852cee45c",
@@ -78,6 +143,19 @@
       "downloadURL": "https://github.com/Lithe-IDEA/lithe-plugin-python/releases/download/v1.2.1/python-support-1.2.1-windows-x64.from-1.2.0.zip.zst",
       "sha256": "73ee05666c7c97337f0928ca49fa187aeb7670846466bbbb23079ca45be63d4a",
       "size": 667412
+    },
+    {
+      "pluginID": "io.github.lithe-idea.python-support",
+      "platform": "windows-x64",
+      "fromVersion": "1.2.1",
+      "fromSHA256": "84a3f012aa3aba3542c38d2f7b934632a10370c992bf64f16c20dc324250fb28",
+      "toVersion": "1.2.2",
+      "toSHA256": "8b36365bf957a4c9f1233d79f2d62262448da013e4df6793a87d06a84dc105d9",
+      "toSize": 21949895,
+      "format": "zstd-prefix",
+      "downloadURL": "https://github.com/Lithe-IDEA/lithe-plugin-python/releases/download/v1.2.2/python-support-1.2.2-windows-x64.from-1.2.1.zip.zst",
+      "sha256": "b3d0e7bf61fd1d2385256bea5c34a021c7e989c45606eae372b658d509c6d750",
+      "size": 907601
     }
   ]
 }
