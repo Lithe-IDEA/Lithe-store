@@ -65,14 +65,14 @@
 <tr>
 <td width="50%" valign="top">
 <h3><img src="https://raw.githubusercontent.com/Lithe-IDEA/lithe-plugin-gradle/5b0703d55ac1f3b89d59bf7421f77b2df23c7681/io.github.lithe-idea.gradle-build/icons/gradle.svg" width="28" height="28" alt=""> <a href="https://github.com/Lithe-IDEA/lithe-plugin-gradle">Gradle</a></h3>
-<p><sub>Lithe Community · v2.0.1 · API 0（需 backend、buildProviders、buildSystems、pluginFunctions、projectGenerators、settings、sourceSettings）</sub></p>
+<p><sub>Lithe Community · v2.0.2 · API 0（需 backend、buildProviders、buildSystems、pluginFunctions、projectGenerators、settings、sourceSettings）</sub></p>
 <p>适用于 Lithe Desktop 的 Gradle 集成：项目与任务树、JavaExec 应用、构建、测试、编译诊断和依赖树，支持模块字节码与本地 JAR 设置。需要 Gradle 7.6+ 与兼容的 Java；新编译…</p>
 <p>🏷️ 构建工具 · 💻 macOS / Windows / Linux · <img src="https://img.shields.io/github/stars/Lithe-IDEA/lithe-plugin-gradle?style=flat&label=stars&logo=github" alt="GitHub stars"></p>
 <p><code>build</code> <code>gradle</code> <code>java</code> <code>testing</code></p>
 </td>
 <td width="50%" valign="top">
 <h3><img src="https://raw.githubusercontent.com/Lithe-IDEA/lithe-plugin-java/b0ac02766c607e7732fa0f3656ce8ca6d74a1e5a/assets/java-support.svg" width="28" height="28" alt=""> <a href="https://github.com/Lithe-IDEA/lithe-plugin-java">Java Support</a></h3>
-<p><sub>Lithe Community · v4.4.0 · API 0（需 backend、debugAdapters、languageServers、languages、managedRuntimes、pluginFunctions、projectGenerators、settings、sourceSettings、toolDefinitions、toolchainProviders、ui）</sub></p>
+<p><sub>Lithe Community · v4.4.1 · API 0（需 backend、debugAdapters、languageServers、languages、managedRuntimes、pluginFunctions、projectGenerators、settings、sourceSettings、toolDefinitions、toolchainProviders、ui）</sub></p>
 <p>基于你自己安装的 Eclipse JDT 语言服务器（Homebrew jdtls、mason.nvim、Scoop 或 VS Code Java 扩展）的完整 Java 支持，需要 JDK 21 或更新版本来运行它：补…</p>
 <p>🏷️ 语言支持 · 💻 macOS / Windows / Linux · <img src="https://img.shields.io/github/stars/Lithe-IDEA/lithe-plugin-java?style=flat&label=stars&logo=github" alt="GitHub stars"></p>
 <p><code>java</code> <code>language</code> <code>debug</code> <code>maven</code> <code>spring-boot</code></p>
@@ -81,7 +81,7 @@
 <tr>
 <td width="50%" valign="top">
 <h3><img src="https://raw.githubusercontent.com/Lithe-IDEA/lithe-plugin-java-navigation/ed9809ce21616aac25c938a915614f0ce06995fa/assets/java-support-lite.svg" width="28" height="28" alt=""> <a href="https://github.com/Lithe-IDEA/lithe-plugin-java-navigation">Java Support Lite</a></h3>
-<p><sub>Lithe Community · v0.2.1 · API 0（需 backend、languageServers、languages）</sub></p>
+<p><sub>Lithe Community · v0.2.2 · API 0（需 backend、languageServers、languages）</sub></p>
 <p>Java Support 的轻量版，不依赖 JDT LS：跳转到定义、查找引用、文档结构，能跳进 JDK 和依赖库，常驻内存约 60–90 MiB。与 Java Support 二选一，启用其中一个会自动停用另一个。</p>
 <p>🏷️ 语言支持 · 💻 macOS / Windows / Linux · <img src="https://img.shields.io/github/stars/Lithe-IDEA/lithe-plugin-java-navigation?style=flat&label=stars&logo=github" alt="GitHub stars"></p>
 <p><code>java</code> <code>language</code> <code>navigation</code></p>
@@ -104,7 +104,7 @@
 </td>
 <td width="50%" valign="top">
 <h3><img src="https://raw.githubusercontent.com/Lithe-IDEA/lithe-plugin-makefile/6ecad890c1d026e3af8a3a9bb87276e604c720f0/assets/makefile.svg" width="28" height="28" alt=""> <a href="https://github.com/Lithe-IDEA/lithe-plugin-makefile">Makefile</a></h3>
-<p><sub>Lithe Community · v0.0.1 · API 0（需 backend、beforeLaunchTasks、buildProviders、buildSystems、runConfigurationTypes、settings、toolDefinitions、ui）</sub></p>
+<p><sub>Lithe Community · v0.0.2 · API 0（需 backend、beforeLaunchTasks、buildProviders、buildSystems、runConfigurationTypes、settings、toolDefinitions、ui）</sub></p>
 <p>适用于 Lithe Desktop 的 Makefile 构建系统：识别工作区及子目录里的 GNUmakefile、Makefile 和 makefile，把其中的目标列为运行配置和启动前步骤，把 make 登记为构建工…</p>
 <p>🏷️ 构建工具 · 💻 macOS / Windows / Linux · <img src="https://img.shields.io/github/stars/Lithe-IDEA/lithe-plugin-makefile?style=flat&label=stars&logo=github" alt="GitHub stars"></p>
 <p><code>build</code> <code>make</code> <code>makefile</code></p>
@@ -113,14 +113,14 @@
 <tr>
 <td width="50%" valign="top">
 <h3><img src="https://raw.githubusercontent.com/Lithe-IDEA/lithe-plugin-maven/2acc9ef62a5942d04c3f7156ad81a6b3f00980b8/io.github.lithe-idea.maven-build/icons/maven.svg" width="28" height="28" alt=""> <a href="https://github.com/Lithe-IDEA/lithe-plugin-maven">Maven</a></h3>
-<p><sub>Lithe Community · v1.0.4 · API 0（需 backend、beforeLaunchTasks、buildProviders、buildSystems、projectGenerators、runConfigurationTypes、settings、sourceSettings）</sub></p>
+<p><sub>Lithe Community · v1.0.5 · API 0（需 backend、beforeLaunchTasks、buildProviders、buildSystems、projectGenerators、runConfigurationTypes、settings、sourceSettings、toolDefinitions）</sub></p>
 <p>适用于 Lithe Desktop 的 Maven 集成：项目与目标树、Profiles、构建、测试、编译诊断和依赖树，支持模块字节码与本地 JAR 设置。新编译设置需 Lithe Desktop 0.8.0 或兼容的…</p>
 <p>🏷️ 构建工具 · 💻 macOS / Windows / Linux · <img src="https://img.shields.io/github/stars/Lithe-IDEA/lithe-plugin-maven?style=flat&label=stars&logo=github" alt="GitHub stars"></p>
 <p><code>build</code> <code>maven</code> <code>java</code> <code>testing</code></p>
 </td>
 <td width="50%" valign="top">
 <h3><img src="https://raw.githubusercontent.com/Lithe-IDEA/lithe-ai-plugins/0d079d7b4d9f090c916feecd3b5508a9d7145256/plugins/pi/io.github.lithe-idea.pi/icons/pi.svg" width="28" height="28" alt=""> <a href="https://github.com/Lithe-IDEA/lithe-ai-plugins">Pi</a></h3>
-<p><sub>Lithe Community · v0.1.0 · API 0（需 agents、backend、commandInstallers、toolDefinitions）</sub></p>
+<p><sub>Lithe Community · v0.1.1 · API 0（需 agents、backend、commandInstallers、toolDefinitions）</sub></p>
 <p>在 Lithe 的 Agent 工具窗口里使用你自己安装的 Pi（pi CLI）：对话、在运行中补充输入、回答 Pi 扩展的权限确认和文本问题、选择模型与思考等级，并读写 Pi 的 models.json 与 setti…</p>
 <p>🏷️ 其他 · 💻 macOS / Windows · <img src="https://img.shields.io/github/stars/Lithe-IDEA/lithe-ai-plugins?style=flat&label=stars&logo=github" alt="GitHub stars"></p>
 <p><code>agent</code> <code>ai</code> <code>pi</code></p>
@@ -129,14 +129,14 @@
 <tr>
 <td width="50%" valign="top">
 <h3><img src="https://raw.githubusercontent.com/Lithe-IDEA/lithe-plugin-python/ff4514a1ad00c4583adc705127d6359ad6c34a5a/io.github.lithe-idea.python-support/icons/python.svg" width="28" height="28" alt=""> <a href="https://github.com/Lithe-IDEA/lithe-plugin-python">Python Support</a></h3>
-<p><sub>Lithe Community · v1.2.1 · API 0（需 backend、buildProviders、buildSystems、debugAdapters、languageServers、languages、outputLinkMatchers、projectGenerators、runConfigurationTypes、settings、toolDefinitions、toolchainProviders、ui）</sub></p>
+<p><sub>Lithe Community · v1.2.2 · API 0（需 backend、buildProviders、buildSystems、debugAdapters、languageServers、languages、outputLinkMatchers、projectGenerators、runConfigurationTypes、settings、toolDefinitions、toolchainProviders、ui）</sub></p>
 <p>适用于 Lithe Desktop 的 Python 支持：Pyrefly 代码智能和类型检查，构建窗口里的运行入口、pytest 测试树和已安装包的依赖树，uv、conda、Ruff、mypy 任务，debugpy 调…</p>
 <p>🏷️ 语言支持 · 💻 macOS / Windows / Linux · <img src="https://img.shields.io/github/stars/Lithe-IDEA/lithe-plugin-python?style=flat&label=stars&logo=github" alt="GitHub stars"></p>
 <p><code>language</code> <code>python</code> <code>build</code> <code>debug</code> <code>testing</code></p>
 </td>
 <td width="50%" valign="top">
 <h3><img src="https://raw.githubusercontent.com/Lithe-IDEA/lithe-plugin-rust/e1d13090b96ea6d642d4383926ab03bc044d2777/io.github.lithe-idea.rust-support/icons/rust.svg" width="28" height="28" alt=""> <a href="https://github.com/Lithe-IDEA/lithe-plugin-rust">Rust Support</a></h3>
-<p><sub>Lithe Community · v0.1.1 · API 0（需 backend、buildProviders、buildSystems、commandInstallers、debugAdapters、languageServers、languages、projectGenerators、settings、toolDefinitions、ui）</sub></p>
+<p><sub>Lithe Community · v0.1.2 · API 0（需 backend、buildProviders、buildSystems、commandInstallers、debugAdapters、languageServers、languages、projectGenerators、settings、toolDefinitions、ui）</sub></p>
 <p>适用于 Lithe Desktop 的 Rust 支持：rust-analyzer 代码智能，构建窗口里的 Cargo 软件包和目标（Build、Check、Clippy、Doc、Clean、运行和依赖树），CodeLL…</p>
 <p>🏷️ 语言支持 · 💻 macOS / Windows · <img src="https://img.shields.io/github/stars/Lithe-IDEA/lithe-plugin-rust?style=flat&label=stars&logo=github" alt="GitHub stars"></p>
 <p><code>language</code> <code>rust</code> <code>cargo</code> <code>build</code> <code>debug</code></p>
@@ -152,7 +152,7 @@
 </td>
 <td width="50%" valign="top">
 <h3><img src="https://raw.githubusercontent.com/Lithe-IDEA/lithe-plugin-tomcat/14e357cc885db96426aa5758a54ff443158cdc0b/assets/tomcat.svg" width="28" height="28" alt=""> <a href="https://github.com/Lithe-IDEA/lithe-plugin-tomcat">Tomcat</a></h3>
-<p><sub>Lithe Community · v0.0.1 · API 0（需 buildProviders、buildSystems、settings）</sub></p>
+<p><sub>Lithe Community · v0.0.2 · API 0（需 buildProviders、buildSystems、settings）</sub></p>
 <p>适用于 Lithe Desktop 的 Apache Tomcat 支持：识别工作区里的 Web 模块（Maven 和 Gradle 的 war 模块、Eclipse Dynamic Web Project 和普通 We…</p>
 <p>🏷️ 工具 · 💻 macOS / Windows / Linux · <img src="https://img.shields.io/github/stars/Lithe-IDEA/lithe-plugin-tomcat?style=flat&label=stars&logo=github" alt="GitHub stars"></p>
 <p><code>tool</code> <code>server</code> <code>tomcat</code> <code>java</code> <code>web</code> <code>debug</code></p>
