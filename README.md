@@ -40,7 +40,7 @@
 </td>
 <td width="50%" valign="top">
 <h3><img src="https://raw.githubusercontent.com/Lithe-IDEA/lithe-plugin-cpp/f4b660a92bd23167e0585f89998024240bdb24cd/icons/cplusplus.svg" width="28" height="28" alt=""> <a href="https://github.com/Lithe-IDEA/lithe-plugin-cpp">C/C++</a></h3>
-<p><sub>Lithe · v0.0.1 · API 0（需 languages、languageServers、backend、settings、toolDefinitions、buildSystems、buildProviders、runConfigurationTypes、projectGenerators、debugAdapters）</sub></p>
+<p><sub>Lithe · v0.1.0 · API 0（需 buildProviders、buildSystems、commandInstallers、debugAdapters、languageServers、languages、projectGenerators、runConfigurationTypes、settings）</sub></p>
 <p>使用系统 clangd 编辑 C 和 C++，构建 CMake 目标、创建项目并运行 CTest。</p>
 <p>🏷️ 其他 · 💻 macOS / Windows / Linux · <img src="https://img.shields.io/github/stars/Lithe-IDEA/lithe-plugin-cpp?style=flat&label=stars&logo=github" alt="GitHub stars"></p>
 </td>
@@ -167,7 +167,7 @@
 </td>
 <td width="50%" valign="top">
 <h3><img src="https://raw.githubusercontent.com/Lithe-IDEA/lithe-plugin-typescript/15c5f9751844b4b8a58c6c38bc1a26e7861347d0/icons/typescript.svg" width="28" height="28" alt=""> <a href="https://github.com/Lithe-IDEA/lithe-plugin-typescript">TypeScript &amp; JavaScript</a></h3>
-<p><sub>Lithe · v0.0.2 · API 0（需 languages、languageServers、backend、settings、buildSystems、buildProviders、runConfigurationTypes、projectGenerators、debugAdapters）</sub></p>
+<p><sub>Lithe · v0.1.0 · API 0（需 backend、buildProviders、buildSystems、commandInstallers、debugAdapters、languageServers、languages、projectGenerators、runConfigurationTypes、settings）</sub></p>
 <p>使用 TypeScript Native 编辑 TypeScript 和 JavaScript，运行包脚本、创建项目并发现测试。</p>
 <p>🏷️ 其他 · 💻 macOS / Windows / Linux · <img src="https://img.shields.io/github/stars/Lithe-IDEA/lithe-plugin-typescript?style=flat&label=stars&logo=github" alt="GitHub stars"></p>
 </td>
