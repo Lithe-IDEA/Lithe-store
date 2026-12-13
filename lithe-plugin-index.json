@@ -424,6 +424,54 @@
       "icon": "https://raw.githubusercontent.com/Lithe-IDEA/lithe-plugin-cpp/f4b660a92bd23167e0585f89998024240bdb24cd/icons/cplusplus.svg",
       "versions": [
         {
+          "version": "0.1.0",
+          "pluginAPIVersion": 0,
+          "requires": {
+            "buildProviders": 0,
+            "buildSystems": 0,
+            "commandInstallers": 1,
+            "debugAdapters": 0,
+            "languageServers": 0,
+            "languages": 0,
+            "projectGenerators": 0,
+            "runConfigurationTypes": 0,
+            "settings": 0
+          },
+          "releaseDate": "2026-12-13",
+          "downloads": [
+            {
+              "platforms": ["darwin-arm64"],
+              "downloadURL": "https://github.com/Lithe-IDEA/lithe-plugin-cpp/releases/download/v0.1.0/io.github.lithe-idea.cpp-support-0.1.0-darwin-arm64.zip",
+              "sha256": "f68be765db969feb2a18c2dacdf1e5fb387b1e3a18c5a1db0ca8b1b9f144291a"
+            },
+            {
+              "platforms": ["darwin-x64"],
+              "downloadURL": "https://github.com/Lithe-IDEA/lithe-plugin-cpp/releases/download/v0.1.0/io.github.lithe-idea.cpp-support-0.1.0-darwin-x64.zip",
+              "sha256": "7ab81b0666c2c22fc308e94463d39ec31fd91b23b0a5299188ce6cdb7f33b975"
+            },
+            {
+              "platforms": ["linux-arm64"],
+              "downloadURL": "https://github.com/Lithe-IDEA/lithe-plugin-cpp/releases/download/v0.1.0/io.github.lithe-idea.cpp-support-0.1.0-linux-arm64.zip",
+              "sha256": "b799795d6addf26394626e5ca8e296cd1ff1b7e83536e5d350df7ed77a9e3180"
+            },
+            {
+              "platforms": ["linux-x64"],
+              "downloadURL": "https://github.com/Lithe-IDEA/lithe-plugin-cpp/releases/download/v0.1.0/io.github.lithe-idea.cpp-support-0.1.0-linux-x64.zip",
+              "sha256": "12cdd43e40f37ebdfce4707186ee0fcbe7d472a1b940823d891e95c010ac31b3"
+            },
+            {
+              "platforms": ["windows-arm64"],
+              "downloadURL": "https://github.com/Lithe-IDEA/lithe-plugin-cpp/releases/download/v0.1.0/io.github.lithe-idea.cpp-support-0.1.0-windows-arm64.zip",
+              "sha256": "2404c31425f2e83beb92339037c48f6bb5c344dd799c839a18fd39b46c7398c4"
+            },
+            {
+              "platforms": ["windows-x64"],
+              "downloadURL": "https://github.com/Lithe-IDEA/lithe-plugin-cpp/releases/download/v0.1.0/io.github.lithe-idea.cpp-support-0.1.0-windows-x64.zip",
+              "sha256": "eedf5b94c809dc3960b1c2cd32dd9ae31a6931af7a071e341ca2a5752ac130e2"
+            }
+          ]
+        },
+        {
           "version": "0.0.1",
           "pluginAPIVersion": 0,
           "requires": {
@@ -3149,6 +3197,55 @@
       "license": "Apache-2.0",
       "icon": "https://raw.githubusercontent.com/Lithe-IDEA/lithe-plugin-typescript/15c5f9751844b4b8a58c6c38bc1a26e7861347d0/icons/typescript.svg",
       "versions": [
+        {
+          "version": "0.1.0",
+          "pluginAPIVersion": 0,
+          "requires": {
+            "backend": 0,
+            "buildProviders": 0,
+            "buildSystems": 0,
+            "commandInstallers": 1,
+            "debugAdapters": 0,
+            "languageServers": 0,
+            "languages": 0,
+            "projectGenerators": 0,
+            "runConfigurationTypes": 0,
+            "settings": 0
+          },
+          "releaseDate": "2026-12-13",
+          "downloads": [
+            {
+              "platforms": ["darwin-arm64"],
+              "downloadURL": "https://github.com/Lithe-IDEA/lithe-plugin-typescript/releases/download/v0.1.0/io.github.lithe-idea.typescript-support-0.1.0-darwin-arm64.zip",
+              "sha256": "8860500a44a9def0626d4ea966aa1a8510ac483c35df85383e2333a16673a627"
+            },
+            {
+              "platforms": ["darwin-x64"],
+              "downloadURL": "https://github.com/Lithe-IDEA/lithe-plugin-typescript/releases/download/v0.1.0/io.github.lithe-idea.typescript-support-0.1.0-darwin-x64.zip",
+              "sha256": "331f00cb6bb1346ec03546f8cba8af914c718fd9093cbce64c73f91e35fe673d"
+            },
+            {
+              "platforms": ["linux-arm64"],
+              "downloadURL": "https://github.com/Lithe-IDEA/lithe-plugin-typescript/releases/download/v0.1.0/io.github.lithe-idea.typescript-support-0.1.0-linux-arm64.zip",
+              "sha256": "e797cdecd5834bc735413db6441c4aa871d29d4ef1ba7c6a1d048e48162fcf5f"
+            },
+            {
+              "platforms": ["linux-x64"],
+              "downloadURL": "https://github.com/Lithe-IDEA/lithe-plugin-typescript/releases/download/v0.1.0/io.github.lithe-idea.typescript-support-0.1.0-linux-x64.zip",
+              "sha256": "84fd65c2afa949c38cabdbc4fe44e57c201a58b265a0db384ae9eb0f4d3bdda1"
+            },
+            {
+              "platforms": ["windows-arm64"],
+              "downloadURL": "https://github.com/Lithe-IDEA/lithe-plugin-typescript/releases/download/v0.1.0/io.github.lithe-idea.typescript-support-0.1.0-windows-arm64.zip",
+              "sha256": "0126424b97c24f29e50e70ec4e4d08529f7e660c24664a41cae1a9cf0ee837f7"
+            },
+            {
+              "platforms": ["windows-x64"],
+              "downloadURL": "https://github.com/Lithe-IDEA/lithe-plugin-typescript/releases/download/v0.1.0/io.github.lithe-idea.typescript-support-0.1.0-windows-x64.zip",
+              "sha256": "5d1125acea1045da6489e9a85d6799ab1f17c20d6b9f98b245fe56cd044aaaa5"
+            }
+          ]
+        },
         {
           "version": "0.0.2",
           "pluginAPIVersion": 0,
