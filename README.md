@@ -39,7 +39,7 @@
 <p><code>agent</code> <code>ai</code> <code>antigravity</code></p>
 </td>
 <td width="50%" valign="top">
-<h3><img src="https://raw.githubusercontent.com/Lithe-IDEA/lithe-plugin-cpp/f4b660a92bd23167e0585f89998024240bdb24cd/icons/cplusplus.svg" width="28" height="28" alt=""> <a href="https://github.com/Lithe-IDEA/lithe-plugin-cpp">C/C++</a></h3>
+<h3><img src="https://raw.githubusercontent.com/Lithe-IDEA/lithe-plugin-cpp/1665a91ac1df03ecb39e38e6f464e465a1b368f5/icons/cplusplus.svg" width="28" height="28" alt=""> <a href="https://github.com/Lithe-IDEA/lithe-plugin-cpp">C/C++</a></h3>
 <p><sub>Lithe · v0.1.0 · API 0（需 buildProviders、buildSystems、commandInstallers、debugAdapters、languageServers、languages、projectGenerators、runConfigurationTypes、settings）</sub></p>
 <p>使用系统 clangd 编辑 C 和 C++，构建 CMake 目标、创建项目并运行 CTest。</p>
 <p>🏷️ 其他 · 💻 macOS / Windows / Linux · <img src="https://img.shields.io/github/stars/Lithe-IDEA/lithe-plugin-cpp?style=flat&label=stars&logo=github" alt="GitHub stars"></p>
