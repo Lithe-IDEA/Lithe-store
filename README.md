@@ -160,7 +160,7 @@
 <tr>
 <td width="50%" valign="top">
 <h3><img src="https://raw.githubusercontent.com/Lithe-IDEA/lithe-plugin-svn/f0b036471f3b5f97602c3f971adb2d762de6e6ed/assets/subversion.svg" width="28" height="28" alt=""> <a href="https://github.com/Lithe-IDEA/lithe-plugin-svn">Subversion</a></h3>
-<p><sub>Lithe Community · v0.2.0 · API 0（需 vcsProviders）</sub></p>
+<p><sub>Lithe Community · v0.2.1 · API 0（需 vcsProviders）</sub></p>
 <p>在 macOS 和 Windows 的 Lithe Desktop 里使用 Subversion：对打开项目中的 Subversion 工作副本查看状态、与基准版本比较、查看历史和逐行注解，以及提交、回滚、更新、解决冲突…</p>
 <p>🏷️ 版本控制 · 💻 macOS / Windows · <img src="https://img.shields.io/github/stars/Lithe-IDEA/lithe-plugin-svn?style=flat&label=stars&logo=github" alt="GitHub stars"></p>
 <p><code>vcs</code> <code>svn</code> <code>subversion</code></p>
