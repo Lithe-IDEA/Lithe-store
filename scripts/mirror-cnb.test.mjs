@@ -264,6 +264,17 @@ test("mirror-cnb syncs latest versions, skips unchanged assets on rerun, prunes 
     const rerunEvents = mock.events.slice(eventCount);
     assert.equal(rerunEvents.some((e) => e.startsWith("GH GET")), false);
     assert.equal(rerunEvents.some((e) => e.startsWith("CNB PUT")), false);
+
+    // An entry that names another icon file replaces the mirrored one, and nothing else.
+    files.set("/icons/redrawn.svg", "<svg><path/></svg>");
+    index.plugins[0].icon = `${mock.ghBase}/icons/redrawn.svg`;
+    await writeFile(path.join(work, "lithe-plugin-index.json"), JSON.stringify(index));
+    const redrawnFrom = mock.events.length;
+    await run(["--keep-versions", "2", "--skip-git-push"]);
+    assert.deepEqual(
+      mock.events.slice(redrawnFrom).filter((e) => /^(GH GET|CNB PUT)/.test(e)),
+      ["GH GET /icons/redrawn.svg", "CNB PUT plugin-icons/dev.lithe.test.demo.svg", "CNB PUT plugin-icons/.mirror-checksums.json"],
+    );
   } finally {
     process.chdir(prevCwd);
     process.env = prevEnv;

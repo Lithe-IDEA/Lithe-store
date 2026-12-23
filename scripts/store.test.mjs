@@ -11,8 +11,8 @@ import {
   unlistedPluginRepositories, versionFromRelease,
 } from "./track-releases.mjs";
 import {
-  checkManifest, formatIndex, inspectArchive, readPackageManifests, releaseTagConvention, splitReleaseTag, validateEntry,
-  validateIndex, verifyArchives,
+  checkManifest, formatIndex, iconProblem, inspectArchive, readPackageManifests, releaseTagConvention, splitReleaseTag, validateEntry,
+  validateIndex, verifyArchives, verifyIcons,
 } from "./validate-index.mjs";
 import { validateRecommendations } from "./validate-recommendations.mjs";
 
@@ -581,6 +581,34 @@ test("archive verification compares requires by value and checks hashes before m
   });
   assert.equal(problems.length, entry.versions[0].downloads.length);
   assert.ok(problems.every((problem) => problem.includes("plugin.archive.checksumMismatch")));
+});
+
+test("only a new or changed icon is downloaded, and it must be an SVG Lithe draws", { timeout: 5_000 }, async () => {
+  const path = '<path d="M0 0h1v1z"/></svg>';
+  for (const [text, expected] of [
+    [`<svg viewBox="0 0 1 1">${path}`, null],
+    [`\uFEFF<?xml version="1.0"?>\n<!-- no <!DOCTYPE> --><svg>${path}`, null],
+    [`<?xml version="1.0"?>\n<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN" "x"><svg>${path}`, /DOCTYPE/],
+    ["\x89PNG\r\n", /not an SVG/],
+    ["<svg><style>path{}</style></svg>", /<style>/],
+    ['<svg><path style="fill:red"/></svg>', /style attributes/],
+    [`<svg>${" ".repeat(256 * 1024)}</svg>`, /larger than 256 KiB/],
+  ]) {
+    const problem = iconProblem(Buffer.from(text));
+    if (expected) assert.match(problem, expected);
+    else assert.equal(problem, null);
+  }
+
+  const base = { schemaVersion: 0, plugins: [validEntry()] };
+  const index = structuredClone(base);
+  const download = async (url) => { assert.equal(url, index.plugins[0].icon); return Buffer.from("PNG"); };
+  assert.deepEqual(await verifyIcons(index, base, { download: () => assert.fail("unchanged icon") }), []);
+  index.plugins[0].icon += "?changed";
+  const problems = await verifyIcons(index, base, { download });
+  assert.equal(problems.length, 1);
+  assert.match(problems[0], /not an SVG/);
+  assert.equal((await verifyIcons(index, undefined, { download })).length, 1);
+  assert.match((await verifyIcons(index, base, { download: async () => { throw new Error("HTTP 404"); } })).join(), /HTTP 404/);
 });
 
 test("the published index is valid", () => {

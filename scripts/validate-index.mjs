@@ -15,6 +15,7 @@
 // --verify-archives downloads every archive (or, with --base, only archives
 // whose URL, checksum, or expected manifest metadata changed), checks its SHA-256,
 // and checks the plugin.json inside matches the index entry and is a community package.
+// It also downloads every new or changed icon and checks Lithe can draw it.
 
 import { createHash } from "node:crypto";
 import { execFileSync } from "node:child_process";
@@ -33,6 +34,7 @@ const REPOSITORY = /^https:\/\/github\.com\/([A-Za-z0-9._-]+)\/([A-Za-z0-9._-]+)
 const DOWNLOAD_URL = /^https:\/\/github\.com\/([^/]+)\/([^/]+)\/releases\/download\/([^/]+)\/[^/]+\.zip$/;
 const RELEASE_TAG = /^(.*?)([0-9]+\.[0-9]+\.[0-9]+)$/;
 const ICON_URL = /^https:\/\/raw\.githubusercontent\.com\/([^/]+)\/([^/]+)\/.+/;
+const MAX_ICON_BYTES = 256 * 1024;
 const LANGUAGE_TAG = /^[a-z]{2,3}(-[A-Za-z0-9]{2,8})*$/;
 
 export class IndexError extends Error {
@@ -450,6 +452,34 @@ export async function verifyArchives(index, baseIndex, {
   return problems;
 }
 
+/** What keeps Lithe from drawing an icon, or null. Lithe refuses the whole file for any of these. */
+export function iconProblem(bytes) {
+  if (bytes.length > MAX_ICON_BYTES) return `is larger than ${MAX_ICON_BYTES / 1024} KiB`;
+  const text = bytes.toString("utf8").replace(/<!--[\s\S]*?-->/g, "");
+  if (/<!(DOCTYPE|ENTITY)/i.test(text)) return "has a DOCTYPE or entity; remove that line";
+  if (!/^\uFEFF?\s*(<\?xml[^>]*\?>\s*)?<svg[\s>]/.test(text)) return "is not an SVG";
+  const refused = /<(script|style|image|foreignObject)[\s/>]/.exec(text)?.[1];
+  if (refused) return `uses <${refused}>, which Lithe does not draw`;
+  return /\sstyle\s*=/.test(text) ? "uses style attributes; use fill and other presentation attributes" : null;
+}
+
+/** Store policy: an icon that is new or changed since the base index must be one Lithe draws. */
+export async function verifyIcons(index, baseIndex, { download = downloadArchive, log = console.log } = {}) {
+  const known = new Map((baseIndex?.plugins ?? []).map((entry) => [entry?.id, entry?.icon]));
+  const problems = [];
+  for (const { id, icon } of index.plugins) {
+    if (icon === undefined || known.get(id) === icon) continue;
+    try {
+      const problem = iconProblem(await download(icon));
+      if (problem) problems.push(`${id}: store policy: the icon ${icon} ${problem}`);
+      else log(`verified ${id} icon`);
+    } catch (error) {
+      problems.push(`${id}: ${icon}: ${error.message}`);
+    }
+  }
+  return problems;
+}
+
 async function main(argv) {
   const args = [...argv];
   const verify = args.includes("--verify-archives");
@@ -480,7 +510,7 @@ async function main(argv) {
         baseIndex = undefined; // A missing or broken base index means every archive is new.
       }
     }
-    problems.push(...(await verifyArchives(index, baseIndex)));
+    problems.push(...(await verifyArchives(index, baseIndex)), ...(await verifyIcons(index, baseIndex)));
   }
   for (const problem of problems) console.error(`✗ ${problem}`);
   if (problems.length > 0) return 1;
