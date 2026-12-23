@@ -356,9 +356,11 @@ async function syncReleaseAssets(client, repo, { tag, title, body, targetCommiti
   let changed = false;
 
   for (const [assetName, spec] of desiredAssets) {
-    const knownDigest = oldChecksums[assetName];
-    if (existingNames.has(assetName) && knownDigest && (!spec.sha256 || knownDigest === spec.sha256)) {
-      nextChecksums[assetName] = knownDigest;
+    // An asset the index gives no checksum for (an icon) is recorded by its source URL, which is
+    // pinned to a commit: an entry that names another file has to replace the mirrored copy.
+    const known = oldChecksums[assetName];
+    if (existingNames.has(assetName) && known === (spec.sha256 || spec.url)) {
+      nextChecksums[assetName] = known;
       continue;
     }
     const localFile = path.join(scratchDir, assetName);
@@ -371,7 +373,7 @@ async function syncReleaseAssets(client, repo, { tag, title, body, targetCommiti
     );
     await client.uploadAsset(repo, release.id, localFile, assetName);
     await rm(localFile, { force: true });
-    nextChecksums[assetName] = actualDigest;
+    nextChecksums[assetName] = spec.sha256 ? actualDigest : spec.url;
     changed = true;
   }
 

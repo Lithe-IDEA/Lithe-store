@@ -14,7 +14,7 @@
 - `plugins` 按 `id` 字母序排列；每个插件的 `versions` 新版本在前。
 - 不修改已发布版本的 `downloadURL` 与 `sha256`；不删除历史版本（撤回问题版本除外）。
 - README 的插件总览由 `scripts/render-readme.mjs` 根据索引生成，合并到 main 后由 `Sync README` 工作流开一个 `bot/sync-readme` PR 同步（`main` 受保护，不能直接推送），PR 中不需要手动更新。
-- 插件图标填在条目的 `icon` 字段，指向插件仓库内固定到提交的 SVG/PNG（`raw.githubusercontent.com/<owner>/<repo>/<commit>/…`）；没有填写时 README 使用默认图标。
+- 插件图标填在条目的 `icon` 字段，指向插件仓库内固定到提交的 SVG（`raw.githubusercontent.com/<owner>/<repo>/<commit>/…`），要求见[发布文档](docs/publishing.md)；没有填写时 README 使用默认图标。
 - 插件的 bug 与功能请求请提到插件自己的仓库，本仓库只处理收录相关事务。
 
 怎么写插件（开发指南、LSP 与构建工具教程、插件契约和 SDK）见 Rust Core 仓库的

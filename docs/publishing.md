@@ -131,7 +131,7 @@ pre-release 的仓库不会被收录。
      "localizedDescriptions": { "zh-Hans": "Zig 语言服务器与测试运行集成。" },
      "tags": ["language", "zig"],
      "license": "MIT",
-     "icon": "https://raw.githubusercontent.com/alice/lithe-zig/main/icon.png",
+     "icon": "https://raw.githubusercontent.com/alice/lithe-zig/<commit>/icon.svg",
      "versions": [
        {
          "version": "2.0.0",
@@ -152,7 +152,10 @@ pre-release 的仓库不会被收录。
 
    字段说明见 [plugin-index.schema.json](https://github.com/Lithe-IDEA/Lithe-core-rust/blob/main/shared/plugins/contract/v1/plugin-index.schema.json)
    和[插件市场参考](https://github.com/Lithe-IDEA/Lithe-core-rust/blob/main/shared/plugins/reference/domains/marketplace.md)。`homepage`、
-   `localizedDescriptions`、`tags`、`icon` 可选；`icon` 只能是同一仓库的 raw 文件。
+   `localizedDescriptions`、`tags`、`icon` 可选。
+   `icon` 指向同一仓库内固定到提交的 SVG（raw 地址），不超过 256 KiB，用纯填充绘制。Lithe 不显示 PNG，
+   也不显示带 DOCTYPE、`<style>`、`style` 属性、`<script>` 或内嵌图片的 SVG。Illustrator 等工具导出的文件
+   通常带 DOCTYPE，提交前删掉那一行。
    每个版本项的 `pluginAPIVersion` 和 `requires` 都必须与包内 `plugin.json` 相同
    （自动追踪就是这样写的），宿主不用下载就能据此判断自己是否具备这些能力。
 
