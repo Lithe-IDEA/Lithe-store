@@ -3402,6 +3402,22 @@
       "icon": "https://raw.githubusercontent.com/xiaoyumuxi/lithe-terminal-ghostty/7b6e7b102499cff505550a01792f0bf21f8e6a63/assets/ghostty.svg",
       "versions": [
         {
+          "version": "0.1.2",
+          "pluginAPIVersion": 0,
+          "requires": {
+            "nativeUI": 0,
+            "ui": 0
+          },
+          "releaseDate": "2026-12-23",
+          "downloads": [
+            {
+              "platforms": ["darwin-arm64", "darwin-x64"],
+              "downloadURL": "https://github.com/xiaoyumuxi/lithe-terminal-ghostty/releases/download/v0.1.2/io.github.xiaoyumuxi.terminal-ghostty-0.1.2-darwin.zip",
+              "sha256": "675ed5b84c569f5dc4629d760dd00f3c4c12d2d6a7464f1c9bc8d4f64b73f634"
+            }
+          ]
+        },
+        {
           "version": "0.1.1",
           "pluginAPIVersion": 0,
           "requires": {
