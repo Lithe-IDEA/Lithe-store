@@ -730,6 +730,20 @@ test("archives must hold one matching community plugin.json", () => {
 });
 
 
+test("a member name that unzip would read as an option is unsafe and never opened", () => {
+  const work = mkdtempSync(join(tmpdir(), "lithe-store-test-"));
+  try {
+    mkdirSync(join(work, "-x"));
+    writeFileSync(join(work, "-x", "plugin.json"), JSON.stringify({ id: "io.github.alice.zig" }));
+    execFileSync("zip", ["-q", "-r", "plugin.zip", "./-x"], { cwd: work });
+    const { manifests, unsafe } = readPackageManifests(join(work, "plugin.zip"));
+    assert.deepEqual(manifests, []);
+    assert.ok(unsafe.includes("-x/plugin.json"));
+  } finally {
+    rmSync(work, { recursive: true, force: true });
+  }
+});
+
 test("the overview renders one escaped card per plugin with a default icon", () => {
   const entry = validEntry();
   delete entry.icon;

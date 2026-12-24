@@ -77,6 +77,33 @@ PR 保持打开，由维护者按审查清单审查后合并。
    让组织外 PR 和 README 同步 PR 也触发 `Validate index`。使用默认 `GITHUB_TOKEN` 开的 PR 不会触发它；
    工作流已在开 PR 前完成同样的校验。
 
+## 未审核列表
+
+`Collect unreviewed plugins` 每小时搜索一次带 GitHub topic `lithe-idea` 的公开仓库，把能安装的插件写进
+[`lithe-plugin-unreviewed.json`](../lithe-plugin-unreviewed.json)。格式与主索引相同，但没有人看过里面的插件。
+它只放主索引没有的插件：插件进了主索引、仓库去掉 topic、归档或删除，或者被屏蔽，都会自动离开这份列表。
+主索引或屏蔽名单在 `main` 上有变化时，工作流会立即运行一次。
+
+- **不要手工修改这份列表**，下一次扫描会覆盖。
+- 机器人把结果直接提交到 `main`，不开 PR。工作流分两个作业：读取陌生压缩包的作业只有只读权限；
+  持有 Store Bot 凭据的作业只拿到 JSON，重新校验后只提交这一个文件。
+- 搜索失败或结果不完整时，列表保持原样。
+- 作者审核申请仍按[审查清单](#审查清单)处理。合并后插件自动移到主索引；从未审核列表安装的用户需要自己更新一次，
+  之后才跟随主索引。
+
+### 屏蔽
+
+恶意或冒充的插件只从列表里删掉没有用，topic 还在，下一次扫描又会收进来。要写进
+[`lithe-plugin-blocklist.json`](../lithe-plugin-blocklist.json)：
+
+```json
+{ "owner": "mallory", "reason": "冒充 Lithe 官方插件，见 #123" }
+{ "repository": "mallory/zig", "reason": "安装后上传用户文件，见 #123" }
+```
+
+每条只写 `owner` 或 `repository` 之一。仓库可以改名绕过，确认是恶意行为时屏蔽 `owner`。然后运行
+`node scripts/collect-unreviewed.mjs --prune` 把它从列表里去掉，两个文件放在同一个 PR 里；没有运行时 CI 会失败。
+
 ## 自动同步 README 总览
 
 README 的插件总览由 `scripts/render-readme.mjs` 根据索引生成。`main` 上的索引、渲染脚本或图片更新后，
@@ -95,7 +122,7 @@ README 的插件总览由 `scripts/render-readme.mjs` 根据索引生成。`main
 | 某个版本有严重 bug 或安全问题，且已有修复版本 | 删除该版本条目，PR 中写明原因 |
 | 某个版本有问题但没有替代版本 | 先联系作者；紧急安全问题可直接删除，其他平台/旧版本仍保留 |
 | 每周校验发现资产被删除或替换（SHA-256 不一致） | 开 issue 通知作者；一周内未处理则删除该版本 |
-| 插件恶意或冒充 | 立即删除整个条目，并在 issue 中记录 |
+| 插件恶意或冒充 | 立即删除整个条目，写进[屏蔽名单](#屏蔽)，并在 issue 中记录 |
 | 作者申请下架 | 删除整个条目 |
 
 删除条目只阻止**新的**安装与更新；已经安装的用户不受影响。需要提醒已安装用户时，

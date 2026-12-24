@@ -2,7 +2,8 @@
 
 | 我想… | 怎么做 |
 | --- | --- |
-| 收录自己的插件 | 读 [docs/publishing.md](docs/publishing.md)，提 PR 或开“插件收录申请” issue；Lithe-IDEA 组织的 `lithe-plugin-*` 仓库由 bot 自动收录（见 [首次收录](docs/publishing.md#3-首次收录)） |
+| 让插件马上能在 Lithe 里找到 | 给仓库加 GitHub topic `lithe-idea` 并发布正式 Release，约一小时内自动出现，标为“未审核”（见 [自动出现在未审核列表](docs/publishing.md#自动出现在未审核列表)） |
+| 让插件通过审核 | 读 [docs/publishing.md](docs/publishing.md)，提 PR 或开“插件收录申请” issue；Lithe-IDEA 组织的 `lithe-plugin-*` 仓库由 bot 自动收录（见 [首次收录](docs/publishing.md#3-首次收录)） |
 | 发布插件新版本 | 在自己仓库发布 Release 即可，bot 会自动开 PR（见 [发布新版本](docs/publishing.md#4-发布新版本)） |
 | 修改插件信息 | 提 PR 修改 `lithe-plugin-index.json` 中自己的条目（含 `icon`） |
 | 报告有问题的插件 | 开“报告插件问题” issue；安全问题请勾选“安全问题”，维护者会优先处理 |
@@ -41,7 +42,9 @@ Lithe 不再区分官方插件和普通插件：本仓库收录的每个插件�
 | 完整性 | 包内 `plugin.json` 声明 `vendor.signatureRequirement: "none"`，不带发布者签名；索引固定每个包的 SHA-256，安装后记录内容摘要并在每次加载时复查 |
 | 安装前 | 弹窗列出权限、要运行的程序和来源仓库，用户确认后安装 |
 
-区别只在收录方式：
+组织外的插件不用等审核也能被找到：带 GitHub topic `lithe-idea` 的公开仓库由机器人收进
+[`lithe-plugin-unreviewed.json`](lithe-plugin-unreviewed.json)，Lithe 把它们标为“未审核”。
+主索引只放审核过的插件，两份列表里的插件区别只在收录方式：
 
 | | Lithe-IDEA 组织插件 | 组织外插件 |
 | --- | --- | --- |
@@ -68,12 +71,15 @@ Lithe 主仓库仍内置少量迁移前的 `dev.lithe.*` 插件，它们正在�
 ```text
 lithe-plugin-index.json         # 完整包的主索引
 lithe-plugin-deltas.json        # 可选增量包，保持旧版主索引兼容
+lithe-plugin-unreviewed.json    # 未审核插件，由机器人按 topic 生成，不要手工修改
+lithe-plugin-blocklist.json     # 不得进入未审核列表的所有者和仓库
 scripts/validate-index.mjs      # 与 Lithe Rust Core 同规则的校验 + 下载包校验
 scripts/track-releases.mjs      # 追踪已收录插件和 Lithe-IDEA 组织 lithe-plugin-* 仓库的新 Release，生成索引条目；--scope 区分组织插件与组织外插件
+scripts/collect-unreviewed.mjs  # 按 topic 收集未审核插件；--prune 套用屏蔽名单，--check 校验
 scripts/render-readme.mjs       # 根据索引生成 README 的插件总览
 scripts/store.test.mjs          # 校验脚本的测试（fixtures 复制自 Core 的插件契约）
 assets/                         # README 用到的图片（无图标插件的默认图标）
-.github/workflows/              # validate（PR/推送/每周）、track-releases（每 6 小时追踪插件版本）、sync-readme（main 更新后开 PR 同步 README）
+.github/workflows/              # validate（PR/推送/每周）、track-releases（每 6 小时追踪插件版本）、collect-unreviewed（每小时收集未审核插件）、sync-readme（main 更新后开 PR 同步 README）
 ```
 
 ## 本地校验
@@ -81,7 +87,7 @@ assets/                         # README 用到的图片（无图标插件的默
 需要 Node.js 22+、`unzip` 和 `zstd`：
 
 ```bash
-node --test scripts/store.test.mjs scripts/plugin-deltas.test.mjs
+node --test scripts/store.test.mjs scripts/plugin-deltas.test.mjs scripts/collect-unreviewed.test.mjs
 node scripts/validate-index.mjs --verify-archives
 node scripts/render-readme.mjs   # 本地预览 README 插件总览
 ```

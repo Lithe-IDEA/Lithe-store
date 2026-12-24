@@ -1,0 +1,108 @@
+name: Collect unreviewed plugins
+
+# Keeps lithe-plugin-unreviewed.json in step with the GitHub repositories tagged
+# `lithe-idea`. Lithe shows these plugins as unreviewed; the reviewed index is
+# never touched here. See docs/maintainers.md.
+#
+# Two jobs, because the archives come from strangers: `collect` reads them with a
+# read-only token, and `publish`, which may write to main, only ever sees the JSON
+# list, checks it again and commits that one file.
+on:
+  schedule:
+    - cron: "23 * * * *"
+  push:
+    branches: [main]
+    paths:
+      # A plugin that was just reviewed or blocked leaves the list at once.
+      - lithe-plugin-index.json
+      - lithe-plugin-blocklist.json
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: collect-unreviewed
+  cancel-in-progress: false
+
+jobs:
+  collect:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    outputs:
+      changed: ${{ steps.collect.outputs.changed }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: main
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+
+      - name: Collect tagged repositories
+        id: collect
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: |
+          node scripts/collect-unreviewed.mjs
+          if git diff --quiet -- lithe-plugin-unreviewed.json; then
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - uses: actions/upload-artifact@v7
+        if: steps.collect.outputs.changed == 'true'
+        with:
+          name: unreviewed
+          path: lithe-plugin-unreviewed.json
+          retention-days: 7
+
+  publish:
+    needs: collect
+    if: needs.collect.outputs.changed == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      HAS_STORE_BOT_APP: ${{ vars.STORE_BOT_APP_CLIENT_ID != '' && secrets.STORE_BOT_APP_PRIVATE_KEY != '' }}
+    steps:
+      # main only accepts the Store Bot app; see docs/maintainers.md.
+      - name: Require the Lithe Store Bot
+        if: env.HAS_STORE_BOT_APP != 'true'
+        run: |
+          echo "::error::The Lithe Store Bot app is not configured (STORE_BOT_APP_CLIENT_ID, STORE_BOT_APP_PRIVATE_KEY), so the collected list cannot be published."
+          exit 1
+      - name: Create the Lithe Store Bot token
+        id: bot
+        uses: actions/create-github-app-token@v3
+        with:
+          client-id: ${{ vars.STORE_BOT_APP_CLIENT_ID }}
+          private-key: ${{ secrets.STORE_BOT_APP_PRIVATE_KEY }}
+          permission-contents: write
+
+      - uses: actions/checkout@v7
+        with:
+          ref: main
+          token: ${{ steps.bot.outputs.token }}
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+      - uses: actions/download-artifact@v8
+        with:
+          name: unreviewed
+          path: ${{ runner.temp }}/unreviewed
+
+      - name: Check and commit the list
+        run: |
+          cp "$RUNNER_TEMP/unreviewed/lithe-plugin-unreviewed.json" lithe-plugin-unreviewed.json
+          # main may have reviewed or blocked a plugin since the list was collected.
+          node scripts/collect-unreviewed.mjs --prune
+          node scripts/collect-unreviewed.mjs --check
+          if git diff --quiet -- lithe-plugin-unreviewed.json; then exit 0; fi
+          git config user.name "lithe-store-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "chore(unreviewed): 更新未审核插件列表" -- lithe-plugin-unreviewed.json
+          # Not forced: when main moved meanwhile this fails, and the next run catches up.
+          git push origin HEAD:main

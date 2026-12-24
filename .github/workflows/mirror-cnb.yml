@@ -9,6 +9,7 @@ on:
     paths:
       - lithe-plugin-index.json
       - lithe-plugin-deltas.json
+      - lithe-plugin-unreviewed.json
       - lithe-plugin-recommendations.json
       - lithe-runtime-mirrors.json
       - assets/**
