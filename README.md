@@ -64,7 +64,7 @@
 <tr>
 <td width="50%" valign="top">
 <h3><img src="https://raw.githubusercontent.com/xiaoyumuxi/lithe-terminal-ghostty/7b6e7b102499cff505550a01792f0bf21f8e6a63/assets/ghostty.svg" width="28" height="28" alt=""> <a href="https://github.com/xiaoyumuxi/lithe-terminal-ghostty">Ghostty Terminal</a></h3>
-<p><sub>xiaoyumuxi · v0.1.1 · API 0（需 nativeUI、ui）</sub></p>
+<p><sub>xiaoyumuxi · v0.1.2 · API 0（需 nativeUI、ui）</sub></p>
 <p>基于 Ghostty 终端核心（libghostty-vt）的第三方终端，只支持 macOS：可直接显示 Kitty 图片，支持 Kitty 键盘协议和输入法，自带字体、光标、回滚行数和 Shell 设置页。本插件与 G…</p>
 <p>🏷️ 其他 · 💻 macOS · <img src="https://img.shields.io/github/stars/xiaoyumuxi/lithe-terminal-ghostty?style=flat&label=stars&logo=github" alt="GitHub stars"></p>
 <p><code>ghostty</code> <code>kitty</code> <code>terminal</code></p>
