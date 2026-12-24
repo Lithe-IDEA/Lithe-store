@@ -99,7 +99,7 @@ export function inScope(entry, scope) {
   return isOrganizationEntry(entry) === (scope === "organization");
 }
 
-async function github(path) {
+export async function github(path) {
   const headers = { Accept: "application/vnd.github+json", "X-GitHub-Api-Version": "2022-11-28" };
   if (process.env.GITHUB_TOKEN) headers.Authorization = `Bearer ${process.env.GITHUB_TOKEN}`;
   const response = await fetch(`https://api.github.com/${path}`, { headers, signal: AbortSignal.timeout(60_000) });
@@ -283,7 +283,7 @@ export function insertEntry(index, entry) {
 }
 
 /** Reads each URL once: drafting an entry and tracking its release use the same archive. */
-function downloadOnce(downloadArchive) {
+export function downloadOnce(downloadArchive) {
   const archives = new Map();
   return (url) => {
     if (!archives.has(url)) archives.set(url, downloadArchive(url));

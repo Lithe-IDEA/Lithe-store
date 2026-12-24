@@ -326,9 +326,11 @@ export function listZipEntries(archive) {
  */
 export function readPackageManifests(archive, pluginID) {
   const names = listZipEntries(archive);
-  const unsafe = names.filter((name) => name.startsWith("/") || name.includes("\\") || name.split("/").includes(".."));
+  // A leading "-" would reach unzip below as an option instead of a member name.
+  const unsafe = names.filter((name) => /^[/-]/.test(name) || name.includes("\\") || name.split("/").includes(".."));
   const manifests = [];
-  for (const name of names.filter((name) => name === "plugin.json" || name.endsWith("/plugin.json"))) {
+  const candidates = names.filter((name) => name === "plugin.json" || name.endsWith("/plugin.json"));
+  for (const name of candidates.filter((name) => !unsafe.includes(name))) {
     try {
       const manifest = JSON.parse(execFileSync("unzip", ["-p", archive, name], { encoding: "utf8" }));
       const matches = pluginID === undefined ? typeof manifest?.id === "string" : manifest?.id === pluginID;

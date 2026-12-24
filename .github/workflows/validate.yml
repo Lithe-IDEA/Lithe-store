@@ -35,10 +35,13 @@ jobs:
         run: sudo apt-get install -y zstd
 
       - name: Unit tests
-        run: node --test scripts/store.test.mjs scripts/plugin-deltas.test.mjs scripts/mirror-cnb.test.mjs
+        run: node --test scripts/store.test.mjs scripts/plugin-deltas.test.mjs scripts/mirror-cnb.test.mjs scripts/collect-unreviewed.test.mjs
 
       - name: Validate index
         run: node scripts/validate-index.mjs lithe-plugin-index.json
+
+      - name: Validate the unreviewed list and blocklist
+        run: node scripts/collect-unreviewed.mjs --check
 
       - name: Validate recommendations
         run: node scripts/validate-recommendations.mjs lithe-plugin-recommendations.json lithe-plugin-index.json
