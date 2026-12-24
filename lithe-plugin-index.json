@@ -3418,9 +3418,9 @@
       "author": "xiaoyumuxi",
       "repository": "https://github.com/xiaoyumuxi/lithe-terminal-ghostty",
       "homepage": "https://github.com/xiaoyumuxi/lithe-terminal-ghostty#readme",
-      "description": "An unofficial terminal for Lithe on macOS, built on Ghostty's terminal core (libghostty-vt): Kitty graphics and keyboard protocols, input methods, and its own settings page for font, cursor, scrollback and shell. Not affiliated with the Ghostty project.",
+      "description": "An unofficial terminal for Lithe on macOS, Linux (x64) and Windows (x64), built on Ghostty's terminal core (libghostty-vt): Kitty graphics and keyboard protocols, input methods, and its own settings page for font, cursor, scrollback and shell. Not affiliated with the Ghostty project.",
       "localizedDescriptions": {
-        "zh-Hans": "基于 Ghostty 终端核心（libghostty-vt）的第三方终端，只支持 macOS：可直接显示 Kitty 图片，支持 Kitty 键盘协议和输入法，自带字体、光标、回滚行数和 Shell 设置页。本插件与 Ghostty 项目无关。"
+        "zh-Hans": "基于 Ghostty 终端核心（libghostty-vt）的第三方终端，支持 macOS、Linux x64 和 Windows x64：可直接显示 Kitty 图片，支持 Kitty 键盘协议和输入法，自带字体、光标、回滚行数和 Shell 设置页。本插件与 Ghostty 项目无关。"
       },
       "tags": ["ghostty", "kitty", "terminal"],
       "license": "Apache-2.0",
