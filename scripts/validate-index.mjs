@@ -13,7 +13,7 @@
 //   node scripts/validate-index.mjs [index.json] --verify-archives [--base <old-index.json>]
 //
 // --verify-archives downloads every archive (or, with --base, only archives
-// whose URL, checksum, or expected manifest metadata changed), checks its SHA-256,
+// whose platforms, URL, checksum, or expected manifest metadata changed), checks its SHA-256,
 // and checks the plugin.json inside matches the index entry and is a community package.
 // It also downloads every new or changed icon and checks Lithe can draw it.
 
@@ -408,8 +408,34 @@ async function downloadArchive(url) {
 function archiveVerificationKey(entry, version, download) {
   return JSON.stringify([
     entry.id, version.version, version.pluginAPIVersion, requirementsKey(version.requires),
-    download.downloadURL, download.sha256,
+    download.downloadURL, download.sha256, [...download.platforms].sort(),
   ]);
+}
+
+// The index supplies OS/architecture pairs, while Core filters scans by OS.
+// Only advise on missing coverage. Core owns validation of individual tool declarations.
+function warnMissingDiscovery(manifest, platforms, label, log) {
+  if (!Array.isArray(manifest.toolDefinitions)) return;
+  const systems = new Set(platforms.map((target) => {
+    const [system] = target.split("-");
+    return system === "darwin" ? "macos" : system;
+  }));
+  const providers = Array.isArray(manifest.toolchainProviders) ? manifest.toolchainProviders : [];
+  for (const os of systems) {
+    if (!["macos", "linux", "windows"].includes(os)) continue;
+    const applies = (rule) => isObject(rule) && (rule.platforms === undefined
+      || (Array.isArray(rule.platforms) && rule.platforms.includes(os)));
+    for (const tool of manifest.toolDefinitions) {
+      if (typeof tool?.id !== "string") continue;
+      if (Array.isArray(tool.discovery) && tool.discovery.some(applies)) continue;
+      if (providers.some((provider) => Array.isArray(provider?.tools) && provider.tools.includes(tool.id))) continue;
+      // A generic PATH fallback is common even when a directory scan was forgotten.
+      const candidates = Array.isArray(tool.executables) ? tool.executables.filter(applies) : [];
+      if (candidates.length > 0 && candidates.every((candidate) => candidate.platforms !== undefined
+        && (candidate.kind === "command" || candidate.kind === "environment"))) continue;
+      log(`warning: ${label}: tool ${JSON.stringify(tool.id)} has no discovery rule for ${os}`);
+    }
+  }
 }
 
 /** Dependencies let tests exercise checksum and manifest checks with in-memory archives. */
@@ -444,7 +470,10 @@ export async function verifyArchives(index, baseIndex, {
             ...checkManifest(manifests, entry, version),
           ];
           problems.push(...archiveProblems.map((problem) => `${label}: ${problem}`));
-          if (archiveProblems.length === 0) log(`verified ${label}`);
+          if (archiveProblems.length === 0) {
+            warnMissingDiscovery(manifests[0], archiveDownload.platforms, label, log);
+            log(`verified ${label}`);
+          }
         } catch (error) {
           problems.push(`${label}: ${error.message}`);
         }

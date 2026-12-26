@@ -567,6 +567,61 @@ test("archive verification rechecks changed manifest expectations for the same U
   assert.match((await verifyArchives(changed, index, dependencies)).join(), /requires != index requires/);
 });
 
+test("archive verification warns once per tool and OS when a package adds unsupported scan targets", { timeout: 5_000 }, async () => {
+  const entry = capabilityEntry();
+  const version = entry.versions[0];
+  version.requires = { toolDefinitions: 0, toolchainProviders: 0, backend: 0 };
+  const manifest = {
+    ...manifestFor(entry),
+    toolDefinitions: [
+      // A fallback command and a platform-specific environment variable do not replace missing scans.
+      { id: "sdk", discovery: [{ platforms: ["macos"] }], executables: [
+        { kind: "command", command: "sdk" },
+        { kind: "environment", platforms: ["windows"], variable: "SDK_HOME", path: "bin/sdk.exe" },
+      ] },
+      { id: "portable", discovery: [{ pattern: "portable-*" }] },
+      { id: "external" },
+      { id: "shell", executables: [
+        { kind: "command", command: "tool", platforms: ["linux", "macos"] },
+        { kind: "environment", variable: "TOOL_HOME", path: "tool.exe", platforms: ["windows"] },
+      ] },
+    ],
+    toolchainProviders: [{ id: "lookup", tools: ["external"] }],
+  };
+  const fixture = releaseFixture(entry, [manifest]);
+  const [archive] = version.downloads;
+  version.downloads = [archive];
+  archive.downloadURL = fixture.release.assets[0].browser_download_url;
+  archive.sha256 = createHash("sha256").update(fixture.release.assets[0].bytes).digest("hex");
+  const index = { schemaVersion: 0, plugins: [entry] };
+  const base = structuredClone(index);
+  assert.deepEqual(validateIndex(base), []);
+  const lines = [];
+  const io = {
+    download: fixture.downloadArchive, readManifests: fixture.readManifests, log: (line) => lines.push(line),
+  };
+  assert.deepEqual(await verifyArchives(index, undefined, io), []);
+  assert.equal(lines.length, 1);
+  assert.match(lines[0], /^verified /);
+  lines.length = 0;
+  archive.platforms.push("windows-x64", "windows-arm64", "linux-x64");
+  assert.deepEqual(await verifyArchives(index, base, io), []);
+  const warnings = lines.filter((line) => line.startsWith("warning:"));
+  assert.equal(warnings.length, 2);
+  for (const os of ["windows", "linux"]) {
+    assert.ok(warnings.some((line) => line.includes(entry.id) && line.endsWith(`tool "sdk" has no discovery rule for ${os}`)));
+  }
+  const reordered = structuredClone(index);
+  reordered.plugins[0].versions[0].downloads[0].platforms.reverse();
+  lines.length = 0;
+  assert.deepEqual(await verifyArchives(index, reordered, io), []);
+  assert.deepEqual(lines, []);
+  const broken = structuredClone(index);
+  broken.plugins[0].versions[0].requires = { backend: 0 };
+  assert.match((await verifyArchives(broken, undefined, io)).join(), /requires != index requires/);
+  assert.deepEqual(lines, []);
+});
+
 test("archive verification compares requires by value and checks hashes before manifests", { timeout: 5_000 }, async () => {
   const entry = capabilityEntry();
   entry.versions[0].requires = { settings: 0, buildSystems: 0 };
