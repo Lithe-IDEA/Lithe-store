@@ -11,6 +11,17 @@ CI（`Validate index`）已经自动保证：
   `version`、`pluginAPIVersion`、`requires` 与索引一致，
   `vendor.signatureRequirement` 为 `"none"`，没有不安全的路径。
 
+归档校验还会提醒维护者检查工具链发现规则。若日志出现 `has no discovery rule for`，
+请对照下载包声明的系统检查对应工具的 `toolDefinitions[].discovery`。例如，Windows
+包只列了 macOS 目录时，安装在标准目录但没有加入 PATH 的工具就可能找不到。
+提醒不阻止收录。只改变下载包的 `platforms` 也会触发复查。
+
+同一包内按系统检查一次，`darwin` 对应 `macos`。没有限定平台的扫描规则适用于所有系统。
+插件通过 `toolchainProviders[].tools` 自行发现该工具时无需目录扫描。若某系统只依赖
+PATH 或环境变量，可在适用的 `executables` 候选中显式列出该系统，且只使用
+`command` 或 `environment`。通用的 PATH 后备命令仍会收到提醒。
+字段含义见 [Core 工具链契约](https://github.com/Lithe-IDEA/Lithe-core-rust/blob/main/shared/plugins/contract/v1/toolchains/README.md)。
+
 维护者手动合并 PR 时逐项确认（包括 Store Bot 未能合并的组织插件 PR，见[自动追踪新版本](#自动追踪新版本)）：
 
 - [ ] `repository` 是公开仓库，有 README、许可证，看得出是该作者在维护；
