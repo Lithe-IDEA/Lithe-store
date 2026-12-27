@@ -2,6 +2,39 @@
   "schemaVersion": 0,
   "plugins": [
     {
+      "id": "io.github.xiaoyumuxi.alma-agent",
+      "name": "Alma",
+      "author": "xiaoyumuxi",
+      "repository": "https://github.com/xiaoyumuxi/lithe-plugin-alma",
+      "homepage": "https://github.com/xiaoyumuxi/lithe-plugin-alma#readme",
+      "description": "Start Alma from Lithe, and browse its local conversations and token usage (Apple Silicon Macs).",
+      "localizedDescriptions": {
+        "zh-Hans": "在 Lithe 里启动 Alma，并查看、搜索它在本机的对话和 Token 用量（仅支持 Apple Silicon Mac）。"
+      },
+      "tags": ["agent", "alma", "token-usage"],
+      "license": "Apache-2.0",
+      "icon": "https://raw.githubusercontent.com/xiaoyumuxi/lithe-plugin-alma/fb2130a05bf937e01ce78bbce10c26eb548d8c90/assets/icon.svg",
+      "versions": [
+        {
+          "version": "0.1.0",
+          "pluginAPIVersion": 0,
+          "requires": {
+            "backend": 0,
+            "pluginExtensions": 0,
+            "toolDefinitions": 0
+          },
+          "releaseDate": "2026-12-27",
+          "downloads": [
+            {
+              "platforms": ["darwin-arm64"],
+              "downloadURL": "https://github.com/xiaoyumuxi/lithe-plugin-alma/releases/download/v0.1.0/alma-agent-0.1.0-darwin-arm64.zip",
+              "sha256": "94cbb64081ee9346f403a261ec4f930e402cdbc7add6bc0db949afcbc7701a51"
+            }
+          ]
+        }
+      ]
+    },
+    {
       "id": "io.github.xiaoyumuxi.alma-herdr",
       "name": "Alma Herdr",
       "author": "xiaoyumuxi",
