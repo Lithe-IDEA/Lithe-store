@@ -7,8 +7,8 @@
       "author": "xiaoyumuxi",
       "repository": "https://github.com/xiaoyumuxi/lithe-plugin-alma-herdr",
       "homepage": "https://github.com/xiaoyumuxi/lithe-plugin-alma-herdr#readme",
-      "description": "Alma Herdr multi-agent conversation plugin for Lithe IDE",
-      "tags": ["agent", "claude-code", "codex", "terminal"],
+      "description": "Chat with Claude Code, Codex, Antigravity, pi and omp in Lithe, with each CLI in a real terminal behind the conversation.",
+      "tags": ["agent", "antigravity", "chat", "claude-code", "codex", "terminal"],
       "license": "Apache-2.0",
       "versions": [
         {
