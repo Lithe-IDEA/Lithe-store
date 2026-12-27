@@ -46,7 +46,7 @@
       },
       "tags": ["agent", "antigravity", "chat", "claude-code", "codex", "terminal"],
       "license": "Apache-2.0",
-      "icon": "https://raw.githubusercontent.com/xiaoyumuxi/lithe-plugin-alma-herdr/c543ef02d5b005c76ea999db9a8525f36b2a9cb1/assets/icon.svg",
+      "icon": "https://raw.githubusercontent.com/xiaoyumuxi/lithe-plugin-alma-herdr/7d293bc3a86f1fe4ab7deaa33e86a8c08438ef66/assets/icon.svg",
       "versions": [
         {
           "version": "0.0.1",
