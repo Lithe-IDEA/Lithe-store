@@ -1,0 +1,130 @@
+{
+  "schemaVersion": 0,
+  "plugins": [
+    {
+      "id": "io.github.lithe-idea.antigravity",
+      "version": "0.2.0",
+      "dependencies": [
+        {
+          "id": "dev.lithe.agent-manager",
+          "name": "Lithe Agent Manager"
+        }
+      ]
+    },
+    {
+      "id": "io.github.lithe-idea.claude-code",
+      "version": "0.2.0",
+      "dependencies": [
+        {
+          "id": "dev.lithe.agent-manager",
+          "name": "Lithe Agent Manager"
+        }
+      ]
+    },
+    {
+      "id": "io.github.lithe-idea.codex",
+      "version": "0.2.0",
+      "dependencies": [
+        {
+          "id": "dev.lithe.agent-manager",
+          "name": "Lithe Agent Manager"
+        }
+      ]
+    },
+    {
+      "id": "io.github.lithe-idea.cpp-support",
+      "version": "0.1.0",
+      "dependencies": []
+    },
+    {
+      "id": "io.github.lithe-idea.go-support",
+      "version": "1.5.0",
+      "dependencies": []
+    },
+    {
+      "id": "io.github.lithe-idea.gradle-build",
+      "version": "2.0.2",
+      "dependencies": []
+    },
+    {
+      "id": "io.github.lithe-idea.java-navigation",
+      "version": "0.2.2",
+      "dependencies": []
+    },
+    {
+      "id": "io.github.lithe-idea.java-support",
+      "version": "4.5.0",
+      "dependencies": []
+    },
+    {
+      "id": "io.github.lithe-idea.leetcode",
+      "version": "0.0.1",
+      "dependencies": []
+    },
+    {
+      "id": "io.github.lithe-idea.lldb-debug",
+      "version": "0.1.0",
+      "dependencies": []
+    },
+    {
+      "id": "io.github.lithe-idea.magpie",
+      "version": "0.2.0",
+      "dependencies": [
+        {
+          "id": "dev.lithe.agent-manager",
+          "name": "Lithe Agent Manager"
+        }
+      ]
+    },
+    {
+      "id": "io.github.lithe-idea.makefile-build",
+      "version": "0.0.2",
+      "dependencies": []
+    },
+    {
+      "id": "io.github.lithe-idea.maven-build",
+      "version": "1.0.5",
+      "dependencies": []
+    },
+    {
+      "id": "io.github.lithe-idea.pi",
+      "version": "0.2.0",
+      "dependencies": [
+        {
+          "id": "dev.lithe.agent-manager",
+          "name": "Lithe Agent Manager"
+        }
+      ]
+    },
+    {
+      "id": "io.github.lithe-idea.python-support",
+      "version": "1.2.2",
+      "dependencies": []
+    },
+    {
+      "id": "io.github.lithe-idea.rust-support",
+      "version": "0.1.4",
+      "dependencies": []
+    },
+    {
+      "id": "io.github.lithe-idea.svn-support",
+      "version": "0.2.1",
+      "dependencies": []
+    },
+    {
+      "id": "io.github.lithe-idea.tomcat",
+      "version": "0.0.2",
+      "dependencies": []
+    },
+    {
+      "id": "io.github.lithe-idea.typescript-support",
+      "version": "0.1.0",
+      "dependencies": []
+    },
+    {
+      "id": "io.github.xiaoyumuxi.terminal-ghostty",
+      "version": "0.2.1",
+      "dependencies": []
+    }
+  ]
+}

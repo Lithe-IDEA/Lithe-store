@@ -258,6 +258,13 @@ node scripts/plugin-deltas.mjs generate previous.zip my-plugin-darwin-arm64.zip 
 
 Store 跟踪新版本时，按平台在本轮追踪前已公开的三个最近旧版本中查找补丁，采用第一个通过基线和重建校验的补丁，并与主索引一同更新 `lithe-plugin-deltas.json`。首次安装和缺少匹配基线的更新走完整包。格式详见 [Core 市场契约](https://github.com/Lithe-IDEA/Lithe-core-rust/blob/main/shared/plugins/contract/v1/README.md#delta-archives)。
 
+### 插件依赖
+
+包内 `plugin.json` 用 `pluginExtensions.extensions` 声明扩展了哪些插件时，Lithe 会在插件市场显示“依赖于”。
+Store 跟踪新版本时自动从最新版本的包里读出依赖，写进 `lithe-plugin-dependencies.json`，不需要作者填写。
+手动提 PR 首次收录有依赖的插件时，可以运行 `node scripts/plugin-dependencies.mjs` 一并提交；没有运行时，
+下一次跟踪到新版本的扫描会补上。格式见 [Core 市场契约](https://github.com/Lithe-IDEA/Lithe-core-rust/blob/main/shared/plugins/contract/v1/README.md#listed-dependencies)。
+
 ## 5. 修改信息、转移或下架
 
 - 修改名称、描述、标签、主页、图标：直接提 PR 修改条目。

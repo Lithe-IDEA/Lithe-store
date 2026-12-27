@@ -71,10 +71,12 @@ Lithe 主仓库仍内置少量迁移前的 `dev.lithe.*` 插件，它们正在�
 ```text
 lithe-plugin-index.json         # 完整包的主索引
 lithe-plugin-deltas.json        # 可选增量包，保持旧版主索引兼容
+lithe-plugin-dependencies.json  # 各插件最新版本依赖哪些插件，由 scripts/plugin-dependencies.mjs 生成
 lithe-plugin-unreviewed.json    # 未审核插件，由机器人按 topic 生成，不要手工修改
 lithe-plugin-blocklist.json     # 不得进入未审核列表的所有者和仓库
 scripts/validate-index.mjs      # 与 Lithe Rust Core 同规则的校验 + 下载包校验
 scripts/track-releases.mjs      # 追踪已收录插件和 Lithe-IDEA 组织 lithe-plugin-* 仓库的新 Release，生成索引条目；--scope 区分组织插件与组织外插件
+scripts/plugin-dependencies.mjs # 从各插件最新版本的包里读出依赖，更新 lithe-plugin-dependencies.json
 scripts/collect-unreviewed.mjs  # 按 topic 收集未审核插件；--prune 套用屏蔽名单，--check 校验
 scripts/render-readme.mjs       # 根据索引生成 README 的插件总览
 scripts/store.test.mjs          # 校验脚本的测试（fixtures 复制自 Core 的插件契约）
@@ -87,7 +89,7 @@ assets/                         # README 用到的图片（无图标插件的默
 需要 Node.js 22+、`unzip` 和 `zstd`：
 
 ```bash
-node --test scripts/store.test.mjs scripts/plugin-deltas.test.mjs scripts/collect-unreviewed.test.mjs
+node --test scripts/store.test.mjs scripts/plugin-deltas.test.mjs scripts/plugin-dependencies.test.mjs scripts/collect-unreviewed.test.mjs
 node scripts/validate-index.mjs --verify-archives
 node scripts/render-readme.mjs   # 本地预览 README 插件总览
 ```
