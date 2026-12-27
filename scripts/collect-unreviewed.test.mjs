@@ -40,16 +40,20 @@ const manifest = (id, version, overrides = {}) => ({
 });
 
 /** A GitHub made of repositories, their releases and the manifest each archive URL holds. */
-function github({ repositories = [], releases = {}, manifests = {}, search, unavailable = [] }) {
+function github({ repositories = [], releases = {}, manifests = {}, search, unavailable = [], files = {} }) {
   const downloads = [];
   const requests = [];
+  const fileReads = [];
   return {
     downloads,
+    fileReads,
     requests,
     io: {
       request: async (path) => {
         requests.push(path);
         if (path.startsWith("search/repositories?")) return search ?? { items: repositories };
+        const commits = /^repos\/([^?]+)\/commits\?path=assets&/.exec(path);
+        if (commits) return files[commits[1]] ? [{ sha: files[commits[1]].sha }] : [];
         const [, name, rest] = /^repos\/([^/]+\/[^/?]+)(\/releases)?/.exec(path);
         if (unavailable.includes(name.toLowerCase())) throw new Error(`GET ${path}: HTTP 502`);
         if (rest) return releases[name] ?? [];
@@ -61,6 +65,15 @@ function github({ repositories = [], releases = {}, manifests = {}, search, unav
         downloads.push(url);
         const tag = url.split("/").at(-2);
         return Buffer.from(JSON.stringify(manifests[`${url.split("/")[3]}/${url.split("/")[4]}@${tag}`]));
+      },
+      downloadFile: async (url) => {
+        const [, name, sha, path] = /^https:\/\/raw\.githubusercontent\.com\/([^/]+\/[^/]+)\/([^/]+)\/(.+)$/.exec(url);
+        assert.equal(sha, files[name].sha);
+        fileReads.push(path);
+        const content = files[name][path];
+        if (content === undefined) throw new Error("HTTP 404");
+        if (content instanceof Error) throw content;
+        return Buffer.from(content);
       },
       readManifests: (bytes, id) => {
         const found = JSON.parse(bytes);
@@ -177,6 +190,47 @@ test("a second run only downloads new releases, and follows withdrawn ones and n
     releases: { "Alice/zig": [release("Alice/zig", "v1.1.0", { prerelease: true }), release("Alice/zig", "v1.0.0")] },
   }), { list: second.list });
   assert.deepEqual(describeChanges(second.list, withdrawn.list), ["- io.github.alice.zig@1.1.0"]);
+});
+
+test("the icon and translated descriptions come from the repository, pinned to a commit", quick, async () => {
+  const listing = JSON.stringify({ localizedDescriptions: { "zh-Hans": " Zig \u202E支持。" } });
+  const files = { "Alice/zig": { sha: "a1", "assets/icon.svg": "<svg></svg>", "assets/listing.json": listing } };
+  const first = await run(zigHub({ files }));
+  assert.deepEqual(first.skipped, []);
+  const [entry] = first.list.plugins;
+  assert.equal(entry.icon, "https://raw.githubusercontent.com/Alice/zig/a1/assets/icon.svg");
+  assert.deepEqual(entry.localizedDescriptions, { "zh-Hans": "Zig  支持。" });
+  assert.deepEqual(validateUnreviewed(first.list, NOBODY), []);
+
+  const again = zigHub({ files });
+  assert.deepEqual((await run(again, { list: first.list })).list, first.list);
+  assert.deepEqual(again.fileReads, ["assets/listing.json"]);
+
+  // An outage keeps what was listed, while deleting the files drops it.
+  const outage = new Error("HTTP 503");
+  const down = await run(zigHub({
+    files: { "Alice/zig": { sha: "b2", "assets/icon.svg": outage, "assets/listing.json": outage } },
+  }), { list: first.list });
+  assert.deepEqual(down.list, first.list);
+  assert.equal(down.skipped.length, 2);
+  const gone = await run(zigHub({ files: { "Alice/zig": { sha: "c3" } } }), { list: first.list });
+  assert.deepEqual(gone.skipped, []);
+  assert.equal("icon" in gone.list.plugins[0], false);
+  assert.equal("localizedDescriptions" in gone.list.plugins[0], false);
+});
+
+test("an unusable icon or listing file is reported and the plugin stays listed", quick, async () => {
+  const icons = ["<svg><script/></svg>", "PNG"];
+  const listings = ["{", "null", '{"localizedDescriptions":{"zh Hans":"x"}}', '{"localizedDescriptions":{"zh":7}}',
+    JSON.stringify({ localizedDescriptions: { zh: "x".repeat(351) } })];
+  for (const [path, contents] of [["assets/icon.svg", icons], ["assets/listing.json", listings]]) {
+    for (const content of contents) {
+      const { list, skipped } = await run(zigHub({ files: { "Alice/zig": { sha: "a1", [path]: content } } }));
+      assert.equal(list.plugins.length, 1, content);
+      assert.equal("icon" in list.plugins[0] || "localizedDescriptions" in list.plugins[0], false, content);
+      if (content !== "null") assert.match(skipped[0], new RegExp(path), content);
+    }
+  }
 });
 
 test("an outage never empties the list", quick, async () => {

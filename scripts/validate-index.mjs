@@ -35,7 +35,7 @@ const DOWNLOAD_URL = /^https:\/\/github\.com\/([^/]+)\/([^/]+)\/releases\/downlo
 const RELEASE_TAG = /^(.*?)([0-9]+\.[0-9]+\.[0-9]+)$/;
 const ICON_URL = /^https:\/\/raw\.githubusercontent\.com\/([^/]+)\/([^/]+)\/.+/;
 const MAX_ICON_BYTES = 256 * 1024;
-const LANGUAGE_TAG = /^[a-z]{2,3}(-[A-Za-z0-9]{2,8})*$/;
+export const LANGUAGE_TAG = /^[a-z]{2,3}(-[A-Za-z0-9]{2,8})*$/;
 
 export class IndexError extends Error {
   constructor(code, message) {

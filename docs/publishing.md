@@ -119,6 +119,15 @@ shasum -a 256 zig-support-2.0.0-darwin-arm64.zip
 简介、许可证和标签取自仓库。单个包最大 256 MiB。没有出现时，在
 [工作流的运行记录](../../actions/workflows/collect-unreviewed.yml)里看“没有收录”的原因。
 
+图标和翻译后的简介是可选的，放在仓库默认分支的固定位置，改动后不用发新版本：
+
+| 文件 | 内容 |
+| --- | --- |
+| `assets/icon.svg` | 插件图标，最大 256 KiB。只用填充色，不用描边、`<text>`、`<style>`、`<image>` 和 `style` 属性。没有时 Lithe 显示名称首字母 |
+| `assets/listing.json` | `{"localizedDescriptions": {"zh-Hans": "中文简介"}}`，每条最多 350 字，其他字段忽略。英文简介仍取自仓库简介 |
+
+一个仓库发布多个插件时，它们共用这两个文件。
+
 想撤下插件时去掉 topic；想撤回某个版本时删除那个 Release，或把它改成预发布。下一次扫描就会生效。
 想通过审核时按下面的步骤提 PR，合并后插件自动从未审核列表移到主索引。
 
