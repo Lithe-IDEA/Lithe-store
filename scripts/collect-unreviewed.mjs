@@ -24,7 +24,7 @@ import {
   DISCOVERY_OWNER, compareVersions, downloadOnce, entryFromRepository, github, platformsForAsset, trackEntry,
 } from "./track-releases.mjs";
 import {
-  formatIndex, readArchiveBytes, releaseTagConvention, repositoryKey, splitReleaseTag, validateIndex,
+  LANGUAGE_TAG, formatIndex, iconProblem, readArchiveBytes, releaseTagConvention, repositoryKey, splitReleaseTag, validateIndex,
 } from "./validate-index.mjs";
 
 export const TOPIC = "lithe-idea";
@@ -39,6 +39,13 @@ const MAX_NAME = 100;
 // Control characters and the marks that reorder text, which could disguise a name.
 const DISGUISE = /[\p{Cc}\u200E\u200F\u202A-\u202E\u2066-\u2069]/gu;
 const MIB = 1024 * 1024;
+// What a repository may say about its plugin beside GitHub's own texts, both optional.
+const ASSETS = "assets";
+const ICON_PATH = `${ASSETS}/icon.svg`;
+const LISTING_PATH = `${ASSETS}/listing.json`;
+const MAX_ASSET_BYTES = 256 * 1024;
+const MAX_DESCRIPTION = 350; // GitHub's own limit for a repository description.
+const MAX_TRANSLATIONS = 20;
 const LIMITS = { archive: 256 * MIB, repository: 1024 * MIB, run: 8 * 1024 * MIB };
 const SEARCH_PAGE = 100;
 // GitHub's search never returns more results than this.
@@ -168,8 +175,74 @@ export function releaseGroups(releases) {
   return groups;
 }
 
-/** `entry` with the texts its repository states now, in the field order of the index schema. */
-function withRepositoryTexts(entry, repository, topic) {
+/** Reads one small file; the answer is untrusted, so its size is checked while it arrives. */
+const downloadAsset = (url) =>
+  boundedDownloader({ archive: MAX_ASSET_BYTES, repository: MAX_ASSET_BYTES, run: MAX_ASSET_BYTES })()(url);
+
+/** The translated descriptions of a listing file. Throws when any of it is unusable. */
+function listingDescriptions(bytes) {
+  const translations = JSON.parse(bytes.toString("utf8"))?.localizedDescriptions ?? {};
+  const entries = typeof translations === "object" && !Array.isArray(translations) ? Object.entries(translations) : null;
+  if (!entries || entries.length > MAX_TRANSLATIONS) throw new Error("`localizedDescriptions` must be a small object");
+  return Object.fromEntries(entries.map(([tag, value]) => {
+    const text = typeof value === "string" ? value.replace(DISGUISE, " ").trim() : "";
+    if (!LANGUAGE_TAG.test(tag) || text === "" || text.length > MAX_DESCRIPTION) {
+      throw new Error(`the description for ${JSON.stringify(tag)} must be a language tag with 1 to ${MAX_DESCRIPTION} characters`);
+    }
+    return [tag, text];
+  }));
+}
+
+/**
+ * The icon and translated descriptions a repository keeps in ICON_PATH and LISTING_PATH,
+ * read at the commit that last changed their folder. An unusable file is reported and
+ * left out, and one that could not be read stays as `previous` had it; neither unlists
+ * the plugin.
+ */
+async function presentation(repository, previous, { request, downloadFile }) {
+  const { icon, localizedDescriptions } = previous ?? {};
+  const problems = [];
+  const report = (path, error) => problems.push(`${repository.full_name} ${path}: ${error.message}`);
+  let commit;
+  try {
+    [commit] = await request(`repos/${repository.full_name}/commits?path=${ASSETS}&per_page=1`);
+  } catch (error) {
+    report(ASSETS, error);
+    return { icon, localizedDescriptions, problems };
+  }
+  if (!commit) return { problems };
+
+  const read = async (path, before, use) => {
+    const url = `https://raw.githubusercontent.com/${repository.full_name}/${commit.sha}/${path}`;
+    if (url === before) return before;
+    let bytes;
+    try {
+      bytes = await downloadFile(url);
+    } catch (error) {
+      if (error.message === "HTTP 404") return undefined;
+      report(path, error);
+      return before;
+    }
+    try {
+      return use(bytes, url);
+    } catch (error) {
+      report(path, error);
+      return undefined;
+    }
+  };
+  return {
+    icon: await read(ICON_PATH, icon, (bytes, url) => {
+      const problem = iconProblem(bytes);
+      if (problem) throw new Error(problem);
+      return url;
+    }),
+    localizedDescriptions: await read(LISTING_PATH, localizedDescriptions, listingDescriptions),
+    problems,
+  };
+}
+
+/** `entry` with what its repository states now, in the field order of the index schema. */
+function withRepositoryTexts(entry, repository, topic, { icon, localizedDescriptions }) {
   const { id, name, repository: url, homepage, versions } = entry;
   const license = repository.license?.spdx_id;
   // Every plugin here has the topic, so it says nothing as a tag.
@@ -181,14 +254,18 @@ function withRepositoryTexts(entry, repository, topic) {
     repository: url,
     homepage,
     description: repository.description?.replace(DISGUISE, " ").trim() || entry.description,
+    ...(Object.keys(localizedDescriptions ?? {}).length > 0 ? { localizedDescriptions } : {}),
     ...(tags.length > 0 ? { tags } : {}),
     license: license && license !== "NOASSERTION" ? license : entry.license,
+    ...(icon ? { icon } : {}),
     versions,
   };
 }
 
 /** The listings of one tagged repository, continuing from the `known` ones. */
-async function repositoryEntries(repository, known, index, topic, { request, downloadArchive, readManifests }) {
+async function repositoryEntries(repository, known, index, topic, {
+  request, downloadArchive, downloadFile, readManifests,
+}) {
   const key = repository.full_name.toLowerCase();
   const owner = repository.owner.login;
   const skipped = [];
@@ -200,6 +277,8 @@ async function repositoryEntries(repository, known, index, topic, { request, dow
   const reviewedPrefixes = new Set(index.plugins
     .filter((entry) => repositoryKey(entry) === key).map((entry) => releaseTagConvention(entry).prefix));
   const io = { downloadArchive: downloadOnce(downloadArchive), readManifests };
+  // Every plugin of the repository shares these, so they are read once.
+  let shown;
 
   for (const [prefix, group] of groups) {
     if (reviewedPrefixes.has(prefix)) continue;
@@ -211,7 +290,11 @@ async function repositoryEntries(repository, known, index, topic, { request, dow
       skipped.push(`${label}: ${draft.problems.join("; ")}`);
       continue;
     }
-    const entry = withRepositoryTexts(draft.entry, repository, topic);
+    if (!shown) {
+      shown = await presentation(repository, known[0], { request, downloadFile });
+      skipped.push(...shown.problems);
+    }
+    const entry = withRepositoryTexts(draft.entry, repository, topic, shown);
     const problem = entryProblem(entry, owner, index, entries);
     if (problem) {
       skipped.push(`${label}: ${problem}`);
@@ -245,7 +328,7 @@ function entryProblem(entry, owner, index, siblings) {
  * keeps the entries it had; a failed search throws, so an outage never empties the list.
  */
 export async function collect({ index, list, blocklist, topic = TOPIC }, {
-  request = github, downloader = boundedDownloader(), readManifests = readArchiveBytes,
+  request = github, downloader = boundedDownloader(), downloadFile = downloadAsset, readManifests = readArchiveBytes,
 } = {}) {
   const skipped = [];
   const current = prune(list, index, blocklist);
@@ -282,7 +365,7 @@ export async function collect({ index, list, blocklist, topic = TOPIC }, {
     }
     try {
       const result = await repositoryEntries(repository, known.get(key) ?? [], index, topic, {
-        request, downloadArchive: downloader(), readManifests,
+        request, downloadArchive: downloader(), downloadFile, readManifests,
       });
       skipped.push(...result.skipped);
       const room = MAX_PLUGINS - plugins.length;
