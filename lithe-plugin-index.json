@@ -804,6 +804,43 @@
       "icon": "https://raw.githubusercontent.com/Lithe-IDEA/lithe-plugin-go/05abe46097f3e18eeb8a293f79487927a69fb69e/io.github.lithe-idea.go-support/icons/go.svg",
       "versions": [
         {
+          "version": "1.5.1",
+          "pluginAPIVersion": 0,
+          "requires": {
+            "backend": 0,
+            "buildProviders": 0,
+            "buildSystems": 0,
+            "commandInstallers": 0,
+            "debugAdapters": 0,
+            "languageServers": 0,
+            "languages": 0,
+            "pluginFunctions": 0,
+            "projectGenerators": 0,
+            "runConfigurationTypes": 0,
+            "settings": 0,
+            "toolDefinitions": 0,
+            "ui": 0
+          },
+          "releaseDate": "2026-12-28",
+          "downloads": [
+            {
+              "platforms": ["darwin-arm64", "darwin-x64"],
+              "downloadURL": "https://github.com/Lithe-IDEA/lithe-plugin-go/releases/download/v1.5.1/go-support-1.5.1-darwin.zip",
+              "sha256": "1fd9021a702471069a70bd7ac00c9e7fe8e026e659646e5b23820e13cb077569"
+            },
+            {
+              "platforms": ["windows-arm64"],
+              "downloadURL": "https://github.com/Lithe-IDEA/lithe-plugin-go/releases/download/v1.5.1/go-support-1.5.1-windows-arm64.zip",
+              "sha256": "38b173ddd72e2be8905555ae84d24799a0146f90c73a5f9398bac53a0e593614"
+            },
+            {
+              "platforms": ["windows-x64"],
+              "downloadURL": "https://github.com/Lithe-IDEA/lithe-plugin-go/releases/download/v1.5.1/go-support-1.5.1-windows-x64.zip",
+              "sha256": "06098104b0b0c5aea00186091bf6a290b7b2324776553d3673c35d85936315c1"
+            }
+          ]
+        },
+        {
           "version": "1.5.0",
           "pluginAPIVersion": 0,
           "requires": {
