@@ -52,7 +52,7 @@
 <tr>
 <td width="50%" valign="top">
 <h3><img src="https://raw.githubusercontent.com/Lithe-IDEA/lithe-ai-plugins/56e69c3aa959fcca53bb898e62ad12e1ac1a53c3/plugins/claude-code/io.github.lithe-idea.claude-code/icons/claude-code.svg" width="28" height="28" alt=""> <a href="https://github.com/Lithe-IDEA/lithe-ai-plugins">Claude Code</a></h3>
-<p><sub>Lithe Community · v0.2.0 · API 0（需 backend、commandInstallers、pluginExtensions、toolDefinitions）</sub></p>
+<p><sub>Lithe Community · v0.2.1 · API 0（需 backend、commandInstallers、pluginExtensions、toolDefinitions）</sub></p>
 <p>在 Lithe 的 Agent 工具窗口里使用你自己安装的 Claude Code（claude CLI）：对话、在 Lithe 里批准工具调用、查看计划、改动和用量，也可以在终端里打开 Claude Code。会话记录…</p>
 <p>🏷️ 其他 · 💻 macOS / Windows · <img src="https://img.shields.io/github/stars/Lithe-IDEA/lithe-ai-plugins?style=flat&label=stars&logo=github" alt="GitHub stars"></p>
 <p><code>agent</code> <code>ai</code> <code>claude</code></p>
