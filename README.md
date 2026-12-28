@@ -155,7 +155,7 @@
 </td>
 <td width="50%" valign="top">
 <h3><img src="https://raw.githubusercontent.com/Lithe-IDEA/lithe-ai-plugins/0d079d7b4d9f090c916feecd3b5508a9d7145256/plugins/pi/io.github.lithe-idea.pi/icons/pi.svg" width="28" height="28" alt=""> <a href="https://github.com/Lithe-IDEA/lithe-ai-plugins">Pi</a></h3>
-<p><sub>Lithe Community · v0.2.0 · API 0（需 backend、commandInstallers、pluginExtensions、toolDefinitions）</sub></p>
+<p><sub>Lithe Community · v0.2.1 · API 0（需 backend、commandInstallers、pluginExtensions、toolDefinitions）</sub></p>
 <p>在 Lithe 的 Agent 工具窗口里使用你自己安装的 Pi（pi CLI）：对话、在运行中补充输入、回答 Pi 扩展的权限确认和文本问题、选择模型与思考等级，并读写 Pi 的 models.json 与 setti…</p>
 <p>🏷️ 其他 · 💻 macOS / Windows · <img src="https://img.shields.io/github/stars/Lithe-IDEA/lithe-ai-plugins?style=flat&label=stars&logo=github" alt="GitHub stars"></p>
 <p><code>agent</code> <code>ai</code> <code>pi</code></p>
