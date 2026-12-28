@@ -2,6 +2,11 @@
   "schemaVersion": 0,
   "plugins": [
     {
+      "id": "io.github.caichangqing1120.markstack",
+      "version": "0.1.0",
+      "dependencies": []
+    },
+    {
       "id": "io.github.lithe-idea.antigravity",
       "version": "0.2.0",
       "dependencies": [
@@ -48,7 +53,7 @@
     },
     {
       "id": "io.github.lithe-idea.java-navigation",
-      "version": "0.2.2",
+      "version": "0.2.3",
       "dependencies": []
     },
     {

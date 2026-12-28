@@ -1147,6 +1147,49 @@
       "icon": "https://raw.githubusercontent.com/Lithe-IDEA/lithe-plugin-java-navigation/ed9809ce21616aac25c938a915614f0ce06995fa/assets/java-support-lite.svg",
       "versions": [
         {
+          "version": "0.2.3",
+          "pluginAPIVersion": 0,
+          "requires": {
+            "backend": 0,
+            "languageServers": 0,
+            "languages": 0,
+            "toolDefinitions": 1
+          },
+          "releaseDate": "2026-12-28",
+          "downloads": [
+            {
+              "platforms": ["darwin-arm64"],
+              "downloadURL": "https://github.com/Lithe-IDEA/lithe-plugin-java-navigation/releases/download/v0.2.3/java-navigation-0.2.3-darwin-arm64.zip",
+              "sha256": "0e3dcdb3eac369b84533dbcd16dfb087c9e9978eee8219528678b810dd020a75"
+            },
+            {
+              "platforms": ["darwin-x64"],
+              "downloadURL": "https://github.com/Lithe-IDEA/lithe-plugin-java-navigation/releases/download/v0.2.3/java-navigation-0.2.3-darwin-x64.zip",
+              "sha256": "77837dd95bb457ed8b0ae07c87c2b333ab2d79c68785f39ad9c05fbefc1fc097"
+            },
+            {
+              "platforms": ["linux-arm64"],
+              "downloadURL": "https://github.com/Lithe-IDEA/lithe-plugin-java-navigation/releases/download/v0.2.3/java-navigation-0.2.3-linux-arm64.zip",
+              "sha256": "9e60d24d397d7b8cabfda9f3c00398ba705eab7df39489f2bc1a177b3515178c"
+            },
+            {
+              "platforms": ["linux-x64"],
+              "downloadURL": "https://github.com/Lithe-IDEA/lithe-plugin-java-navigation/releases/download/v0.2.3/java-navigation-0.2.3-linux-x64.zip",
+              "sha256": "6dcb1a7a6a41df20855b8b2144232acf18b03baff634eccdc309a3bd2c85bacf"
+            },
+            {
+              "platforms": ["windows-arm64"],
+              "downloadURL": "https://github.com/Lithe-IDEA/lithe-plugin-java-navigation/releases/download/v0.2.3/java-navigation-0.2.3-windows-arm64.zip",
+              "sha256": "ad28865e06dcb87ab169215dde937e0165d1b2b4fcae1a6306843bc1984d198d"
+            },
+            {
+              "platforms": ["windows-x64"],
+              "downloadURL": "https://github.com/Lithe-IDEA/lithe-plugin-java-navigation/releases/download/v0.2.3/java-navigation-0.2.3-windows-x64.zip",
+              "sha256": "2e2fe89fe7ef7461220407a53a93f01fba080eb6ad58278b9dc3a393892fca13"
+            }
+          ]
+        },
+        {
           "version": "0.2.2",
           "pluginAPIVersion": 0,
           "requires": {
