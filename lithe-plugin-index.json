@@ -2793,6 +2793,39 @@
       "icon": "https://raw.githubusercontent.com/Lithe-IDEA/lithe-plugin-maven/2acc9ef62a5942d04c3f7156ad81a6b3f00980b8/io.github.lithe-idea.maven-build/icons/maven.svg",
       "versions": [
         {
+          "version": "1.0.6",
+          "pluginAPIVersion": 0,
+          "requires": {
+            "backend": 0,
+            "beforeLaunchTasks": 0,
+            "buildProviders": 1,
+            "buildSystems": 2,
+            "projectGenerators": 0,
+            "runConfigurationTypes": 0,
+            "settings": 0,
+            "sourceSettings": 0,
+            "toolDefinitions": 1
+          },
+          "releaseDate": "2026-12-29",
+          "downloads": [
+            {
+              "platforms": ["darwin-arm64", "darwin-x64"],
+              "downloadURL": "https://github.com/Lithe-IDEA/lithe-plugin-maven/releases/download/v1.0.6/maven-build-1.0.6-darwin.zip",
+              "sha256": "516143cc3aca52b64b6f703f24cbf03425240c0a4dcf33b4b7ba78ab0080de4b"
+            },
+            {
+              "platforms": ["linux-x64", "linux-arm64"],
+              "downloadURL": "https://github.com/Lithe-IDEA/lithe-plugin-maven/releases/download/v1.0.6/maven-build-1.0.6-linux.zip",
+              "sha256": "516143cc3aca52b64b6f703f24cbf03425240c0a4dcf33b4b7ba78ab0080de4b"
+            },
+            {
+              "platforms": ["windows-x64", "windows-arm64"],
+              "downloadURL": "https://github.com/Lithe-IDEA/lithe-plugin-maven/releases/download/v1.0.6/maven-build-1.0.6-windows.zip",
+              "sha256": "516143cc3aca52b64b6f703f24cbf03425240c0a4dcf33b4b7ba78ab0080de4b"
+            }
+          ]
+        },
+        {
           "version": "1.0.5",
           "pluginAPIVersion": 0,
           "requires": {
