@@ -187,7 +187,7 @@
 </td>
 <td width="50%" valign="top">
 <h3><img src="https://raw.githubusercontent.com/Lithe-IDEA/lithe-plugin-tomcat/14e357cc885db96426aa5758a54ff443158cdc0b/assets/tomcat.svg" width="28" height="28" alt=""> <a href="https://github.com/Lithe-IDEA/lithe-plugin-tomcat">Tomcat</a></h3>
-<p><sub>Lithe Community · v0.0.2 · API 0（需 buildProviders、buildSystems、settings）</sub></p>
+<p><sub>Lithe Community · v0.0.3 · API 0（需 buildProviders、buildSystems、projectGenerators、settings）</sub></p>
 <p>适用于 Lithe Desktop 的 Apache Tomcat 支持：识别工作区里的 Web 模块（Maven 和 Gradle 的 war 模块、Eclipse Dynamic Web Project 和普通 We…</p>
 <p>🏷️ 工具 · 💻 macOS / Windows / Linux · <img src="https://img.shields.io/github/stars/Lithe-IDEA/lithe-plugin-tomcat?style=flat&label=stars&logo=github" alt="GitHub stars"></p>
 <p><code>tool</code> <code>server</code> <code>tomcat</code> <code>java</code> <code>web</code> <code>debug</code></p>
