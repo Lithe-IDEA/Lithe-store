@@ -6,7 +6,7 @@
       "name": "MarkStack",
       "author": "caichangqing1120",
       "repository": "https://github.com/caichangqing1120/markstack",
-      "homepage": "https://github.com/caichangqing1120/markstack/tree/lithe-v0.1.0/plugin/lithe",
+      "homepage": "https://github.com/caichangqing1120/markstack/tree/lithe-v0.2.0/plugin/lithe",
       "description": "Read and edit local Markdown in a native Lithe tab, with Chinese and English controls, paragraph formatting and host-managed saves.",
       "localizedDescriptions": {
         "zh-Hans": "在 Lithe 原生标签页阅读和分段编辑本地 Markdown，支持中英文界面、段落排版、任务勾选和宿主保存。"
