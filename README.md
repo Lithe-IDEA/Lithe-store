@@ -123,7 +123,7 @@
 </td>
 <td width="50%" valign="top">
 <h3><img src="https://raw.githubusercontent.com/Lithe-IDEA/lithe-ai-plugins/759bb008b4e88552b5996595da4295b2c476fe02/plugins/magpie/io.github.lithe-idea.magpie/icons/magpie.svg" width="28" height="28" alt=""> <a href="https://github.com/Lithe-IDEA/lithe-ai-plugins">Magpie</a></h3>
-<p><sub>Lithe Community · v0.2.0 · API 0（需 backend、pluginExtensions、toolDefinitions）</sub></p>
+<p><sub>Lithe Community · v0.2.1 · API 0（需 backend、pluginExtensions、toolDefinitions）</sub></p>
 <p>在 Lithe 的 AI 管理中查看本机 Magpie 网关记录的用量：按会话、模型和供应商列出请求，包括缓存与推理用量、失败和取消。只读取本机的用量账本，账本不含对话正文；本插件不提供对话。需要 Lithe 0.9.0…</p>
 <p>🏷️ 其他 · 💻 macOS / Windows · <img src="https://img.shields.io/github/stars/Lithe-IDEA/lithe-ai-plugins?style=flat&label=stars&logo=github" alt="GitHub stars"></p>
 <p><code>ai</code> <code>magpie</code> <code>usage</code></p>
