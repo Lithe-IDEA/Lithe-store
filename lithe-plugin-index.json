@@ -6,7 +6,7 @@
       "name": "MarkStack",
       "author": "caichangqing1120",
       "repository": "https://github.com/caichangqing1120/markstack",
-      "homepage": "https://github.com/caichangqing1120/markstack/tree/lithe-v0.2.0/plugin/lithe",
+      "homepage": "https://github.com/caichangqing1120/markstack/tree/lithe-v0.3.0/plugin/lithe",
       "description": "Read and edit local Markdown in a native Lithe tab, with Chinese and English controls, paragraph formatting and host-managed saves.",
       "localizedDescriptions": {
         "zh-Hans": "在 Lithe 原生标签页阅读和分段编辑本地 Markdown，支持中英文界面、段落排版、任务勾选和宿主保存。"
@@ -15,6 +15,43 @@
       "tags": ["markdown", "writing", "editor"],
       "icon": "https://raw.githubusercontent.com/caichangqing1120/markstack/2cb13b624e8b49b426c0126b16c973d19334bf6a/assets/markstack-mark.svg",
       "versions": [
+        {
+          "version": "0.3.0",
+          "pluginAPIVersion": 0,
+          "requires": {
+            "backend": 0,
+            "nativeUI": 0,
+            "ui": 0
+          },
+          "releaseDate": "2026-12-29",
+          "downloads": [
+            {
+              "platforms": ["darwin-arm64"],
+              "downloadURL": "https://github.com/caichangqing1120/markstack/releases/download/lithe-v0.3.0/markstack-lithe-0.3.0-darwin-arm64.zip",
+              "sha256": "d6d4c3e03ab8856060a9a308d8db6b8fa7ec6307711b5ccc6e2c68f798eb0bf5"
+            },
+            {
+              "platforms": ["darwin-x64"],
+              "downloadURL": "https://github.com/caichangqing1120/markstack/releases/download/lithe-v0.3.0/markstack-lithe-0.3.0-darwin-x64.zip",
+              "sha256": "60a4ddab04dc283a7ba2a03f4d827f7371159120805c1c7e7267f97e2739161e"
+            },
+            {
+              "platforms": ["linux-arm64"],
+              "downloadURL": "https://github.com/caichangqing1120/markstack/releases/download/lithe-v0.3.0/markstack-lithe-0.3.0-linux-arm64.zip",
+              "sha256": "35180b67e38d06fba4cc5275f75d3b284d1e170c4aa11448550a78f167fc0a06"
+            },
+            {
+              "platforms": ["linux-x64"],
+              "downloadURL": "https://github.com/caichangqing1120/markstack/releases/download/lithe-v0.3.0/markstack-lithe-0.3.0-linux-x64.zip",
+              "sha256": "6f82707ef89e7b06f95e8e6c29ffcac18b6e88cf8b7dc39d75cc0cf0e41e7ae1"
+            },
+            {
+              "platforms": ["windows-x64"],
+              "downloadURL": "https://github.com/caichangqing1120/markstack/releases/download/lithe-v0.3.0/markstack-lithe-0.3.0-windows-x64.zip",
+              "sha256": "acb486e938a6d0394834cfa9609c21c96b446eb9cfe9791a8e4ef635c722e5df"
+            }
+          ]
+        },
         {
           "version": "0.2.0",
           "pluginAPIVersion": 0,
