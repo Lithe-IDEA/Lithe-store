@@ -1193,6 +1193,37 @@
       "icon": "https://raw.githubusercontent.com/Lithe-IDEA/lithe-plugin-gradle/5b0703d55ac1f3b89d59bf7421f77b2df23c7681/io.github.lithe-idea.gradle-build/icons/gradle.svg",
       "versions": [
         {
+          "version": "2.0.3",
+          "pluginAPIVersion": 0,
+          "requires": {
+            "backend": 0,
+            "buildProviders": 1,
+            "buildSystems": 2,
+            "pluginFunctions": 0,
+            "projectGenerators": 0,
+            "settings": 0,
+            "sourceSettings": 0
+          },
+          "releaseDate": "2026-12-29",
+          "downloads": [
+            {
+              "platforms": ["darwin-arm64", "darwin-x64"],
+              "downloadURL": "https://github.com/Lithe-IDEA/lithe-plugin-gradle/releases/download/v2.0.3/gradle-build-2.0.3-darwin.zip",
+              "sha256": "c0d35e0cb669b91a406a633fedf7d4ca59e7341b05eea1dd5ab247dc4d486724"
+            },
+            {
+              "platforms": ["linux-x64", "linux-arm64"],
+              "downloadURL": "https://github.com/Lithe-IDEA/lithe-plugin-gradle/releases/download/v2.0.3/gradle-build-2.0.3-linux.zip",
+              "sha256": "c0d35e0cb669b91a406a633fedf7d4ca59e7341b05eea1dd5ab247dc4d486724"
+            },
+            {
+              "platforms": ["windows-x64", "windows-arm64"],
+              "downloadURL": "https://github.com/Lithe-IDEA/lithe-plugin-gradle/releases/download/v2.0.3/gradle-build-2.0.3-windows.zip",
+              "sha256": "c0d35e0cb669b91a406a633fedf7d4ca59e7341b05eea1dd5ab247dc4d486724"
+            }
+          ]
+        },
+        {
           "version": "2.0.2",
           "pluginAPIVersion": 0,
           "requires": {
