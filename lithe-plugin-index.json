@@ -16,6 +16,43 @@
       "icon": "https://raw.githubusercontent.com/caichangqing1120/markstack/2cb13b624e8b49b426c0126b16c973d19334bf6a/assets/markstack-mark.svg",
       "versions": [
         {
+          "version": "0.2.0",
+          "pluginAPIVersion": 0,
+          "requires": {
+            "backend": 0,
+            "nativeUI": 0,
+            "ui": 0
+          },
+          "releaseDate": "2026-12-28",
+          "downloads": [
+            {
+              "platforms": ["darwin-arm64"],
+              "downloadURL": "https://github.com/caichangqing1120/markstack/releases/download/lithe-v0.2.0/markstack-lithe-0.2.0-darwin-arm64.zip",
+              "sha256": "503fd7bc02f2d4120cbb34fd6941f4f54cc262d47859f48875062fdca75c2bc6"
+            },
+            {
+              "platforms": ["darwin-x64"],
+              "downloadURL": "https://github.com/caichangqing1120/markstack/releases/download/lithe-v0.2.0/markstack-lithe-0.2.0-darwin-x64.zip",
+              "sha256": "5abd420284ed8010c59df8717deb2fd63228313ad801a5541f1a8b0904198445"
+            },
+            {
+              "platforms": ["linux-arm64"],
+              "downloadURL": "https://github.com/caichangqing1120/markstack/releases/download/lithe-v0.2.0/markstack-lithe-0.2.0-linux-arm64.zip",
+              "sha256": "8be28ea2c54778ccd0b2c3e88d641c7350e5696ef1d9fde6e3b61fefd0babcdb"
+            },
+            {
+              "platforms": ["linux-x64"],
+              "downloadURL": "https://github.com/caichangqing1120/markstack/releases/download/lithe-v0.2.0/markstack-lithe-0.2.0-linux-x64.zip",
+              "sha256": "3c5c8dec4debc23db311291995af2da12b1e20199d395275b60ec50bc23fc93a"
+            },
+            {
+              "platforms": ["windows-x64"],
+              "downloadURL": "https://github.com/caichangqing1120/markstack/releases/download/lithe-v0.2.0/markstack-lithe-0.2.0-windows-x64.zip",
+              "sha256": "19b798a1065bfbfd773b7dc6dc02ad4855d44e7b97bc9214e8737265df07a678"
+            }
+          ]
+        },
+        {
           "version": "0.1.0",
           "pluginAPIVersion": 0,
           "requires": {
