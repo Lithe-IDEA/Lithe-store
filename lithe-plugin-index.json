@@ -3866,6 +3866,34 @@
       "icon": "https://raw.githubusercontent.com/Lithe-IDEA/lithe-plugin-tomcat/14e357cc885db96426aa5758a54ff443158cdc0b/assets/tomcat.svg",
       "versions": [
         {
+          "version": "0.0.3",
+          "pluginAPIVersion": 0,
+          "requires": {
+            "buildProviders": 0,
+            "buildSystems": 0,
+            "projectGenerators": 0,
+            "settings": 0
+          },
+          "releaseDate": "2026-12-29",
+          "downloads": [
+            {
+              "platforms": ["darwin-arm64", "darwin-x64"],
+              "downloadURL": "https://github.com/Lithe-IDEA/lithe-plugin-tomcat/releases/download/v0.0.3/tomcat-0.0.3-darwin.zip",
+              "sha256": "4f8ffd5845590a94ae86447cbb6689d022afba3ab36784dfcfd0e7973e176e55"
+            },
+            {
+              "platforms": ["linux-x64", "linux-arm64"],
+              "downloadURL": "https://github.com/Lithe-IDEA/lithe-plugin-tomcat/releases/download/v0.0.3/tomcat-0.0.3-linux.zip",
+              "sha256": "4f8ffd5845590a94ae86447cbb6689d022afba3ab36784dfcfd0e7973e176e55"
+            },
+            {
+              "platforms": ["windows-x64", "windows-arm64"],
+              "downloadURL": "https://github.com/Lithe-IDEA/lithe-plugin-tomcat/releases/download/v0.0.3/tomcat-0.0.3-windows.zip",
+              "sha256": "4f8ffd5845590a94ae86447cbb6689d022afba3ab36784dfcfd0e7973e176e55"
+            }
+          ]
+        },
+        {
           "version": "0.0.2",
           "pluginAPIVersion": 0,
           "requires": {
