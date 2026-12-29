@@ -139,7 +139,7 @@
 </td>
 <td width="50%" valign="top">
 <h3><img src="https://raw.githubusercontent.com/caichangqing1120/markstack/2cb13b624e8b49b426c0126b16c973d19334bf6a/assets/markstack-mark.svg" width="28" height="28" alt=""> <a href="https://github.com/caichangqing1120/markstack">MarkStack</a></h3>
-<p><sub>caichangqing1120 · v0.2.0 · API 0（需 backend、nativeUI、ui）</sub></p>
+<p><sub>caichangqing1120 · v0.3.0 · API 0（需 backend、nativeUI、ui）</sub></p>
 <p>在 Lithe 原生标签页阅读和分段编辑本地 Markdown，支持中英文界面、段落排版、任务勾选和宿主保存。</p>
 <p>🏷️ 其他 · 💻 macOS / Windows / Linux · <img src="https://img.shields.io/github/stars/caichangqing1120/markstack?style=flat&label=stars&logo=github" alt="GitHub stars"></p>
 <p><code>markdown</code> <code>writing</code> <code>editor</code></p>
