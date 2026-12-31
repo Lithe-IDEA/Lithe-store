@@ -46,8 +46,80 @@
       },
       "tags": ["agent", "antigravity", "chat", "claude-code", "codex", "terminal"],
       "license": "Apache-2.0",
-      "icon": "https://raw.githubusercontent.com/xiaoyumuxi/lithe-plugin-alma-herdr/e5220f91b5d033038ab4f4c21c2bf7ccdb4df418/assets/icon.svg",
+      "icon": "https://raw.githubusercontent.com/xiaoyumuxi/lithe-plugin-alma-herdr/336721f95919630926cb46dda17147a7e2c9586d/assets/icon.svg",
       "versions": [
+        {
+          "version": "0.0.5",
+          "pluginAPIVersion": 0,
+          "requires": {
+            "backend": 0,
+            "ui": 0
+          },
+          "releaseDate": "2026-12-31",
+          "downloads": [
+            {
+              "platforms": ["darwin-arm64"],
+              "downloadURL": "https://github.com/xiaoyumuxi/lithe-plugin-alma-herdr/releases/download/v0.0.5/io.github.xiaoyumuxi.alma-herdr-0.0.5-darwin-arm64.zip",
+              "sha256": "2e3e8d6beccd4d81b4aafbd062573a118b816c0c391c0601f048b624de74f609"
+            },
+            {
+              "platforms": ["darwin-x64"],
+              "downloadURL": "https://github.com/xiaoyumuxi/lithe-plugin-alma-herdr/releases/download/v0.0.5/io.github.xiaoyumuxi.alma-herdr-0.0.5-darwin-x64.zip",
+              "sha256": "0dc05a7af415a0e52691a9c41d4de106943cf78733a6c56fbc28993792700d7e"
+            },
+            {
+              "platforms": ["linux-arm64"],
+              "downloadURL": "https://github.com/xiaoyumuxi/lithe-plugin-alma-herdr/releases/download/v0.0.5/io.github.xiaoyumuxi.alma-herdr-0.0.5-linux-arm64.zip",
+              "sha256": "edb92436ff5b9488e53494345985f418444607221ef3787c122205178149ddad"
+            },
+            {
+              "platforms": ["linux-x64"],
+              "downloadURL": "https://github.com/xiaoyumuxi/lithe-plugin-alma-herdr/releases/download/v0.0.5/io.github.xiaoyumuxi.alma-herdr-0.0.5-linux-x64.zip",
+              "sha256": "5a44aba37ac331a4660785d759b798c017aa48df0787d1ddd0701fbce37a3690"
+            },
+            {
+              "platforms": ["windows-x64"],
+              "downloadURL": "https://github.com/xiaoyumuxi/lithe-plugin-alma-herdr/releases/download/v0.0.5/io.github.xiaoyumuxi.alma-herdr-0.0.5-windows-x64.zip",
+              "sha256": "a30b7c538ed049cbf3b8d91ded9835fca8cdf9709ee551ced1dd5d6c6ea4a80e"
+            }
+          ]
+        },
+        {
+          "version": "0.0.4",
+          "pluginAPIVersion": 0,
+          "requires": {
+            "backend": 0,
+            "ui": 0
+          },
+          "releaseDate": "2026-12-31",
+          "downloads": [
+            {
+              "platforms": ["darwin-arm64"],
+              "downloadURL": "https://github.com/xiaoyumuxi/lithe-plugin-alma-herdr/releases/download/v0.0.4/io.github.xiaoyumuxi.alma-herdr-0.0.4-darwin-arm64.zip",
+              "sha256": "b06e0ae64dc6cb86b437013227ff2df49e84a42f06c681a1629e985c654e3a63"
+            },
+            {
+              "platforms": ["darwin-x64"],
+              "downloadURL": "https://github.com/xiaoyumuxi/lithe-plugin-alma-herdr/releases/download/v0.0.4/io.github.xiaoyumuxi.alma-herdr-0.0.4-darwin-x64.zip",
+              "sha256": "bd5cc6005ee17d8c867db45386b2cd624407251250cc0e6fed4e1f61f982d119"
+            },
+            {
+              "platforms": ["linux-arm64"],
+              "downloadURL": "https://github.com/xiaoyumuxi/lithe-plugin-alma-herdr/releases/download/v0.0.4/io.github.xiaoyumuxi.alma-herdr-0.0.4-linux-arm64.zip",
+              "sha256": "5e9aa2247af33165c1f98eb73e62e75e12c17ae7649cc9ef2d252d4ca3f10b65"
+            },
+            {
+              "platforms": ["linux-x64"],
+              "downloadURL": "https://github.com/xiaoyumuxi/lithe-plugin-alma-herdr/releases/download/v0.0.4/io.github.xiaoyumuxi.alma-herdr-0.0.4-linux-x64.zip",
+              "sha256": "10b8b298fc43972b3cdc2b29987ee878f3fcc49de21d4e69fac90d6d3d783641"
+            },
+            {
+              "platforms": ["windows-x64"],
+              "downloadURL": "https://github.com/xiaoyumuxi/lithe-plugin-alma-herdr/releases/download/v0.0.4/io.github.xiaoyumuxi.alma-herdr-0.0.4-windows-x64.zip",
+              "sha256": "62f9a54ccafb5038abd96725c02f686a7ee60fea97ec7666965281d054a13c4f"
+            }
+          ]
+        },
         {
           "version": "0.0.3",
           "pluginAPIVersion": 0,
