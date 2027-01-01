@@ -49,6 +49,42 @@
       "icon": "https://raw.githubusercontent.com/xiaoyumuxi/lithe-plugin-alma-herdr/336721f95919630926cb46dda17147a7e2c9586d/assets/icon.svg",
       "versions": [
         {
+          "version": "0.0.6",
+          "pluginAPIVersion": 0,
+          "requires": {
+            "backend": 0,
+            "ui": 0
+          },
+          "releaseDate": "2027-01-01",
+          "downloads": [
+            {
+              "platforms": ["darwin-arm64"],
+              "downloadURL": "https://github.com/xiaoyumuxi/lithe-plugin-alma-herdr/releases/download/v0.0.6/io.github.xiaoyumuxi.alma-herdr-0.0.6-darwin-arm64.zip",
+              "sha256": "defb011300a918b3a09e97d9d743e072f467a6af934926098171336b10758624"
+            },
+            {
+              "platforms": ["darwin-x64"],
+              "downloadURL": "https://github.com/xiaoyumuxi/lithe-plugin-alma-herdr/releases/download/v0.0.6/io.github.xiaoyumuxi.alma-herdr-0.0.6-darwin-x64.zip",
+              "sha256": "b6f816c78afa9d25502f1d9bac7ec2ae3753070d7bb2ea5734eb54471282b9f5"
+            },
+            {
+              "platforms": ["linux-arm64"],
+              "downloadURL": "https://github.com/xiaoyumuxi/lithe-plugin-alma-herdr/releases/download/v0.0.6/io.github.xiaoyumuxi.alma-herdr-0.0.6-linux-arm64.zip",
+              "sha256": "d94075a85a0e32f425ebb699c9047c966a8497668797d29603c97ffb6954a289"
+            },
+            {
+              "platforms": ["linux-x64"],
+              "downloadURL": "https://github.com/xiaoyumuxi/lithe-plugin-alma-herdr/releases/download/v0.0.6/io.github.xiaoyumuxi.alma-herdr-0.0.6-linux-x64.zip",
+              "sha256": "2f642f9d61702efa156c07b00b90eaf37df2daa95efab792b6e5f8f0f843d203"
+            },
+            {
+              "platforms": ["windows-x64"],
+              "downloadURL": "https://github.com/xiaoyumuxi/lithe-plugin-alma-herdr/releases/download/v0.0.6/io.github.xiaoyumuxi.alma-herdr-0.0.6-windows-x64.zip",
+              "sha256": "c1091416291eadd1e087cb1f102ecffd39cd9b09d8d64bcea4f8452eaddfd6fa"
+            }
+          ]
+        },
+        {
           "version": "0.0.5",
           "pluginAPIVersion": 0,
           "requires": {
