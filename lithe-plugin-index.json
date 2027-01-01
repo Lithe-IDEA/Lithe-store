@@ -3375,6 +3375,58 @@
       "icon": "https://raw.githubusercontent.com/Lithe-IDEA/lithe-plugin-python/ff4514a1ad00c4583adc705127d6359ad6c34a5a/io.github.lithe-idea.python-support/icons/python.svg",
       "versions": [
         {
+          "version": "1.2.3",
+          "pluginAPIVersion": 0,
+          "requires": {
+            "backend": 0,
+            "buildProviders": 1,
+            "buildSystems": 1,
+            "debugAdapters": 0,
+            "languageServers": 0,
+            "languages": 0,
+            "outputLinkMatchers": 0,
+            "projectGenerators": 0,
+            "runConfigurationTypes": 0,
+            "settings": 0,
+            "toolDefinitions": 0,
+            "toolchainProviders": 0,
+            "ui": 0
+          },
+          "releaseDate": "2026-12-31",
+          "downloads": [
+            {
+              "platforms": ["darwin-arm64"],
+              "downloadURL": "https://github.com/Lithe-IDEA/lithe-plugin-python/releases/download/v1.2.3/python-support-1.2.3-darwin-arm64.zip",
+              "sha256": "d558967411d7e43e1a304be5280aa9da160e08a2e447c95b83821b6ed8d0cc31"
+            },
+            {
+              "platforms": ["darwin-x64"],
+              "downloadURL": "https://github.com/Lithe-IDEA/lithe-plugin-python/releases/download/v1.2.3/python-support-1.2.3-darwin-x64.zip",
+              "sha256": "6b1768890ec19d87da614233bb3d3719d4d7fc967f1393f7161e7be390502a2d"
+            },
+            {
+              "platforms": ["linux-arm64"],
+              "downloadURL": "https://github.com/Lithe-IDEA/lithe-plugin-python/releases/download/v1.2.3/python-support-1.2.3-linux-arm64.zip",
+              "sha256": "4514e45140fb28a71158eddc3658d2fd77759184f5b9b7ca40a8f85c77cdca48"
+            },
+            {
+              "platforms": ["linux-x64"],
+              "downloadURL": "https://github.com/Lithe-IDEA/lithe-plugin-python/releases/download/v1.2.3/python-support-1.2.3-linux-x64.zip",
+              "sha256": "61422e1747725174fab5244f6e78c4df9d2a145b4642fc6a83b2839ee78def22"
+            },
+            {
+              "platforms": ["windows-arm64"],
+              "downloadURL": "https://github.com/Lithe-IDEA/lithe-plugin-python/releases/download/v1.2.3/python-support-1.2.3-windows-arm64.zip",
+              "sha256": "1c139a21ca99ab5132a0b9e82184bb358a374a7ba2d7fface923ceb378032cfc"
+            },
+            {
+              "platforms": ["windows-x64"],
+              "downloadURL": "https://github.com/Lithe-IDEA/lithe-plugin-python/releases/download/v1.2.3/python-support-1.2.3-windows-x64.zip",
+              "sha256": "49939cf9dd383f511e4c701553de267202d2c74726860067c181b4b711bad542"
+            }
+          ]
+        },
+        {
           "version": "1.2.2",
           "pluginAPIVersion": 0,
           "requires": {

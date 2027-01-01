@@ -164,7 +164,7 @@
 <tr>
 <td width="50%" valign="top">
 <h3><img src="https://raw.githubusercontent.com/Lithe-IDEA/lithe-plugin-python/ff4514a1ad00c4583adc705127d6359ad6c34a5a/io.github.lithe-idea.python-support/icons/python.svg" width="28" height="28" alt=""> <a href="https://github.com/Lithe-IDEA/lithe-plugin-python">Python Support</a></h3>
-<p><sub>Lithe Community · v1.2.2 · API 0（需 backend、buildProviders、buildSystems、debugAdapters、languageServers、languages、outputLinkMatchers、projectGenerators、runConfigurationTypes、settings、toolDefinitions、toolchainProviders、ui）</sub></p>
+<p><sub>Lithe Community · v1.2.3 · API 0（需 backend、buildProviders、buildSystems、debugAdapters、languageServers、languages、outputLinkMatchers、projectGenerators、runConfigurationTypes、settings、toolDefinitions、toolchainProviders、ui）</sub></p>
 <p>适用于 Lithe Desktop 的 Python 支持：Pyrefly 代码智能和类型检查，构建窗口里的运行入口、pytest 测试树和已安装包的依赖树，uv、conda、Ruff、mypy 任务，debugpy 调…</p>
 <p>🏷️ 语言支持 · 💻 macOS / Windows / Linux · <img src="https://img.shields.io/github/stars/Lithe-IDEA/lithe-plugin-python?style=flat&label=stars&logo=github" alt="GitHub stars"></p>
 <p><code>language</code> <code>python</code> <code>build</code> <code>debug</code> <code>testing</code></p>
