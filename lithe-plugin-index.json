@@ -580,6 +580,34 @@
       "icon": "https://raw.githubusercontent.com/Lithe-IDEA/lithe-ai-plugins/1c5866ecb9ed3e9d4413f9085dcecf69ec5caab2/plugins/codex/assets/codex-store.svg",
       "versions": [
         {
+          "version": "0.2.2",
+          "pluginAPIVersion": 0,
+          "requires": {
+            "backend": 0,
+            "commandInstallers": 0,
+            "pluginExtensions": 0,
+            "toolDefinitions": 1
+          },
+          "releaseDate": "2027-01-02",
+          "downloads": [
+            {
+              "platforms": ["darwin-arm64", "darwin-x64"],
+              "downloadURL": "https://github.com/Lithe-IDEA/lithe-ai-plugins/releases/download/codex-v0.2.2/codex-0.2.2-darwin.zip",
+              "sha256": "04d125ab125203876d747083ad97b58ef8083f9d331394835f970dedd3cf09b9"
+            },
+            {
+              "platforms": ["windows-arm64"],
+              "downloadURL": "https://github.com/Lithe-IDEA/lithe-ai-plugins/releases/download/codex-v0.2.2/codex-0.2.2-windows-arm64.zip",
+              "sha256": "c726212867b2f59e5540201cba45600b88c9fc59aebf0d7c8d6cfcbaff5d6af4"
+            },
+            {
+              "platforms": ["windows-x64"],
+              "downloadURL": "https://github.com/Lithe-IDEA/lithe-ai-plugins/releases/download/codex-v0.2.2/codex-0.2.2-windows-x64.zip",
+              "sha256": "26f241f325f47f5df08ec1961b9b1c65dbfff04353ab26f94c5fc597dd0e714d"
+            }
+          ]
+        },
+        {
           "version": "0.2.1",
           "pluginAPIVersion": 0,
           "requires": {
