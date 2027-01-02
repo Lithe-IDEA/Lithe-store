@@ -3,12 +3,12 @@
   "plugins": [
     {
       "id": "io.github.caichangqing1120.markstack",
-      "version": "0.3.0",
+      "version": "0.4.1",
       "dependencies": []
     },
     {
       "id": "io.github.lithe-idea.antigravity",
-      "version": "0.2.1",
+      "version": "0.2.2",
       "dependencies": [
         {
           "id": "dev.lithe.agent-manager",
@@ -18,7 +18,7 @@
     },
     {
       "id": "io.github.lithe-idea.claude-code",
-      "version": "0.2.1",
+      "version": "0.2.2",
       "dependencies": [
         {
           "id": "dev.lithe.agent-manager",
@@ -28,7 +28,7 @@
     },
     {
       "id": "io.github.lithe-idea.codex",
-      "version": "0.2.1",
+      "version": "0.2.2",
       "dependencies": [
         {
           "id": "dev.lithe.agent-manager",
@@ -93,7 +93,7 @@
     },
     {
       "id": "io.github.lithe-idea.pi",
-      "version": "0.2.1",
+      "version": "0.2.2",
       "dependencies": [
         {
           "id": "dev.lithe.agent-manager",
